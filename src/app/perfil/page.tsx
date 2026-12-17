@@ -1,0 +1,136 @@
+"use client";
+
+import { BookOpenCheck, Crown, Flame, RotateCcw, Target, Trophy, Zap } from "lucide-react";
+import { useState } from "react";
+import { appConfig } from "@/config/app.config";
+import { allLessons, track } from "@/lib/content/track";
+import { cn } from "@/lib/tones";
+import { BottomNav } from "@/components/layout/BottomNav";
+import { RequireOnboarding } from "@/components/layout/RequireOnboarding";
+import { TopBar } from "@/components/layout/TopBar";
+import { usePaywall } from "@/components/paywall/PaywallProvider";
+import { useProgress } from "@/components/providers/ProgressProvider";
+import { BottomSheet } from "@/components/ui/BottomSheet";
+import { Button } from "@/components/ui/Button";
+import { MentorAvatar } from "@/components/ui/MentorAvatar";
+
+export default function ProfilePage() {
+  return (
+    <RequireOnboarding>
+      <TopBar title="Perfil" />
+      <Profile />
+      <BottomNav />
+    </RequireOnboarding>
+  );
+}
+
+function Profile() {
+  const { progress, update, actions } = useProgress();
+  const { openPaywall } = usePaywall();
+  const [confirm, setConfirm] = useState(false);
+  if (!progress) return null;
+
+  const available = allLessons.filter((r) => r.lesson.cards.length > 0).length;
+  const completed = Object.keys(progress.completedLessons).length;
+  const accuracy = progress.stats.answered ? Math.round((progress.stats.correct / progress.stats.answered) * 100) : 0;
+  const level = track.onboarding.levels.find((l) => l.id === progress.onboarding.level);
+  const goal = track.onboarding.goals.find((g) => g.id === progress.onboarding.goal);
+
+  const stats = [
+    { icon: Zap, label: "XP total", value: progress.xp, cls: "text-xp bg-xp-soft" },
+    { icon: Flame, label: "Ofensiva", value: `${progress.streak.count} d`, cls: "text-accent bg-accent-soft" },
+    { icon: Trophy, label: "Melhor ofensiva", value: `${progress.streak.best} d`, cls: "text-primary bg-primary-soft" },
+    { icon: Target, label: "Precisão", value: `${accuracy}%`, cls: "text-success bg-success-soft" },
+  ];
+
+  return (
+    <main className="px-4 pb-32 pt-4">
+      <div className="flex items-center gap-4 rounded-3xl border border-line bg-white p-4">
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent text-2xl font-black text-white">V</span>
+        <div className="min-w-0">
+          <p className="text-lg font-black text-ink">Vendedor(a) em ascensão</p>
+          <p className="text-sm font-semibold text-muted">
+            {level?.label ?? "—"} · {goal?.label ?? "—"}
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-2 gap-3">
+        {stats.map((s) => (
+          <div key={s.label} className="rounded-3xl border border-line bg-white p-4">
+            <span className={cn("flex h-10 w-10 items-center justify-center rounded-xl", s.cls)}>
+              <s.icon size={20} strokeWidth={2.6} />
+            </span>
+            <p className="mt-2 text-2xl font-black text-ink">{s.value}</p>
+            <p className="text-xs font-bold text-muted">{s.label}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-4 flex items-center gap-3 rounded-3xl border border-line bg-white p-4">
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-success-soft text-success">
+          <BookOpenCheck size={20} strokeWidth={2.6} />
+        </span>
+        <div className="flex-1">
+          <p className="font-extrabold text-ink">Lições concluídas</p>
+          <p className="text-sm font-semibold text-muted">
+            {completed} de {available} disponíveis
+          </p>
+        </div>
+      </div>
+
+      <h3 className="mb-3 mt-7 px-1 text-xs font-black uppercase tracking-wider text-muted">Meta diária</h3>
+      <div className="grid grid-cols-3 gap-2">
+        {appConfig.game.dailyGoals.map((g) => {
+          const sel = progress.onboarding.dailyMinutes === g.minutes;
+          return (
+            <button
+              key={g.minutes}
+              onClick={() => update((p) => ({ ...p, onboarding: { ...p.onboarding, dailyMinutes: g.minutes } }))}
+              className={cn(
+                "rounded-2xl border-2 border-b-4 py-3 text-center transition-[transform,border-width] duration-75 active:translate-y-1 active:border-b-2",
+                sel ? "border-primary bg-primary-soft text-primary-dark" : "border-line bg-white text-ink",
+              )}
+            >
+              <span className="block text-lg font-black">{g.minutes} min</span>
+              <span className="block text-[11px] font-bold text-muted">{g.xp} XP/dia</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <button
+        onClick={() => openPaywall()}
+        className="mt-7 flex w-full items-center gap-3 rounded-3xl border-b-[6px] border-[#4C1D95] bg-gradient-to-br from-primary to-[#9333EA] p-4 text-left text-white transition-[transform,border-width] duration-75 active:translate-y-1 active:border-b-2"
+      >
+        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-xp">
+          <Crown size={26} />
+        </span>
+        <span className="flex-1">
+          <span className="block font-black">{progress.pro.waitlist ? "Você está na lista VIP do Pro" : `Conheça o ${appConfig.name} Pro`}</span>
+          <span className="block text-sm font-semibold text-white/80">Todos os módulos + vidas ilimitadas</span>
+        </span>
+      </button>
+
+      <Button variant="ghost" full className="mt-6 !text-danger" onClick={() => setConfirm(true)}>
+        <RotateCcw size={18} /> Recomeçar do zero
+      </Button>
+
+      <BottomSheet open={confirm} onClose={() => setConfirm(false)}>
+        <div className="px-6 pt-6 text-center">
+          <MentorAvatar size={56} className="mx-auto" />
+          <h3 className="mt-3 text-xl font-black text-ink">Apagar todo o progresso?</h3>
+          <p className="mt-1 font-semibold text-muted">XP, ofensiva, lições e erros salvos neste aparelho vão sumir. Não dá pra desfazer.</p>
+          <div className="mt-5 space-y-2">
+            <Button full onClick={() => setConfirm(false)}>
+              Manter meu progresso
+            </Button>
+            <Button full variant="ghost" className="!text-danger" onClick={() => void actions.reset().then(() => setConfirm(false))}>
+              Apagar e recomeçar
+            </Button>
+          </div>
+        </div>
+      </BottomSheet>
+    </main>
+  );
+}

@@ -1,0 +1,117 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { Flame, RotateCcw, ShieldAlert, Target, Trophy, Zap } from "lucide-react";
+import { cn } from "@/lib/tones";
+import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
+import { Button } from "@/components/ui/Button";
+import { Confetti } from "@/components/ui/Confetti";
+import { MentorAvatar } from "@/components/ui/MentorAvatar";
+
+export interface CompletionData {
+  title: string;
+  subtitle: string;
+  summary: string;
+  xp: number;
+  accuracy: number; // 0..1
+  streak: number;
+  passed: boolean;
+  boss?: { reputation: number };
+}
+
+export function CompletionScreen({ data, onContinue, onRetry }: { data: CompletionData; onContinue: () => void; onRetry?: () => void }) {
+  const { passed } = data;
+  const stats = [
+    { label: "XP ganho", value: data.xp, suffix: "", prefix: "+", icon: Zap, cls: "bg-xp border-xp-dark", text: "text-xp-dark" },
+    { label: "Precisão", value: Math.round(data.accuracy * 100), suffix: "%", prefix: "", icon: Target, cls: "bg-success border-success-dark", text: "text-success-dark" },
+    { label: "Ofensiva", value: data.streak, suffix: data.streak === 1 ? " dia" : " dias", prefix: "", icon: Flame, cls: "bg-accent border-accent-dark", text: "text-accent-dark" },
+  ];
+
+  return (
+    <div className="relative flex min-h-dvh flex-col overflow-hidden px-6 pb-[max(env(safe-area-inset-bottom),20px)] pt-10">
+      {passed && <Confetti pieces={90} />}
+
+      <div className="flex flex-1 flex-col items-center justify-center text-center">
+        <motion.div
+          initial={{ scale: 0, rotate: -20 }}
+          animate={{ scale: 1, rotate: 0 }}
+          transition={{ type: "spring", stiffness: 260, damping: 12 }}
+          className="relative"
+        >
+          <motion.span
+            className={cn("absolute inset-0 rounded-full blur-2xl", passed ? "bg-xp/40" : "bg-danger/25")}
+            animate={{ scale: [1, 1.25, 1] }}
+            transition={{ duration: 2.4, repeat: Infinity }}
+          />
+          <span
+            className={cn(
+              "relative flex h-32 w-32 items-center justify-center rounded-[36px] border-b-8 text-white shadow-xl",
+              passed ? "border-xp-dark bg-gradient-to-br from-xp to-accent" : "border-danger-dark bg-gradient-to-br from-danger to-accent",
+            )}
+          >
+            {passed ? <Trophy size={64} strokeWidth={2.2} /> : <ShieldAlert size={64} strokeWidth={2.2} />}
+          </span>
+        </motion.div>
+
+        <motion.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }} className="mt-7 text-3xl font-black text-ink">
+          {data.title}
+        </motion.h1>
+        <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }} className="mt-1 font-bold text-muted">
+          {data.subtitle}
+        </motion.p>
+
+        <div className="mt-7 grid w-full grid-cols-3 gap-2.5">
+          {stats.map((s, i) => (
+            <motion.div
+              key={s.label}
+              initial={{ opacity: 0, y: 24, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ delay: 0.45 + i * 0.12, type: "spring", stiffness: 300, damping: 20 }}
+              className={cn("overflow-hidden rounded-2xl border-2 border-b-4", s.cls)}
+            >
+              <p className="flex items-center justify-center gap-1 py-1.5 text-[11px] font-black uppercase tracking-wider text-white">
+                <s.icon size={12} strokeWidth={3} /> {s.label}
+              </p>
+              <p className={cn("rounded-t-xl bg-white py-3 text-2xl font-black", s.text)}>
+                <AnimatedNumber value={s.value} prefix={s.prefix} suffix={s.suffix} duration={1.1} />
+              </p>
+            </motion.div>
+          ))}
+        </div>
+
+        {data.boss && (
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }} className="mt-3 text-sm font-extrabold text-slate-600">
+            Reputação final da loja: <span className={passed ? "text-success" : "text-danger"}>{data.boss.reputation}%</span>
+          </motion.p>
+        )}
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.95 }}
+          className="mt-6 flex w-full items-start gap-3 rounded-3xl border border-line bg-white p-4 text-left"
+        >
+          <MentorAvatar size={40} />
+          <p className="text-[15px] font-semibold leading-snug text-slate-700">{data.summary}</p>
+        </motion.div>
+      </div>
+
+      <div className="mt-6 space-y-3">
+        <Button full variant={passed ? "primary" : "accent"} onClick={passed || !onRetry ? onContinue : onRetry}>
+          {passed || !onRetry ? (
+            "Continuar"
+          ) : (
+            <>
+              <RotateCcw size={18} /> Tentar de novo
+            </>
+          )}
+        </Button>
+        {!passed && onRetry && (
+          <Button full variant="ghost" onClick={onContinue}>
+            Voltar pra trilha
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+}

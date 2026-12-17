@@ -1,0 +1,250 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import { Crown, Dumbbell, Heart, HeartCrack, Infinity as InfinityIcon, X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useCallback, useState } from "react";
+import { appConfig } from "@/config/app.config";
+import type { Card, Lesson } from "@/lib/content/types";
+import { gradedCount } from "@/lib/content/track";
+import * as engine from "@/lib/progress/engine";
+import { ActivityRenderer, type ActivityResult } from "@/components/activities";
+import { usePaywall } from "@/components/paywall/PaywallProvider";
+import { useProgress } from "@/components/providers/ProgressProvider";
+import { BottomSheet } from "@/components/ui/BottomSheet";
+import { Button } from "@/components/ui/Button";
+import { ProgressBar } from "@/components/ui/ProgressBar";
+import { CompletionScreen, type CompletionData } from "./CompletionScreen";
+import { FeedbackSheet } from "./FeedbackSheet";
+
+export interface PlayItem {
+  card: Card;
+  lessonId: string;
+}
+
+interface Props {
+  items: PlayItem[];
+  mode: "lesson" | "review";
+  lesson?: Lesson;
+  onExit: () => void;
+}
+
+export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
+  const router = useRouter();
+  const { progress, actions, update } = useProgress();
+  const { openPaywall } = usePaywall();
+
+  const [run, setRun] = useState(0);
+  const [idx, setIdx] = useState(0);
+  const [result, setResult] = useState<ActivityResult | null>(null);
+  const [resumeKey, setResumeKey] = useState(0);
+  const [answeredInCard, setAnsweredInCard] = useState(0);
+  const [cardMissed, setCardMissed] = useState(false);
+  const [score, setScore] = useState({ correct: 0, total: 0 });
+  const [boss, setBoss] = useState<ActivityResult["boss"]>();
+  const [done, setDone] = useState<CompletionData | null>(null);
+  const [confirmExit, setConfirmExit] = useState(false);
+  const [outOfHearts, setOutOfHearts] = useState(false);
+
+  const item = items[idx];
+  const isPro = progress?.pro.active ?? false;
+  const hearts = progress?.hearts.count ?? appConfig.game.maxHearts;
+
+  const cardFraction = result && !result.stay ? 1 : answeredInCard / Math.max(1, gradedCount(item.card));
+  const pctDone = (idx + Math.min(1, cardFraction)) / items.length;
+
+  const finish = useCallback(
+    (finalScore: { correct: number; total: number }, finalBoss: ActivityResult["boss"]) => {
+      if (!progress) return;
+      const accuracy = finalScore.total ? finalScore.correct / finalScore.total : 1;
+      const streak = engine.addXp(progress, 0).streak.count;
+
+      if (mode === "review") {
+        const xp = finalScore.correct * appConfig.game.xpPerCorrect + 5;
+        actions.completeReview(xp);
+        setDone({
+          title: "Revisão feita!",
+          subtitle: "Erro revisado é erro que não volta",
+          summary: accuracy === 1 ? "Gabaritou a revisão! Cada acerto aqui ainda te devolveu uma vida. 💪" : "Os que ainda escaparam continuam na sua fila. Repetição é o segredo!",
+          xp,
+          accuracy,
+          streak,
+          passed: true,
+        });
+        return;
+      }
+
+      if (!lesson) return;
+      const passed = lesson.kind === "boss" ? (finalBoss?.passed ?? true) : true;
+      const xp = passed ? engine.calcLessonXp(finalScore.correct, finalScore.total, lesson.xpReward) : finalScore.correct * appConfig.game.xpPerCorrect;
+      actions.completeLesson({ lessonId: lesson.id, xp, accuracy, passed });
+      setDone({
+        title: lesson.kind === "boss" ? (passed ? "Chefão derrotado!" : "Quase, chefe!") : "Lição concluída!",
+        subtitle: `${lesson.code} · ${lesson.title}`,
+        summary: passed ? lesson.summary : "A reputação ficou abaixo de 70%. Revise as respostas e tenta de novo — você tá perto!",
+        xp,
+        accuracy,
+        streak,
+        passed,
+        boss: finalBoss ? { reputation: finalBoss.reputation } : undefined,
+      });
+    },
+    [actions, lesson, mode, progress],
+  );
+
+  const advance = useCallback(
+    (missed: boolean, nextScore = score, nextBoss = boss) => {
+      if (mode === "review" && !missed) update((p) => engine.resolveMistake(p, item.card.id));
+      if (idx + 1 < items.length) {
+        setIdx((i) => i + 1);
+        setAnsweredInCard(0);
+        setCardMissed(false);
+      } else {
+        finish(nextScore, nextBoss);
+      }
+    },
+    [boss, finish, idx, item, items.length, mode, score, update],
+  );
+
+  const onResult = (r: ActivityResult) => {
+    setResult(r);
+    setAnsweredInCard((n) => n + 1);
+    setScore((s) => ({ correct: s.correct + (r.correct ? 1 : 0), total: s.total + 1 }));
+    if (!r.correct) setCardMissed(true);
+    if (r.boss) setBoss(r.boss);
+    actions.answer({ correct: r.correct, cardId: item.card.id, lessonId: item.lessonId, review: mode === "review" });
+  };
+
+  const onSheetContinue = () => {
+    const r = result;
+    setResult(null);
+    if (!r) return;
+    if (r.stay) {
+      setResumeKey((k) => k + 1);
+      return;
+    }
+    if (mode === "lesson" && !isPro && hearts <= 0) {
+      setOutOfHearts(true);
+      return;
+    }
+    advance(cardMissed || !r.correct);
+  };
+
+  const retry = () => {
+    setRun((r) => r + 1);
+    setIdx(0);
+    setResult(null);
+    setAnsweredInCard(0);
+    setCardMissed(false);
+    setScore({ correct: 0, total: 0 });
+    setBoss(undefined);
+    setDone(null);
+  };
+
+  if (done) {
+    return <CompletionScreen data={done} onContinue={onExit} onRetry={!done.passed ? retry : undefined} />;
+  }
+
+  return (
+    <div className="flex h-dvh flex-col">
+      {/* Topo: fechar + progresso + vidas */}
+      <header className="flex items-center gap-3 px-4 pb-3 pt-[max(env(safe-area-inset-top),14px)]">
+        <button
+          onClick={() => setConfirmExit(true)}
+          aria-label="Sair da lição"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+        >
+          <X size={26} strokeWidth={3} />
+        </button>
+        <ProgressBar value={pctDone} className="flex-1" />
+        {mode === "review" ? (
+          <span className="flex items-center gap-1 rounded-xl bg-primary-soft px-2 py-1 text-sm font-black text-primary">
+            <Dumbbell size={16} strokeWidth={2.6} />
+          </span>
+        ) : (
+          <motion.span
+            key={hearts}
+            initial={{ scale: 1 }}
+            animate={{ scale: [1, 1.35, 1], rotate: [0, -12, 12, 0] }}
+            transition={{ duration: 0.45 }}
+            className="flex items-center gap-1 text-base font-black text-danger"
+          >
+            <Heart size={22} className="fill-danger" strokeWidth={2} />
+            {isPro ? <InfinityIcon size={18} strokeWidth={3} /> : hearts}
+          </motion.span>
+        )}
+      </header>
+
+      {lesson?.kind === "boss" && idx === items.length - 1 && (
+        <div className="mx-5 mb-2 flex items-center gap-2 rounded-2xl bg-gradient-to-r from-accent to-danger px-3 py-1.5 text-xs font-black uppercase tracking-wider text-white">
+          <Crown size={14} /> Chefão · {lesson.title}
+        </div>
+      )}
+
+      {/* Card atual */}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={`${run}-${idx}`}
+          className="flex min-h-0 flex-1 flex-col"
+          initial={{ opacity: 0, x: 48 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: -48 }}
+          transition={{ type: "spring", stiffness: 380, damping: 34 }}
+        >
+          <ActivityRenderer
+            card={item.card}
+            onResult={onResult}
+            onContinue={() => advance(false)}
+            locked={!!result}
+            resumeKey={resumeKey}
+          />
+        </motion.div>
+      </AnimatePresence>
+
+      <FeedbackSheet result={result} onContinue={onSheetContinue} />
+
+      {/* Confirmar saída */}
+      <BottomSheet open={confirmExit} onClose={() => setConfirmExit(false)}>
+        <div className="px-6 pt-6 text-center">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-soft text-3xl">🥺</span>
+          <h3 className="mt-3 text-xl font-black text-ink">Já vai embora?</h3>
+          <p className="mt-1 font-semibold text-muted">Se sair agora, você perde o progresso desta {mode === "review" ? "revisão" : "lição"}.</p>
+          <div className="mt-5 space-y-2">
+            <Button full onClick={() => setConfirmExit(false)}>
+              Continuar aprendendo
+            </Button>
+            <Button full variant="ghost" className="!text-danger" onClick={onExit}>
+              Sair mesmo assim
+            </Button>
+          </div>
+        </div>
+      </BottomSheet>
+
+      {/* Sem vidas */}
+      <BottomSheet open={outOfHearts} dismissible={false}>
+        <div className="px-6 pt-6 text-center">
+          <motion.span
+            initial={{ scale: 0 }}
+            animate={{ scale: 1, rotate: [0, -10, 10, 0] }}
+            className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-danger-soft text-danger"
+          >
+            <HeartCrack size={34} />
+          </motion.span>
+          <h3 className="mt-3 text-xl font-black text-ink">Suas vidas acabaram</h3>
+          <p className="mt-1 font-semibold text-muted">Elas recarregam amanhã. Revisar erros devolve vidas — ou vire Pro e tenha vidas ilimitadas.</p>
+          <div className="mt-5 space-y-2">
+            <Button full variant="accent" onClick={() => openPaywall("Vidas ilimitadas pra você nunca parar no meio da lição.")}>
+              <Crown size={18} /> Conhecer o Pro
+            </Button>
+            <Button full variant="white" onClick={() => router.push("/revisar")}>
+              <Dumbbell size={18} /> Revisar erros (+ vidas)
+            </Button>
+            <Button full variant="ghost" onClick={onExit}>
+              Voltar pra trilha
+            </Button>
+          </div>
+        </div>
+      </BottomSheet>
+    </div>
+  );
+}

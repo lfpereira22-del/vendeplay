@@ -1,0 +1,66 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { CircleCheck, CircleX, Zap } from "lucide-react";
+import { useMemo } from "react";
+import { appConfig } from "@/config/app.config";
+import { cn } from "@/lib/tones";
+import { BottomSheet } from "@/components/ui/BottomSheet";
+import { Button } from "@/components/ui/Button";
+import type { ActivityResult } from "@/components/activities";
+
+const RIGHT = ["Mandou bem!", "Isso aí!", "Show de bola!", "Na mosca!", "Arrasou!"];
+const WRONG = ["Quase lá!", "Opa, não foi dessa vez", "Errar faz parte!", "Bora ajustar isso"];
+
+export function FeedbackSheet({ result, onContinue, showXp = true }: { result: ActivityResult | null; onContinue: () => void; showXp?: boolean }) {
+  const title = useMemo(() => {
+    if (!result) return "";
+    const list = result.correct ? RIGHT : WRONG;
+    return list[Math.floor(Math.random() * list.length)];
+  }, [result]);
+
+  const ok = result?.correct;
+
+  return (
+    <BottomSheet open={!!result} backdrop={false} dismissible={false} className={ok ? "bg-[color-mix(in_srgb,var(--vp-success)_14%,white)]" : "bg-[color-mix(in_srgb,var(--vp-danger)_12%,white)]"}>
+      {result && (
+        <div className="px-5 pt-5">
+          <div className="flex items-start gap-3">
+            <motion.span
+              initial={{ scale: 0, rotate: -40 }}
+              animate={{ scale: 1, rotate: 0 }}
+              transition={{ type: "spring", stiffness: 500, damping: 16, delay: 0.05 }}
+              className={cn("flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white shadow-sm", ok ? "text-success" : "text-danger")}
+            >
+              {ok ? <CircleCheck size={30} strokeWidth={2.6} /> : <CircleX size={30} strokeWidth={2.6} />}
+            </motion.span>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className={cn("text-xl font-black", ok ? "text-success-dark" : "text-danger-dark")}>{title}</h3>
+                {ok && showXp && (
+                  <motion.span
+                    initial={{ scale: 0, y: 8 }}
+                    animate={{ scale: [0, 1.25, 1], y: 0 }}
+                    transition={{ delay: 0.2, duration: 0.45 }}
+                    className="flex items-center gap-1 rounded-full bg-xp px-2.5 py-1 text-xs font-black text-white"
+                  >
+                    <Zap size={12} className="fill-white" /> +{appConfig.game.xpPerCorrect} XP
+                  </motion.span>
+                )}
+              </div>
+              {!ok && result.answer && (
+                <p className="mt-1 text-sm font-extrabold text-danger-dark">
+                  Resposta certa: <span className="font-bold">{result.answer}</span>
+                </p>
+              )}
+              <p className={cn("mt-1.5 text-[15px] font-semibold leading-snug", ok ? "text-success-dark/90" : "text-danger-dark/90")}>{result.explanation}</p>
+            </div>
+          </div>
+          <Button full variant={ok ? "success" : "danger"} className="mt-5" onClick={onContinue} autoFocus>
+            Continuar
+          </Button>
+        </div>
+      )}
+    </BottomSheet>
+  );
+}

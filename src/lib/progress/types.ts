@@ -1,0 +1,33 @@
+export interface LessonRecord {
+  completedAt: string;
+  bestAccuracy: number;
+  xpEarned: number;
+}
+
+export interface MistakeEntry {
+  cardId: string;
+  lessonId: string;
+  addedAt: string;
+  misses: number;
+}
+
+/** Tudo o que é salvo do usuário. Mesmo formato no localStorage e no Supabase. */
+export interface UserProgress {
+  version: 1;
+  onboarding: {
+    completed: boolean;
+    level?: string;
+    goal?: string;
+    dailyMinutes?: number;
+  };
+  xp: number;
+  /** XP por dia (YYYY-MM-DD) — usado na meta diária. */
+  xpByDay: Record<string, number>;
+  streak: { count: number; best: number; lastActiveDay: string | null };
+  hearts: { count: number; lastRefillDay: string | null };
+  completedLessons: Record<string, LessonRecord>;
+  /** Fila de revisão: cards errados ainda não corrigidos. */
+  mistakes: MistakeEntry[];
+  pro: { active: boolean; waitlist: boolean };
+  stats: { answered: number; correct: number };
+}
