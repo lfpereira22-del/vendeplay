@@ -134,7 +134,7 @@ export default function OnboardingPage() {
         <Button full disabled={!value} onClick={next}>
           {last ? "Começar minha 1ª lição" : "Continuar"}
         </Button>
-        {step === 0 && <AppFooter className="mt-3" />}
+        {step === 0 && <AppFooter className="mt-3" feedback={false} />}
       </footer>
     </div>
   );

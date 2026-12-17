@@ -2,7 +2,9 @@
 
 import { MotionConfig } from "framer-motion";
 import { useEffect } from "react";
+import { FeedbackProvider } from "@/components/feedback/FeedbackProvider";
 import { PaywallProvider } from "@/components/paywall/PaywallProvider";
+import { flush, track } from "@/lib/analytics";
 import { ProgressProvider } from "./ProgressProvider";
 
 function ServiceWorker() {
@@ -13,14 +15,39 @@ function ServiceWorker() {
   return null;
 }
 
+/** Uma vez por aba: conta a visita e manda o que ficou na fila da última vez. */
+function AppOpen() {
+  useEffect(() => {
+    // A cada carregamento: manda o que ficou na fila (ex.: página fechou no meio do envio)
+    const t = setTimeout(() => void flush(), 1500);
+    if (window.location.pathname.startsWith("/painel")) return () => clearTimeout(t);
+    try {
+      if (sessionStorage.getItem("vp:opened")) return () => clearTimeout(t);
+      sessionStorage.setItem("vp:opened", "1");
+    } catch {}
+    track("app_open", {
+      props: {
+        path: window.location.pathname,
+        standalone: window.matchMedia?.("(display-mode: standalone)").matches ?? false,
+        width: window.innerWidth,
+      },
+    });
+    return () => clearTimeout(t);
+  }, []);
+  return null;
+}
+
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     // reducedMotion="user": respeita quem pediu menos animação no sistema
     <MotionConfig reducedMotion="user">
       <ProgressProvider>
         <PaywallProvider>
-          <ServiceWorker />
-          {children}
+          <FeedbackProvider>
+            <ServiceWorker />
+            <AppOpen />
+            {children}
+          </FeedbackProvider>
         </PaywallProvider>
       </ProgressProvider>
     </MotionConfig>

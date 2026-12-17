@@ -1,7 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
 import { Flame, RotateCcw, ShieldAlert, Target, Trophy, Zap } from "lucide-react";
+import { RATINGS, sendFeedback } from "@/lib/feedback";
 import { getIcon, type IconKey } from "@/lib/icons";
 import { SQUARE_WIDTHS } from "@/lib/images";
 import { cn } from "@/lib/tones";
@@ -9,6 +11,7 @@ import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
 import { ArtImage } from "@/components/ui/ArtImage";
 import { Button } from "@/components/ui/Button";
 import { Confetti } from "@/components/ui/Confetti";
+import { useFeedback } from "@/components/feedback/FeedbackProvider";
 import { MentorAvatar } from "@/components/ui/MentorAvatar";
 
 export interface CompletionData {
@@ -71,7 +74,68 @@ function MedalCard({ medal }: { medal: NonNullable<CompletionData["medal"]> }) {
   );
 }
 
-export function CompletionScreen({ data, onContinue, onRetry }: { data: CompletionData; onContinue: () => void; onRetry?: () => void }) {
+/** Nota rápida da lição: um toque no emoji já envia. Depois, convite para comentar. */
+function QuickRating({ context }: { context: string }) {
+  const { openFeedback } = useFeedback();
+  const [sent, setSent] = useState<number | null>(null);
+
+  const rate = (value: number) => {
+    setSent(value);
+    sendFeedback({ context, rating: value }).catch(() => undefined);
+  };
+
+  return (
+    <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2 }} className="mt-4 w-full">
+      <AnimatePresence mode="wait" initial={false}>
+        {sent === null ? (
+          <motion.div key="ask" exit={{ opacity: 0, y: -6 }} className="flex items-center justify-between gap-2 rounded-3xl border border-line bg-white px-4 py-2.5">
+            <p className="text-sm font-extrabold text-slate-600">O que achou?</p>
+            <div className="flex gap-1" role="group" aria-label="Avalie esta lição">
+              {RATINGS.map((r) => (
+                <button
+                  key={r.value}
+                  type="button"
+                  onClick={() => rate(r.value)}
+                  aria-label={r.label}
+                  title={r.label}
+                  className="flex h-10 w-10 items-center justify-center rounded-xl text-2xl transition hover:scale-110 hover:bg-slate-100 active:scale-95"
+                >
+                  {r.emoji}
+                </button>
+              ))}
+            </div>
+          </motion.div>
+        ) : (
+          <motion.div key="thanks" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="flex items-center justify-between gap-2 rounded-3xl border border-success/30 bg-success-soft px-4 py-2.5">
+            <p className="text-sm font-extrabold text-success-dark">
+              {RATINGS.find((r) => r.value === sent)?.emoji} Valeu pela nota!
+            </p>
+            <button
+              type="button"
+              onClick={() => openFeedback({ context, ratingSent: true })}
+              className="rounded-xl px-2 py-1.5 text-sm font-black text-primary underline-offset-2 hover:underline"
+            >
+              Quer contar mais?
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+}
+
+export function CompletionScreen({
+  data,
+  onContinue,
+  onRetry,
+  feedbackContext,
+}: {
+  data: CompletionData;
+  onContinue: () => void;
+  onRetry?: () => void;
+  /** Mostra a nota rápida por emoji (ex.: "licao:1-3"). */
+  feedbackContext?: string;
+}) {
   const { passed } = data;
   const stats = [
     { label: "XP ganho", value: data.xp, suffix: "", prefix: "+", icon: Zap, cls: "bg-xp-dark border-xp-dark", text: "text-xp-dark" },
@@ -158,6 +222,8 @@ export function CompletionScreen({ data, onContinue, onRetry }: { data: Completi
           <MentorAvatar size={40} />
           <p className="text-[15px] font-semibold leading-snug text-slate-700">{data.summary}</p>
         </motion.div>
+
+        {feedbackContext && <QuickRating context={feedbackContext} />}
       </div>
 
       <div className="mt-6 space-y-3">

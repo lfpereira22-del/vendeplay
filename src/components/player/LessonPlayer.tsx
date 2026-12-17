@@ -3,8 +3,9 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Crown, Heart, Infinity as InfinityIcon, RotateCcw, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { appConfig } from "@/config/app.config";
+import { track } from "@/lib/analytics";
 import type { BossConfig, Card, Lesson } from "@/lib/content/types";
 import { gradedCount } from "@/lib/content/track";
 import { CARD_IMAGE_SIZES, HERO_WIDTHS, SQUARE_WIDTHS } from "@/lib/images";
@@ -54,6 +55,17 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
   const [done, setDone] = useState<CompletionData | null>(null);
   const [confirmExit, setConfirmExit] = useState(false);
   const [outOfHearts, setOutOfHearts] = useState(false);
+  const startedAt = useRef(0);
+
+  // Métricas: cada tentativa (inclusive "tentar de novo") conta como um início.
+  useEffect(() => {
+    startedAt.current = Date.now();
+    track(mode === "review" ? "review_start" : "lesson_start", {
+      lessonId: lesson?.id,
+      props: { cards: items.length, attempt: run + 1 },
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [run]);
 
   // Baixa as ilustrações do fim enquanto a pessoa joga: a tela de conquista abre pronta.
   useEffect(() => {
@@ -78,10 +90,18 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
       if (!progress) return;
       const accuracy = finalScore.total ? finalScore.correct / finalScore.total : 1;
       const streak = engine.addXp(progress, 0).streak.count;
+      const stats = {
+        accuracy: Math.round(accuracy * 1000) / 1000,
+        correct: finalScore.correct,
+        total: finalScore.total,
+        duration_sec: Math.round((Date.now() - startedAt.current) / 1000),
+        attempt: run + 1,
+      };
 
       if (mode === "review") {
         const xp = finalScore.correct * appConfig.game.xpPerCorrect + 5;
         actions.completeReview(xp);
+        track("review_complete", { props: { ...stats, xp, passed: true } });
         setDone({
           title: "Revisão feita!",
           subtitle: "Erro revisado é erro que não volta",
@@ -100,6 +120,10 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
       const medal = passed && lesson.reward ? { ...lesson.reward.medal, isNew: !progress.completedLessons[lesson.id] } : undefined;
       const xp = passed ? engine.calcLessonXp(finalScore.correct, finalScore.total, lesson.xpReward) : finalScore.correct * appConfig.game.xpPerCorrect;
       actions.completeLesson({ lessonId: lesson.id, xp, accuracy, passed });
+      track("lesson_complete", {
+        lessonId: lesson.id,
+        props: { ...stats, xp, passed, reputation: bossCfg ? rep : undefined, first_time: !progress.completedLessons[lesson.id] },
+      });
       setDone({
         title: lesson.kind === "boss" ? (passed ? "Chefão derrotado!" : "Quase, chefe!") : "Lição concluída!",
         subtitle: `${lesson.code} · ${lesson.title}`,
@@ -115,7 +139,7 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
         art: lesson.kind === "boss" ? (passed ? appConfig.art.bossWin : appConfig.art.bossFail) : appConfig.art.lessonComplete,
       });
     },
-    [actions, bossCfg, lesson, mode, progress, rep],
+    [actions, bossCfg, lesson, mode, progress, rep, run],
   );
 
   const advance = useCallback(
@@ -147,6 +171,11 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
       setRepDelta({ v: d, key: Date.now() });
     }
     actions.answer({ correct: r.correct, cardId: item.card.id, lessonId: item.lessonId, review: mode === "review" });
+    track("card_answer", {
+      lessonId: item.lessonId,
+      cardId: item.card.id,
+      props: { correct: r.correct, type: item.card.type, review: mode === "review", card_index: idx },
+    });
   };
 
   const onSheetContinue = () => {
@@ -158,6 +187,7 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
       return;
     }
     if (mode === "lesson" && !isPro && hearts <= 0) {
+      track("out_of_hearts", { lessonId: lesson?.id, props: { card_index: idx, cards: items.length } });
       setOutOfHearts(true);
       return;
     }
@@ -176,8 +206,20 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
     setDone(null);
   };
 
+  const quit = () => {
+    track("lesson_quit", { lessonId: mode === "lesson" ? lesson?.id : undefined, props: { mode, card_index: idx, cards: items.length } });
+    onExit();
+  };
+
   if (done) {
-    return <CompletionScreen data={done} onContinue={onExit} onRetry={!done.passed ? retry : undefined} />;
+    return (
+      <CompletionScreen
+        data={done}
+        onContinue={onExit}
+        onRetry={!done.passed ? retry : undefined}
+        feedbackContext={mode === "lesson" && lesson ? `licao:${lesson.id}` : undefined}
+      />
+    );
   }
 
   return (
@@ -245,7 +287,7 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
             <Button full onClick={() => setConfirmExit(false)}>
               Continuar aprendendo
             </Button>
-            <Button full variant="ghost" className="!text-danger" onClick={onExit}>
+            <Button full variant="ghost" className="!text-danger" onClick={quit}>
               Sair mesmo assim
             </Button>
           </div>

@@ -1,4 +1,5 @@
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { ensureUserId } from "@/lib/supabase/client";
 import type { ProgressRepository } from "./repository";
 import type { UserProgress } from "./types";
 
@@ -14,35 +15,13 @@ import type { UserProgress } from "./types";
  * Migração: supabase/migrations/20261217_create_user_progress.sql
  */
 export class SupabaseProgressRepository implements ProgressRepository {
-  private readonly client: SupabaseClient;
-  private userId: Promise<string> | null = null;
-
   constructor(
     private readonly trackId: string,
-    url: string,
-    publishableKey: string,
-  ) {
-    this.client = createClient(url, publishableKey, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
-    });
-  }
+    private readonly client: SupabaseClient,
+  ) {}
 
-  /** Garante uma sessão (reaproveita a salva ou cria um usuário anônimo). */
   private session(): Promise<string> {
-    if (!this.userId) {
-      this.userId = (async () => {
-        const { data } = await this.client.auth.getSession();
-        if (data.session?.user) return data.session.user.id;
-        const { data: signed, error } = await this.client.auth.signInAnonymously();
-        if (error || !signed.user) throw error ?? new Error("Login anônimo indisponível");
-        return signed.user.id;
-      })();
-      // Falhou? Tenta de novo na próxima chamada.
-      this.userId.catch(() => {
-        this.userId = null;
-      });
-    }
-    return this.userId;
+    return ensureUserId(this.client);
   }
 
   async load(): Promise<UserProgress | null> {

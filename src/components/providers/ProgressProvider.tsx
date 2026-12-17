@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { createProgressRepository, progressStamp, type ProgressRepository, type SyncStatus, type UserProgress } from "@/lib/progress";
 import * as engine from "@/lib/progress/engine";
+import { track } from "@/lib/analytics";
 
 type Updater = (p: UserProgress) => UserProgress;
 
@@ -63,8 +64,10 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
 
   const actions = useMemo<ProgressContextValue["actions"]>(
     () => ({
-      finishOnboarding: (data) =>
-        update((p) => ({ ...p, onboarding: { completed: true, ...data } })),
+      finishOnboarding: (data) => {
+        track("onboarding_complete", { props: { level: data.level, goal: data.goal, daily_minutes: data.dailyMinutes } });
+        update((p) => ({ ...p, onboarding: { completed: true, ...data } }));
+      },
 
       answer: ({ correct, cardId, lessonId, review }) =>
         update((p) => {
@@ -81,7 +84,10 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
 
       completeReview: (xp) => update((p) => engine.addXp(p, xp)),
 
-      joinProWaitlist: () => update((p) => ({ ...p, pro: { ...p.pro, waitlist: true } })),
+      joinProWaitlist: () => {
+        track("pro_waitlist");
+        update((p) => ({ ...p, pro: { ...p.pro, waitlist: true } }));
+      },
 
       reset: async () => {
         await repo.current?.reset();
