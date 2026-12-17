@@ -17,35 +17,39 @@ import type {
 } from "@/lib/content/types";
 import { brl } from "@/lib/game/pricing";
 import { getIcon } from "@/lib/icons";
-import { CARD_IMAGE_SIZES, webpSrcSet } from "@/lib/images";
+import { CARD_IMAGE_SIZES, SQUARE_WIDTHS, webpSrcSet } from "@/lib/images";
 import { TONE, cn } from "@/lib/tones";
 import { IconBadge } from "@/components/ui/IconBadge";
+import { useImageState } from "@/components/ui/ArtImage";
 import { ProductPhoto } from "./ProductArt";
 
 interface VisualProps {
   compact?: boolean;
+  /** Batalhas: false até os DOIS lados terem foto, pra uma foto real não entregar a resposta. */
+  allowImage?: boolean;
 }
+
+/** Tamanho na tela da foto do anúncio (cheia no card ou meia largura na batalha). */
+const adSizes = (compact?: boolean) => (compact ? "180px" : CARD_IMAGE_SIZES);
 
 /* --------------------------- Anúncio --------------------------- */
 
-export function AdMockup({ v, compact }: { v: AdVisual } & VisualProps) {
-  const [imgOk, setImgOk] = useState(true);
+export function AdMockup({ v, compact, allowImage = true }: { v: AdVisual } & VisualProps) {
+  const photo = useImageState(allowImage ? v.imageSrc : undefined, SQUARE_WIDTHS, adSizes(compact));
   return (
     <div className="overflow-hidden rounded-2xl border border-line bg-white text-left">
       <div className="relative aspect-square w-full border-b border-line bg-white">
-        {v.imageSrc && imgOk ? (
+        {v.imageSrc && photo === "ok" ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={v.imageSrc}
-            srcSet={webpSrcSet(v.imageSrc)}
-            sizes={CARD_IMAGE_SIZES}
+            srcSet={webpSrcSet(v.imageSrc, SQUARE_WIDTHS)}
+            sizes={adSizes(compact)}
             alt={v.title}
-            width={1200}
-            height={1200}
-            loading="lazy"
+            width={800}
+            height={800}
             decoding="async"
             className="h-full w-full object-cover"
-            onError={() => setImgOk(false)}
           />
         ) : (
           <ProductPhoto kind={v.product} photo={v.photo} quantity={v.quantity} />
@@ -402,10 +406,10 @@ export function ImageSlot({ v }: { v: ImageVisual }) {
   );
 }
 
-export function VisualRenderer({ visual, compact }: { visual: Visual } & VisualProps) {
+export function VisualRenderer({ visual, compact, allowImage }: { visual: Visual } & VisualProps) {
   switch (visual.kind) {
     case "ad":
-      return <AdMockup v={visual} compact={compact} />;
+      return <AdMockup v={visual} compact={compact} allowImage={allowImage} />;
     case "breakdown":
       return <BreakdownCard v={visual} compact={compact} />;
     case "compare":

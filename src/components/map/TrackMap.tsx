@@ -11,6 +11,7 @@ import { lessonStatus, type LessonStatus } from "@/lib/progress/engine";
 import { cn } from "@/lib/tones";
 import { usePaywall } from "@/components/paywall/PaywallProvider";
 import { useProgress } from "@/components/providers/ProgressProvider";
+import { ArtImage } from "@/components/ui/ArtImage";
 import { Button } from "@/components/ui/Button";
 import { MentorAvatar } from "@/components/ui/MentorAvatar";
 
@@ -88,9 +89,24 @@ function ModuleSection({ module }: { module: Module }) {
             <h2 className="mt-0.5 text-lg font-black leading-tight">{module.title}</h2>
             <p className="mt-0.5 text-sm font-semibold text-white/80">{module.subtitle}</p>
           </div>
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15">
-            {locked ? <Lock size={26} strokeWidth={2.6} /> : <ModIcon size={28} strokeWidth={2.4} />}
-          </span>
+          {locked ? (
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15">
+              <Lock size={26} strokeWidth={2.6} />
+            </span>
+          ) : (
+            <ArtImage
+              src={module.cover}
+              alt=""
+              width={256}
+              height={256}
+              className="h-[72px] w-[72px] shrink-0 rounded-2xl object-cover ring-2 ring-white/20"
+              fallback={
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15">
+                  <ModIcon size={28} strokeWidth={2.4} />
+                </span>
+              }
+            />
+          )}
         </div>
         {locked ? (
           <Button variant="xp" size="md" full className="relative mt-4" onClick={() => openPaywall(`Desbloqueie o Módulo ${module.number}: ${module.title}.`)}>

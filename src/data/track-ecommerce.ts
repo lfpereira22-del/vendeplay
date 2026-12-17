@@ -42,6 +42,7 @@ export const trackEcommerce: Track = {
       title: "Do Zero à Primeira Venda Lucrativa",
       subtitle: "Preço, taxas, anúncio, envio e atendimento",
       icon: "rocket",
+      cover: "/images/modulo-1-capa.webp",
       premium: false,
       lessons: [
         /* ---------------------------- 1.1 ---------------------------- */
@@ -201,12 +202,12 @@ export const trackEcommerce: Track = {
               a: {
                 label: "Produto A",
                 reveal: "Consome 30% da venda só na taxa fixa",
-                visual: { kind: "ad", product: "mug", photo: "clean", title: "Caneca de Cerâmica 300ml", price: 20, note: "Taxa fixa: R$ 6,00" },
+                visual: { kind: "ad", imageSrc: "/images/produto-caneca.webp", product: "mug", photo: "clean", title: "Caneca de Cerâmica 300ml", price: 20, note: "Taxa fixa: R$ 6,00" },
               },
               b: {
                 label: "Produto B",
                 reveal: "Consome apenas 4% da venda",
-                visual: { kind: "ad", product: "watch", photo: "clean", title: "Relógio Smartwatch Esportivo", price: 150, note: "Taxa fixa: R$ 6,00" },
+                visual: { kind: "ad", imageSrc: "/images/produto-smartwatch.webp", product: "watch", photo: "clean", title: "Relógio Smartwatch Esportivo", price: 150, note: "Taxa fixa: R$ 6,00" },
               },
               correct: "a",
               explanation: {
@@ -297,12 +298,12 @@ export const trackEcommerce: Track = {
               a: {
                 label: "Fundo branco",
                 reveal: "Padrão profissional de marketplace",
-                visual: { kind: "ad", product: "headphone", photo: "clean", title: "Fone de Ouvido Bluetooth Sem Fio", price: 129.9, rating: 4.8 },
+                visual: { kind: "ad", imageSrc: "/images/exemplo-fone-capa.webp", product: "headphone", photo: "clean", title: "Fone de Ouvido Bluetooth Sem Fio", price: 129.9, rating: 4.8 },
               },
               b: {
                 label: "Selo OFERTA",
                 reveal: "Visual poluído e penalizado na busca",
-                visual: { kind: "ad", product: "headphone", photo: "cluttered", badge: "OFERTA", title: "Fone de Ouvido Bluetooth Sem Fio", price: 129.9, rating: 4.8 },
+                visual: { kind: "ad", imageSrc: "/images/produto-fone-poluido.webp", product: "headphone", photo: "cluttered", badge: "OFERTA", title: "Fone de Ouvido Bluetooth Sem Fio", price: 129.9, rating: 4.8 },
               },
               correct: "a",
               explanation: {
@@ -501,7 +502,7 @@ export const trackEcommerce: Track = {
               id: "c-1-5-2",
               type: "boss_chat",
               icon: "messageSquare",
-              customer: { name: "Carlos", initials: "CA", role: "Pré-venda · pergunta no anúncio" },
+              customer: { name: "Carlos", initials: "CA", role: "Pré-venda · pergunta no anúncio", avatar: "/images/cliente-carlos.webp" },
               startReputation: 60,
               passReputation: 70,
               rounds: [
@@ -615,6 +616,7 @@ export const trackEcommerce: Track = {
             medal: {
               id: "m1-primeira-venda-no-azul",
               name: "Primeira Venda no Azul",
+              image: "/images/medalha-primeira-venda.webp",
               description: "Venceu o Chefão do Módulo 1 com lucro e reputação em dia",
               icon: "medal",
             },
@@ -694,7 +696,7 @@ export const trackEcommerce: Track = {
               id: "c-boss-4",
               type: "boss_chat",
               icon: "messageWarning",
-              customer: { name: "Marina", initials: "MA", role: "Cliente do Pedido #001" },
+              customer: { name: "Marina", initials: "MA", role: "Cliente do Pedido #001", avatar: "/images/cliente-marina.webp" },
               rounds: [
                 {
                   id: "pos-venda",
@@ -751,6 +753,7 @@ export const trackEcommerce: Track = {
       title: "Escalando suas Vendas",
       subtitle: "Ads, curva ABC, kits, live commerce e fornecedor",
       icon: "trending",
+      cover: "/images/modulo-2-capa.webp",
       // Liberado de graça até a cobrança do Pro existir. Para voltar a ser Pro: true.
       premium: false,
       lessons: [
@@ -947,12 +950,12 @@ export const trackEcommerce: Track = {
               a: {
                 label: "Fone Bluetooth",
                 reveal: "Curva A: gira rápido e não pode faltar",
-                visual: { kind: "ad", product: "headphone", photo: "clean", title: "Fone de Ouvido Bluetooth", price: 129.9, rating: 4.8, sold: "+800 vendidos", note: "Estoque: 5 dias" },
+                visual: { kind: "ad", imageSrc: "/images/exemplo-fone-capa.webp", product: "headphone", photo: "clean", title: "Fone de Ouvido Bluetooth", price: 129.9, rating: 4.8, sold: "+800 vendidos", note: "Estoque: 5 dias" },
               },
               b: {
                 label: "Caneca de Natal",
                 reveal: "Curva C: dinheiro parado na prateleira",
-                visual: { kind: "ad", product: "mug", photo: "clean", title: "Caneca Decorada de Natal", price: 39.9, rating: 4.5, sold: "+12 vendidos", note: "Estoque: 90 dias" },
+                visual: { kind: "ad", imageSrc: "/images/produto-caneca-natal.webp", product: "mug", photo: "clean", title: "Caneca Decorada de Natal", price: 39.9, rating: 4.5, sold: "+12 vendidos", note: "Estoque: 90 dias" },
               },
               correct: "a",
               explanation: {
@@ -1006,6 +1009,7 @@ export const trackEcommerce: Track = {
                 product: "bottle",
                 photo: "clean",
                 quantity: 3,
+                imageSrc: "/images/produto-garrafa-kit3.webp",
                 title: "Kit 3 Garrafas Térmicas Inox 500ml",
                 price: 119.9,
                 oldPrice: 149.7,
@@ -1077,12 +1081,12 @@ export const trackEcommerce: Track = {
               a: {
                 label: "Foto do kit",
                 reveal: "Cliente vê na hora tudo que vai receber",
-                visual: { kind: "ad", product: "bottle", photo: "clean", quantity: 3, title: "Kit 3 Garrafas Térmicas Inox 500ml", price: 119.9, oldPrice: 149.7, badge: "KIT" },
+                visual: { kind: "ad", imageSrc: "/images/produto-garrafa-kit3.webp", product: "bottle", photo: "clean", quantity: 3, title: "Kit 3 Garrafas Térmicas Inox 500ml", price: 119.9, oldPrice: 149.7, badge: "KIT" },
               },
               b: {
                 label: "Foto de 1 item",
                 reveal: "Parece que vem uma garrafa só",
-                visual: { kind: "ad", product: "bottle", photo: "clean", title: "Garrafa Térmica Inox (leve 3)", price: 119.9 },
+                visual: { kind: "ad", imageSrc: "/images/produto-garrafa.webp", product: "bottle", photo: "clean", title: "Garrafa Térmica Inox (leve 3)", price: 119.9 },
               },
               correct: "a",
               explanation: {
@@ -1160,7 +1164,7 @@ export const trackEcommerce: Track = {
               id: "c-2-4-4",
               type: "boss_chat",
               icon: "messages",
-              customer: { name: "Juliana", initials: "JU", role: "Ao vivo · 120 assistindo" },
+              customer: { name: "Juliana", initials: "JU", role: "Ao vivo · 120 assistindo", avatar: "/images/cliente-juliana.webp" },
               startReputation: 60,
               passReputation: 70,
               rounds: [
@@ -1355,6 +1359,7 @@ export const trackEcommerce: Track = {
             medal: {
               id: "m2-sobrevivente-black-friday",
               name: "Sobrevivente da Black Friday",
+              image: "/images/medalha-black-friday.webp",
               description: "Venceu o Chefão do Módulo 2 sem quebrar margem, estoque nem reputação",
               icon: "flame",
             },
@@ -1451,7 +1456,7 @@ export const trackEcommerce: Track = {
               id: "c-2-boss-5",
               type: "boss_chat",
               icon: "messageWarning",
-              customer: { name: "Rafael", initials: "RA", role: "Cliente · pedido da Black Friday" },
+              customer: { name: "Rafael", initials: "RA", role: "Cliente · pedido da Black Friday", avatar: "/images/cliente-rafael.webp" },
               rounds: [
                 {
                   id: "atraso",

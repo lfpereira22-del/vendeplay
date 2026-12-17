@@ -230,7 +230,13 @@ export interface BossRound {
 export interface BossChatCard extends BaseCard {
   type: "boss_chat";
   /** `role` substitui o "Cliente" no cabeçalho (ex.: "Pré-venda"). */
-  customer: { name: string; initials: string; role?: string };
+  customer: {
+    name: string;
+    initials: string;
+    role?: string;
+    /** Rosto (quadrado, 384px, mesmo estilo do mentor). Sem arquivo, mostra as iniciais. */
+    avatar?: string;
+  };
   storeName?: string;
   /** Usados quando o card roda sozinho. No Chefão vale a reputação da lição. */
   startReputation?: number;
@@ -281,6 +287,8 @@ export interface Medal {
   name: string;
   description: string;
   icon: IconKey;
+  /** Medalha ilustrada (quadrada, 256px). Sem arquivo, usa o ícone. */
+  image?: string;
 }
 
 export interface Module {
@@ -289,6 +297,8 @@ export interface Module {
   title: string;
   subtitle: string;
   icon: IconKey;
+  /** Capinha do cartão do módulo na trilha (quadrada, fundo roxo, 256px). */
+  cover?: string;
   premium: boolean;
   lessons: Lesson[];
 }

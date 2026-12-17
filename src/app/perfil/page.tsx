@@ -11,6 +11,7 @@ import { RequireOnboarding } from "@/components/layout/RequireOnboarding";
 import { TopBar } from "@/components/layout/TopBar";
 import { usePaywall } from "@/components/paywall/PaywallProvider";
 import { useProgress } from "@/components/providers/ProgressProvider";
+import { ArtImage } from "@/components/ui/ArtImage";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
 import { MentorAvatar } from "@/components/ui/MentorAvatar";
@@ -89,14 +90,24 @@ function Profile() {
               const Icon = getIcon(m.icon);
               return (
                 <div key={m.id} className={cn("flex items-center gap-3 rounded-3xl border p-3.5", m.earned ? "border-xp/40 bg-xp-soft" : "border-line bg-white")}>
-                  <span
-                    className={cn(
-                      "flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-4",
-                      m.earned ? "border-white bg-gradient-to-br from-xp to-accent text-white shadow-md" : "border-slate-100 bg-slate-100 text-slate-400",
-                    )}
-                  >
-                    {m.earned ? <Icon size={24} strokeWidth={2.4} /> : <Lock size={20} strokeWidth={2.6} />}
-                  </span>
+                  {m.earned ? (
+                    <ArtImage
+                      src={m.image}
+                      alt=""
+                      width={256}
+                      height={256}
+                      className="h-12 w-12 shrink-0 rounded-full bg-white object-cover shadow-md ring-2 ring-white"
+                      fallback={
+                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-4 border-white bg-gradient-to-br from-xp to-accent text-white shadow-md">
+                          <Icon size={24} strokeWidth={2.4} />
+                        </span>
+                      }
+                    />
+                  ) : (
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-4 border-slate-100 bg-slate-100 text-slate-400">
+                      <Lock size={20} strokeWidth={2.6} />
+                    </span>
+                  )}
                   <div className="min-w-0">
                     <p className={cn("font-black leading-tight", m.earned ? "text-ink" : "text-slate-500")}>{m.name}</p>
                     <p className="text-xs font-semibold text-muted">{m.earned ? m.description : `Vença o ${m.lesson.kind === "boss" ? "Chefão" : `lição ${m.lesson.code}`}: ${m.lesson.title}`}</p>

@@ -4,7 +4,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Check, Swords, X } from "lucide-react";
 import { useState } from "react";
 import type { VisualBattleCard } from "@/lib/content/types";
+import { SQUARE_WIDTHS } from "@/lib/images";
 import { cn } from "@/lib/tones";
+import { useImageState } from "@/components/ui/ArtImage";
 import { Button } from "@/components/ui/Button";
 import { VisualRenderer } from "@/components/visuals/Visuals";
 import { ActivityLayout, Kicker, KickerIcon, Prompt, type ActivityProps } from "./shared";
@@ -12,6 +14,13 @@ import { ActivityLayout, Kicker, KickerIcon, Prompt, type ActivityProps } from "
 export function VisualBattle({ card, onResult, locked }: ActivityProps<VisualBattleCard>) {
   const [selected, setSelected] = useState<"a" | "b" | null>(null);
   const [checked, setChecked] = useState(false);
+
+  // Fotos reais só quando os dois anúncios têm foto carregada; senão, os dois ficam no desenho.
+  const adSrc = (k: "a" | "b") => (card[k].visual.kind === "ad" ? card[k].visual.imageSrc : undefined);
+  const bothAds = card.a.visual.kind === "ad" && card.b.visual.kind === "ad";
+  const photoA = useImageState(adSrc("a"), SQUARE_WIDTHS, "180px");
+  const photoB = useImageState(adSrc("b"), SQUARE_WIDTHS, "180px");
+  const allowImage = !bothAds || (photoA === "ok" && photoB === "ok");
 
   const check = () => {
     if (!selected) return;
@@ -61,7 +70,7 @@ export function VisualBattle({ card, onResult, locked }: ActivityProps<VisualBat
           <span className="truncate text-[13px] font-extrabold text-ink">{item.label}</span>
         </span>
         <div className="pointer-events-none">
-          <VisualRenderer visual={item.visual} compact />
+          <VisualRenderer visual={item.visual} compact allowImage={allowImage} />
         </div>
         <AnimatePresence>
           {checked && item.reveal && (

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import type { BossChatCard, BossRound } from "@/lib/content/types";
 import { getIcon } from "@/lib/icons";
 import { cn } from "@/lib/tones";
+import { ArtImage } from "@/components/ui/ArtImage";
 import { Button } from "@/components/ui/Button";
 import { OptionButton, type ActivityProps, type OptionState } from "./shared";
 
@@ -114,9 +115,18 @@ export function BossChat({
       <div className="mx-5 mb-2 rounded-3xl border border-line bg-white p-3.5 shadow-[0_2px_0_var(--vp-line)]">
         <div className="flex items-center gap-3">
           <div className="relative">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-accent to-danger text-sm font-black text-white">
-              {card.customer.initials}
-            </span>
+            <ArtImage
+              src={card.customer.avatar}
+              alt={card.customer.name}
+              width={384}
+              height={384}
+              className="h-11 w-11 rounded-full bg-slate-100 object-cover ring-2 ring-white"
+              fallback={
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-accent to-danger text-sm font-black text-white">
+                  {card.customer.initials}
+                </span>
+              }
+            />
             <span className="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-success" />
           </div>
           <div className="min-w-0 flex-1">

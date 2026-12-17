@@ -3,8 +3,10 @@
 import { motion } from "framer-motion";
 import { Flame, RotateCcw, ShieldAlert, Target, Trophy, Zap } from "lucide-react";
 import { getIcon, type IconKey } from "@/lib/icons";
+import { SQUARE_WIDTHS } from "@/lib/images";
 import { cn } from "@/lib/tones";
 import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
+import { ArtImage } from "@/components/ui/ArtImage";
 import { Button } from "@/components/ui/Button";
 import { Confetti } from "@/components/ui/Confetti";
 import { MentorAvatar } from "@/components/ui/MentorAvatar";
@@ -18,7 +20,9 @@ export interface CompletionData {
   streak: number;
   passed: boolean;
   boss?: { reputation: number };
-  medal?: { name: string; description: string; icon: IconKey; isNew: boolean };
+  /** Ilustração da conquista (quadrada). Sem arquivo, fica o troféu/escudo. */
+  art?: string;
+  medal?: { name: string; description: string; icon: IconKey; image?: string; isNew: boolean };
 }
 
 function MedalCard({ medal }: { medal: NonNullable<CompletionData["medal"]> }) {
@@ -41,9 +45,20 @@ function MedalCard({ medal }: { medal: NonNullable<CompletionData["medal"]> }) {
         initial={{ rotate: -180, scale: 0 }}
         animate={{ rotate: 0, scale: 1 }}
         transition={{ delay: 1.15, type: "spring", stiffness: 200, damping: 12 }}
-        className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-4 border-white bg-gradient-to-br from-xp to-accent text-white shadow-lg"
+        className="relative shrink-0"
       >
-        <Icon size={28} strokeWidth={2.4} />
+        <ArtImage
+          src={medal.image}
+          alt=""
+          width={256}
+          height={256}
+          className="h-16 w-16 rounded-full bg-white object-cover shadow-lg ring-4 ring-white"
+          fallback={
+            <span className="flex h-14 w-14 items-center justify-center rounded-full border-4 border-white bg-gradient-to-br from-xp to-accent text-white shadow-lg">
+              <Icon size={28} strokeWidth={2.4} />
+            </span>
+          }
+        />
       </motion.span>
       <div className="relative min-w-0">
         <p className="text-[11px] font-black uppercase tracking-wider text-xp-dark">
@@ -73,24 +88,34 @@ export function CompletionScreen({ data, onContinue, onRetry }: { data: Completi
           initial={{ scale: 0, rotate: -20 }}
           animate={{ scale: 1, rotate: 0 }}
           transition={{ type: "spring", stiffness: 260, damping: 12 }}
-          className="relative"
+          className="relative flex h-44 w-44 items-center justify-center"
         >
           <motion.span
-            className={cn("absolute inset-0 rounded-full blur-2xl", passed ? "bg-xp/40" : "bg-danger/25")}
+            className={cn("absolute inset-6 rounded-full blur-2xl", passed ? "bg-xp/40" : "bg-danger/25")}
             animate={{ scale: [1, 1.25, 1] }}
             transition={{ duration: 2.4, repeat: Infinity }}
           />
-          <span
-            className={cn(
-              "relative flex h-32 w-32 items-center justify-center rounded-[36px] border-b-8 text-white shadow-xl",
-              passed ? "border-xp-dark bg-gradient-to-br from-xp to-accent" : "border-danger-dark bg-gradient-to-br from-danger to-accent",
-            )}
-          >
-            {passed ? <Trophy size={64} strokeWidth={2.2} /> : <ShieldAlert size={64} strokeWidth={2.2} />}
-          </span>
+          <ArtImage
+            src={data.art}
+            widths={SQUARE_WIDTHS}
+            sizes="176px"
+            width={800}
+            height={800}
+            className="relative h-44 w-44 rounded-[40px] object-cover shadow-xl ring-4 ring-white"
+            fallback={
+              <span
+                className={cn(
+                  "relative flex h-32 w-32 items-center justify-center rounded-[36px] border-b-8 text-white shadow-xl",
+                  passed ? "border-xp-dark bg-gradient-to-br from-xp to-accent" : "border-danger-dark bg-gradient-to-br from-danger to-accent",
+                )}
+              >
+                {passed ? <Trophy size={64} strokeWidth={2.2} /> : <ShieldAlert size={64} strokeWidth={2.2} />}
+              </span>
+            }
+          />
         </motion.div>
 
-        <motion.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }} className="mt-7 text-3xl font-black text-ink">
+        <motion.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }} className="mt-3 text-3xl font-black text-ink">
           {data.title}
         </motion.h1>
         <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }} className="mt-1 font-bold text-muted">

@@ -49,9 +49,22 @@ export const appConfig = {
     ],
   },
 
-  /** Ilustrações de estados do app (16:9, com variante -800). */
+  /**
+   * Ilustrações de estados do app. Arquivo faltando = o app mostra o visual
+   * de antes (ícone), então dá para ir subindo as imagens aos poucos.
+   * Formatos: ver public/images/README.md.
+   */
   art: {
+    /** 16:9 (1200 + -800) */
     outOfHearts: "/images/sem-vidas.webp",
+    /** Quadradas (800 + -400) */
+    lessonComplete: "/images/licao-concluida.webp",
+    bossWin: "/images/chefao-vitoria.webp",
+    bossFail: "/images/chefao-quase.webp",
+    reviewDone: "/images/revisao-feita.webp",
+    reviewEmpty: "/images/revisar-vazio.webp",
+    /** Quadrada com fundo roxo: topo da tela do Pro */
+    proHeader: "/images/pro-capa.webp",
   },
 
   pro: {

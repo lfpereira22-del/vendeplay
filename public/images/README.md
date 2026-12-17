@@ -32,7 +32,7 @@ que aparece quando o link do app é compartilhado no WhatsApp e nas redes.
 
 | Arquivo                       | Onde aparece | Formato |
 | ----------------------------- | ------------ | ------- |
-| `exemplo-fone-capa.webp`      | 1.3 · foto do anúncio (`AdVisual.imageSrc`) | quadrado 1200×1200 + `-800` |
+| `exemplo-fone-capa.webp`      | 1.3 · foto do anúncio (`AdVisual.imageSrc`) | quadrado 800 + `-400` |
 | `exemplo-peso-cubado.webp`    | 1.4 · caixa do peso cubado (`BoxVisual.imageSrc`) | 4:3, 1200×900 + `-800` |
 
 Se o arquivo faltar ou falhar, o card volta sozinho para o desenho em SVG.
@@ -48,3 +48,19 @@ Se o arquivo faltar ou falhar, o card volta sozinho para o desenho em SVG.
 
 - `produtos/` → fotos reais em `AdVisual.imageSrc`, ex.: `"/images/produtos/fone.webp"`
 - Qualquer card aceita `{ kind: "image", src: "/images/...", alt: "..." }`.
+
+## Espaços prontos (entram sozinhos quando o arquivo existir)
+
+Se o arquivo não existir, o app mostra o visual de antes (ícone ou desenho).
+Nas **batalhas**, as fotos de produto só aparecem quando os **dois lados** têm
+foto, pra uma foto real não entregar a resposta.
+
+| Arquivo(s) | Onde | Formato |
+| --- | --- | --- |
+| `licao-concluida`, `chefao-vitoria`, `chefao-quase`, `revisao-feita`, `revisar-vazio` | Telas de conquista (`appConfig.art`) | quadrado 800 + `-400` |
+| `pro-capa` | Topo da tela do Pro (`appConfig.art.proHeader`) | quadrado 800 + `-400`, fundo roxo |
+| `cliente-marina`, `cliente-carlos`, `cliente-rafael`, `cliente-juliana` | Rosto no chat (`customer.avatar`) | quadrado 384, arquivo único |
+| `medalha-primeira-venda`, `medalha-black-friday` | Fim do chefão e Perfil (`medal.image`) | quadrado 256, arquivo único |
+| `modulo-1-capa`, `modulo-2-capa` | Cartão do módulo na trilha (`module.cover`) | quadrado 256, fundo roxo |
+| `exemplo-fone-capa`, `produto-*` | Foto do anúncio (`AdVisual.imageSrc`) | quadrado 800 + `-400` |
+

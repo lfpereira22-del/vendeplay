@@ -156,7 +156,8 @@ Pequenas, no canto do cartão roxo de cada módulo na trilha (por isso o fundo r
 3D clay render icon-style illustration of a rising indigo bar chart with a green arrow and a megaphone at its base, golden coins, centered, generous empty space, solid flat indigo background (#4F46E5) so it blends into a purple card. No text. Square 1:1.
 ```
 
-### E3 · `pro-capa` — topo da tela do Pro (16:9)
+### E3 · `pro-capa` — topo da tela do Pro (quadrado 1:1, fundo roxo)
+O topo da tela do Pro é roxo, por isso esta também pede fundo roxo.
 ```
-3D clay render illustration of a golden crown resting on a stack of cardboard boxes, an infinity-shaped red heart, an indigo unlocked padlock and a rocket taking off, golden coins and sparkles, premium celebratory mood. Soft matte plastic materials, rounded friendly shapes, soft studio lighting, centered composition with generous empty space, clean off-white background (#F8FAFC), palette indigo #4F46E5, orange #F97316, gold #F59E0B, green #10B981. No text, no letters, no numbers, no logos. 16:9.
+3D clay render icon-style illustration of a golden crown resting on a small stack of cardboard boxes, a red heart with an infinity symbol shape and an unlocked golden padlock beside it, golden coins and sparkles, premium celebratory mood. Soft matte materials, rounded friendly shapes, soft studio lighting, centered, generous empty space, solid flat indigo background (#4F46E5) so it blends into a purple card. No text, no letters, no numbers, no logos. Square 1:1.
 ```

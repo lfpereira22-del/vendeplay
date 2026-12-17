@@ -3,15 +3,17 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Crown, Heart, Infinity as InfinityIcon, RotateCcw, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { appConfig } from "@/config/app.config";
 import type { BossConfig, Card, Lesson } from "@/lib/content/types";
 import { gradedCount } from "@/lib/content/track";
+import { CARD_IMAGE_SIZES, HERO_WIDTHS, SQUARE_WIDTHS } from "@/lib/images";
 import * as engine from "@/lib/progress/engine";
 import { ActivityRenderer, type ActivityResult } from "@/components/activities";
 import { usePaywall } from "@/components/paywall/PaywallProvider";
 import { useProgress } from "@/components/providers/ProgressProvider";
 import { BottomSheet } from "@/components/ui/BottomSheet";
+import { preloadArt } from "@/components/ui/ArtImage";
 import { Button } from "@/components/ui/Button";
 import { OutOfHeartsArt } from "@/components/ui/OutOfHeartsArt";
 import { ProgressBar } from "@/components/ui/ProgressBar";
@@ -53,6 +55,17 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
   const [confirmExit, setConfirmExit] = useState(false);
   const [outOfHearts, setOutOfHearts] = useState(false);
 
+  // Baixa as ilustrações do fim enquanto a pessoa joga: a tela de conquista abre pronta.
+  useEffect(() => {
+    const { art } = appConfig;
+    const square = (src?: string) => preloadArt(src, SQUARE_WIDTHS, "176px");
+    if (mode === "review") square(art.reviewDone);
+    else if (lesson?.kind === "boss") [art.bossWin, art.bossFail].forEach(square);
+    else square(art.lessonComplete);
+    preloadArt(lesson?.reward?.medal.image);
+    preloadArt(art.outOfHearts, HERO_WIDTHS, CARD_IMAGE_SIZES);
+  }, [mode, lesson]);
+
   const item = items[idx];
   const isPro = progress?.pro.active ?? false;
   const hearts = progress?.hearts.count ?? appConfig.game.maxHearts;
@@ -77,6 +90,7 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
           accuracy,
           streak,
           passed: true,
+          art: appConfig.art.reviewDone,
         });
         return;
       }
@@ -98,6 +112,7 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
         passed,
         boss: bossCfg ? { reputation: rep } : undefined,
         medal,
+        art: lesson.kind === "boss" ? (passed ? appConfig.art.bossWin : appConfig.art.bossFail) : appConfig.art.lessonComplete,
       });
     },
     [actions, bossCfg, lesson, mode, progress, rep],

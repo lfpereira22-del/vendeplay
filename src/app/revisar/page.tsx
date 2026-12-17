@@ -4,11 +4,14 @@ import { motion } from "framer-motion";
 import { Heart, RotateCcw, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { appConfig } from "@/config/app.config";
 import { CARD_TYPE_META, cardPreview, getCard, getLesson } from "@/lib/content/track";
+import { SQUARE_WIDTHS } from "@/lib/images";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { RequireOnboarding } from "@/components/layout/RequireOnboarding";
 import { TopBar } from "@/components/layout/TopBar";
 import { useProgress } from "@/components/providers/ProgressProvider";
+import { ArtImage } from "@/components/ui/ArtImage";
 import { Button } from "@/components/ui/Button";
 import { IconBadge } from "@/components/ui/IconBadge";
 
@@ -34,14 +37,21 @@ function ReviewList() {
   if (items.length === 0) {
     return (
       <main className="flex flex-col items-center px-8 pb-32 pt-16 text-center">
-        <motion.span
-          initial={{ scale: 0, rotate: -20 }}
-          animate={{ scale: 1, rotate: 0 }}
-          transition={{ type: "spring", stiffness: 260, damping: 14 }}
-          className="flex h-24 w-24 items-center justify-center rounded-[28px] border-b-[6px] border-success-dark bg-success text-white"
-        >
-          <ShieldCheck size={48} strokeWidth={2.2} />
-        </motion.span>
+        <motion.div initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 260, damping: 14 }}>
+          <ArtImage
+            src={appConfig.art.reviewEmpty}
+            widths={SQUARE_WIDTHS}
+            sizes="176px"
+            width={800}
+            height={800}
+            className="h-44 w-44 rounded-[40px] object-cover shadow-lg ring-4 ring-white"
+            fallback={
+              <span className="flex h-24 w-24 items-center justify-center rounded-[28px] border-b-[6px] border-success-dark bg-success text-white">
+                <ShieldCheck size={48} strokeWidth={2.2} />
+              </span>
+            }
+          />
+        </motion.div>
         <h2 className="mt-6 text-2xl font-black text-ink">Nenhum erro pra revisar!</h2>
         <p className="mt-2 font-semibold text-muted">Quando você errar algum card, ele aparece aqui pra você treinar de novo. Erro revisado não volta! 😉</p>
         <Link href="/" className="mt-8 w-full">

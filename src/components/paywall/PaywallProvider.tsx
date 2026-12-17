@@ -5,7 +5,9 @@ import { Calculator, Check, Crown, Infinity as InfinityIcon, LockOpen, PartyPopp
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { appConfig } from "@/config/app.config";
 import { brl } from "@/lib/game/pricing";
+import { SQUARE_WIDTHS } from "@/lib/images";
 import { cn } from "@/lib/tones";
+import { ArtImage } from "@/components/ui/ArtImage";
 import { Button } from "@/components/ui/Button";
 import { useProgress } from "@/components/providers/ProgressProvider";
 
@@ -76,13 +78,20 @@ export function PaywallProvider({ children }: { children: React.ReactNode }) {
                 <button onClick={() => setOpen(false)} aria-label="Fechar" className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/15 hover:bg-white/25">
                   <X size={18} strokeWidth={3} />
                 </button>
-                <motion.span
-                  initial={{ rotate: -20, scale: 0.4 }}
-                  animate={{ rotate: [-20, 8, 0], scale: 1 }}
-                  transition={{ duration: 0.6 }}
-                  className="flex h-16 w-16 items-center justify-center rounded-2xl border-b-4 border-xp-dark bg-xp shadow-lg"
-                >
-                  <Crown size={34} strokeWidth={2.4} />
+                <motion.span initial={{ rotate: -20, scale: 0.4 }} animate={{ rotate: [-20, 8, 0], scale: 1 }} transition={{ duration: 0.6 }} className="inline-flex">
+                  <ArtImage
+                    src={appConfig.art.proHeader}
+                    widths={SQUARE_WIDTHS}
+                    sizes="96px"
+                    width={800}
+                    height={800}
+                    className="h-24 w-24 rounded-3xl object-cover shadow-lg ring-2 ring-white/25"
+                    fallback={
+                      <span className="flex h-16 w-16 items-center justify-center rounded-2xl border-b-4 border-xp-dark bg-xp shadow-lg">
+                        <Crown size={34} strokeWidth={2.4} />
+                      </span>
+                    }
+                  />
                 </motion.span>
                 <h2 className="mt-4 text-[28px] font-black leading-tight">{appConfig.name} Pro</h2>
                 <p className="mt-1 font-semibold text-white/85">{reason ?? "Acelera de verdade: tudo liberado, sem limite de vidas."}</p>
