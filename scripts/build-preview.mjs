@@ -6,6 +6,7 @@
 import { build } from "esbuild";
 import postcss from "postcss";
 import tailwind from "@tailwindcss/postcss";
+import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -33,6 +34,16 @@ const js = await build({
   logLevel: "error",
 });
 
+// O preview é um HTML único: embute as imagens de /public/images como data URI
+let bundle = js.outputFiles[0].text;
+for (const m of new Set(bundle.match(/\/images\/[\w\-/]+\.(?:webp|png|jpe?g)/g) ?? [])) {
+  const file = path.join(root, "public", m);
+  if (!existsSync(file)) continue;
+  const ext = path.extname(file).slice(1).replace("jpg", "jpeg");
+  const uri = `data:image/${ext};base64,${(await readFile(file)).toString("base64")}`;
+  bundle = bundle.split(`"${m}"`).join(`"${uri}"`);
+}
+
 const cssSrc = await readFile(path.join(root, "src/app/globals.css"), "utf8");
 const css = await postcss([tailwind({ base: root })]).process(cssSrc, { from: path.join(root, "src/app/globals.css") });
 
@@ -56,7 +67,7 @@ const html = `<!DOCTYPE html>
 </head>
 <body class="app-backdrop">
 <div id="root"></div>
-<script>${js.outputFiles[0].text.replace(/<\/script/gi, "<\\/script")}</script>
+<script>${bundle.replace(/<\/script/gi, "<\\/script")}</script>
 </body>
 </html>`;
 
