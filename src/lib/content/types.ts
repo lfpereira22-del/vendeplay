@@ -307,6 +307,8 @@ export interface Track {
   /** `avatar`: foto em /public/images (opcional; sem ela usa o avatar em SVG). */
   mentor: { name: string; role: string; avatar?: string };
   onboarding: {
+    /** Ilustração da primeira tela de boas-vindas (16:9, com variante -800). */
+    welcomeImage?: string;
     levels: OnboardingOption[];
     goals: OnboardingOption[];
     firstLessonId: string;

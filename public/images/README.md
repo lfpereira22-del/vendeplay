@@ -15,13 +15,18 @@ Aparecem no topo do "Papo do Mentor" (campo `image` do card `chat_pill`).
 | `pill-embalagem.webp`       | 1.4 Embalagem e Logística            |
 | `pill-atendimento.webp`     | 1.5 Atendimento que Converte         |
 | `boss-operacao-001.webp`    | Chefão: Operação Pedido #001         |
-| `pill-ads.webp`            | 2.1 Ads sem Queimar Dinheiro *(falta)* |
-| `pill-curva-abc.webp`       | 2.2 Curva ABC na Prática *(falta)*     |
-| `pill-kits.webp`            | 2.3 Kits que Aumentam o Ticket *(falta)* |
-| `pill-live.webp`            | 2.4 Live Commerce *(falta)*            |
-| `pill-fornecedor.webp`      | 2.5 Negociando com Fornecedor *(falta)* |
-| `boss-black-friday.webp`    | Chefão: Sobrevivendo à Black Friday *(falta)* |
+| `pill-ads.webp`            | 2.1 Ads sem Queimar Dinheiro |
+| `pill-curva-abc.webp`       | 2.2 Curva ABC na Prática     |
+| `pill-kits.webp`            | 2.3 Kits que Aumentam o Ticket |
+| `pill-live.webp`            | 2.4 Live Commerce            |
+| `pill-fornecedor.webp`      | 2.5 Negociando com Fornecedor |
+| `boss-black-friday.webp`    | Chefão: Sobrevivendo à Black Friday |
 | `mentor/leo.webp`           | Avatar do Léo (`track.mentor.avatar`) |
+| `boas-vindas.webp`          | 1ª tela do onboarding (`track.onboarding.welcomeImage`) |
+| `sem-vidas.webp`            | Vidas acabaram: aviso na lição e tela de bloqueio (`appConfig.art.outOfHearts`) |
+
+A mesma arte de boas-vindas vira `public/og.jpg` (1200×630, JPG): é a prévia
+que aparece quando o link do app é compartilhado no WhatsApp e nas redes.
 
 **Exemplos visuais (abaixo do texto da pílula):**
 

@@ -18,6 +18,7 @@ export const trackEcommerce: Track = {
 
   onboarding: {
     firstLessonId: "1-1",
+    welcomeImage: "/images/boas-vindas.webp",
     levels: [
       { id: "zero", label: "Tô começando do zero", description: "Nunca vendi nada online", icon: "sprout" },
       { id: "some", label: "Já fiz algumas vendas", description: "Vendi umas vezes, mas sem método", icon: "bag" },

@@ -11,9 +11,21 @@ const nunito = Nunito({
   display: "swap",
 });
 
+const description = "Microlições gamificadas para vender com lucro no Mercado Livre, Shopee e TikTok Shop.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(appConfig.url),
   title: `${appConfig.name} · ${appConfig.tagline}`,
-  description: "Microlições gamificadas para vender com lucro no Mercado Livre, Shopee e TikTok Shop.",
+  description,
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: appConfig.name,
+    title: `${appConfig.name} · ${appConfig.tagline}`,
+    description,
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: `${appConfig.name}: aprenda a vender online` }],
+  },
+  twitter: { card: "summary_large_image", images: ["/og.jpg"] },
   applicationName: appConfig.name,
   appleWebApp: { capable: true, title: appConfig.name, statusBarStyle: "default" },
   icons: {

@@ -7,6 +7,7 @@ import { useState } from "react";
 import { appConfig } from "@/config/app.config";
 import type { IconKey } from "@/lib/icons";
 import { track } from "@/lib/content/track";
+import { CARD_IMAGE_SIZES, webpSrcSet } from "@/lib/images";
 import { cn } from "@/lib/tones";
 import { Splash } from "@/components/layout/Splash";
 import { useProgress } from "@/components/providers/ProgressProvider";
@@ -85,6 +86,7 @@ export default function OnboardingPage() {
           transition={{ type: "spring", stiffness: 360, damping: 32 }}
           className="flex-1 px-5 pb-6 pt-4"
         >
+          {step === 0 && track.onboarding.welcomeImage && <WelcomeHero src={track.onboarding.welcomeImage} />}
           <div className="flex items-start gap-3">
             <MentorAvatar size={64} className="shadow-md" />
             <div className="relative mt-1 flex-1 rounded-3xl rounded-tl-md border border-line bg-white px-4 py-3 shadow-[0_2px_0_var(--vp-line)]">
@@ -133,5 +135,26 @@ export default function OnboardingPage() {
         </Button>
       </footer>
     </div>
+  );
+}
+
+/** Ilustração da boas-vindas: some sem deixar buraco se o arquivo faltar. */
+function WelcomeHero({ src }: { src: string }) {
+  const [ok, setOk] = useState(true);
+  if (!ok) return null;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      srcSet={webpSrcSet(src)}
+      sizes={CARD_IMAGE_SIZES}
+      alt=""
+      width={1200}
+      height={675}
+      fetchPriority="high"
+      decoding="async"
+      onError={() => setOk(false)}
+      className="mb-4 aspect-[2/1] w-full rounded-3xl border border-line object-cover"
+    />
   );
 }

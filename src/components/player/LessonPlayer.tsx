@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Crown, Heart, HeartCrack, Infinity as InfinityIcon, RotateCcw, X } from "lucide-react";
+import { Crown, Heart, Infinity as InfinityIcon, RotateCcw, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import { appConfig } from "@/config/app.config";
@@ -13,6 +13,7 @@ import { usePaywall } from "@/components/paywall/PaywallProvider";
 import { useProgress } from "@/components/providers/ProgressProvider";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
+import { OutOfHeartsArt } from "@/components/ui/OutOfHeartsArt";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { BossReputationBar } from "./BossReputationBar";
 import { CompletionScreen, type CompletionData } from "./CompletionScreen";
@@ -239,14 +240,10 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
       {/* Sem vidas */}
       <BottomSheet open={outOfHearts} dismissible={false}>
         <div className="px-6 pt-6 text-center">
-          <motion.span
-            initial={{ scale: 0 }}
-            animate={{ scale: 1, rotate: [0, -10, 10, 0] }}
-            className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-danger-soft text-danger"
-          >
-            <HeartCrack size={34} />
-          </motion.span>
-          <h3 className="mt-3 text-xl font-black text-ink">Suas vidas acabaram</h3>
+          <motion.div initial={{ scale: 0.85, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 300, damping: 18 }}>
+            <OutOfHeartsArt />
+          </motion.div>
+          <h3 className="mt-4 text-xl font-black text-ink">Suas vidas acabaram</h3>
           <p className="mt-1 font-semibold text-muted">Elas recarregam amanhã. Revisar erros devolve vidas — ou vire Pro e tenha vidas ilimitadas.</p>
           <div className="mt-5 space-y-2">
             <Button full variant="accent" onClick={() => openPaywall("Vidas ilimitadas pra você nunca parar no meio da lição.")}>

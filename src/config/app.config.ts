@@ -9,6 +9,8 @@ import { trackEcommerce } from "@/data/track-ecommerce";
 
 export const appConfig = {
   name: "VendePlay",
+  /** Endereço público: usado na prévia de link (WhatsApp, redes). */
+  url: "https://vendeplay.vercel.app",
   tagline: "Aprenda a vender online, 5 minutos por dia",
   track: trackEcommerce,
 
@@ -45,6 +47,11 @@ export const appConfig = {
       { minutes: 5, xp: 100, label: "Firme", description: "2 lições por dia" },
       { minutes: 10, xp: 200, label: "Intenso", description: "Modo foguete 🚀" },
     ],
+  },
+
+  /** Ilustrações de estados do app (16:9, com variante -800). */
+  art: {
+    outOfHearts: "/images/sem-vidas.webp",
   },
 
   pro: {

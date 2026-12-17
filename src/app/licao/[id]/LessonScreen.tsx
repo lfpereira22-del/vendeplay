@@ -1,6 +1,6 @@
 "use client";
 
-import { Crown, HeartCrack, Lock } from "lucide-react";
+import { Crown, Lock, RotateCcw } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useRef } from "react";
 import { getLesson } from "@/lib/content/track";
@@ -10,11 +10,22 @@ import { usePaywall } from "@/components/paywall/PaywallProvider";
 import { LessonPlayer } from "@/components/player/LessonPlayer";
 import { useProgress } from "@/components/providers/ProgressProvider";
 import { Button } from "@/components/ui/Button";
+import { OutOfHeartsArt } from "@/components/ui/OutOfHeartsArt";
 
-function Gate({ icon, title, text, children }: { icon: React.ReactNode; title: string; text: string; children: React.ReactNode }) {
+interface GateProps {
+  /** Ícone pequeno num quadradinho… */
+  icon?: React.ReactNode;
+  /** …ou uma ilustração que ocupa a largura. */
+  art?: React.ReactNode;
+  title: string;
+  text: string;
+  children: React.ReactNode;
+}
+
+function Gate({ icon, art, title, text, children }: GateProps) {
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center px-8 text-center">
-      <span className="flex h-20 w-20 items-center justify-center rounded-3xl bg-white shadow-sm ring-1 ring-line">{icon}</span>
+    <div className="flex min-h-dvh flex-col items-center justify-center px-6 text-center">
+      {art ?? <span className="flex h-20 w-20 items-center justify-center rounded-3xl bg-white shadow-sm ring-1 ring-line">{icon}</span>}
       <h1 className="mt-5 text-2xl font-black text-ink">{title}</h1>
       <p className="mt-2 font-semibold text-muted">{text}</p>
       <div className="mt-8 w-full space-y-2">{children}</div>
@@ -66,9 +77,9 @@ export function LessonScreen({ id }: { id: string }) {
 
   if (!started.current && !progress.pro.active && progress.hearts.count <= 0) {
     return (
-      <Gate icon={<HeartCrack size={36} className="text-danger" />} title="Sem vidas por hoje" text="Elas recarregam amanhã. Revisar seus erros devolve vidas!">
+      <Gate art={<OutOfHeartsArt />} title="Sem vidas por hoje" text="Elas recarregam amanhã. Revisar seus erros devolve vidas!">
         <Button full variant="white" onClick={() => router.push("/revisar")}>
-          Revisar erros (+ vidas)
+          <RotateCcw size={18} /> Revisar erros (+ vidas)
         </Button>
         <Button full variant="accent" onClick={() => openPaywall("Vidas ilimitadas pra você nunca parar.")}>
           <Crown size={18} /> Vidas ilimitadas com o Pro
