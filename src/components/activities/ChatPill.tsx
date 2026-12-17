@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ChatPillCard } from "@/lib/content/types";
 import { track } from "@/lib/content/track";
 import { getIcon } from "@/lib/icons";
+import { CARD_IMAGE_SIZES, webpSrcSet } from "@/lib/images";
 import { Button } from "@/components/ui/Button";
 import { MentorAvatar } from "@/components/ui/MentorAvatar";
 import { RichText } from "@/components/ui/RichText";
@@ -13,10 +14,6 @@ import { VisualRenderer } from "@/components/visuals/Visuals";
 import { ActivityLayout, type ActivityProps } from "./shared";
 
 /** "/images/x.webp" → srcset com a versão leve "/images/x-800.webp" (se existir). */
-function srcSet(src: string) {
-  return src.endsWith(".webp") ? `${src.replace(/\.webp$/, "-800.webp")} 800w, ${src} 1200w` : undefined;
-}
-
 export function ChatPill({ card, onContinue }: ActivityProps<ChatPillCard>) {
   const Icon = getIcon(card.icon ?? "message");
   const [imgState, setImgState] = useState<"loading" | "ok" | "fail">("loading");
@@ -47,8 +44,8 @@ export function ChatPill({ card, onContinue }: ActivityProps<ChatPillCard>) {
           <img
             ref={imgRef}
             src={card.image}
-            srcSet={srcSet(card.image)}
-            sizes="(max-width: 430px) 100vw, 400px"
+            srcSet={webpSrcSet(card.image)}
+            sizes={CARD_IMAGE_SIZES}
             alt=""
             decoding="async"
             width={1200}

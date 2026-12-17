@@ -17,6 +17,7 @@ import type {
 } from "@/lib/content/types";
 import { brl } from "@/lib/game/pricing";
 import { getIcon } from "@/lib/icons";
+import { CARD_IMAGE_SIZES, webpSrcSet } from "@/lib/images";
 import { TONE, cn } from "@/lib/tones";
 import { IconBadge } from "@/components/ui/IconBadge";
 import { ProductPhoto } from "./ProductArt";
@@ -34,7 +35,18 @@ export function AdMockup({ v, compact }: { v: AdVisual } & VisualProps) {
       <div className="relative aspect-square w-full border-b border-line bg-white">
         {v.imageSrc && imgOk ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={v.imageSrc} alt={v.title} className="h-full w-full object-cover" onError={() => setImgOk(false)} />
+          <img
+            src={v.imageSrc}
+            srcSet={webpSrcSet(v.imageSrc)}
+            sizes={CARD_IMAGE_SIZES}
+            alt={v.title}
+            width={1200}
+            height={1200}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover"
+            onError={() => setImgOk(false)}
+          />
         ) : (
           <ProductPhoto kind={v.product} photo={v.photo} quantity={v.quantity} />
         )}
@@ -187,6 +199,36 @@ export function SearchMockup({ v }: { v: SearchVisual }) {
 /* --------------------------- Caixa --------------------------- */
 
 export function BoxMockup({ v, compact }: { v: BoxVisual } & VisualProps) {
+  const [imgOk, setImgOk] = useState(true);
+  if (v.imageSrc && imgOk) {
+    // A ilustração já traz medidas e peso; aqui fica só a fórmula, que é o aprendizado.
+    return (
+      <div className="overflow-hidden rounded-2xl border border-line bg-white text-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={v.imageSrc}
+          srcSet={webpSrcSet(v.imageSrc)}
+          sizes={CARD_IMAGE_SIZES}
+          alt={`Caixa de ${v.dims}. ${v.label}.`}
+          width={1200}
+          height={900}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[4/3] w-full bg-[#F1F5F9] object-contain"
+          onError={() => setImgOk(false)}
+        />
+        {v.weightNote && (
+          <p className={cn("border-t border-line", compact ? "p-2" : "p-3")}>
+            <span className="inline-block rounded-lg bg-accent-soft px-2.5 py-1 text-xs font-extrabold text-accent-dark">{v.weightNote}</span>
+          </p>
+        )}
+      </div>
+    );
+  }
+  return <BoxSvg v={v} compact={compact} />;
+}
+
+function BoxSvg({ v, compact }: { v: BoxVisual } & VisualProps) {
   const tight = v.fit === "tight";
   return (
     <div className={cn("rounded-2xl border border-line bg-white text-center", compact ? "p-2.5" : "p-4")}>

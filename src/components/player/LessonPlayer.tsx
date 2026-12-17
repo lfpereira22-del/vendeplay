@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Crown, Dumbbell, Heart, HeartCrack, Infinity as InfinityIcon, X } from "lucide-react";
+import { Crown, Heart, HeartCrack, Infinity as InfinityIcon, RotateCcw, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import { appConfig } from "@/config/app.config";
@@ -178,7 +178,7 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
         <ProgressBar value={pctDone} className="flex-1" />
         {mode === "review" ? (
           <span className="flex items-center gap-1 rounded-xl bg-primary-soft px-2 py-1 text-sm font-black text-primary">
-            <Dumbbell size={16} strokeWidth={2.6} />
+            <RotateCcw size={16} strokeWidth={2.6} />
           </span>
         ) : (
           <motion.span
@@ -253,7 +253,7 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
               <Crown size={18} /> Conhecer o Pro
             </Button>
             <Button full variant="white" onClick={() => router.push("/revisar")}>
-              <Dumbbell size={18} /> Revisar erros (+ vidas)
+              <RotateCcw size={18} /> Revisar erros (+ vidas)
             </Button>
             <Button full variant="ghost" onClick={onExit}>
               Voltar pra trilha

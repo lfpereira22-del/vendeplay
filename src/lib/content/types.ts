@@ -65,6 +65,8 @@ export interface BoxVisual {
   label: string;
   protectedItem?: boolean;
   weightNote?: string;
+  /** Ilustração real (ex.: /images/exemplo-peso-cubado.webp). Sem ela (ou se falhar), desenha o SVG. */
+  imageSrc?: string;
 }
 
 export interface ChatVisual {

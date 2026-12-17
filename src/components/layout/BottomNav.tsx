@@ -1,6 +1,6 @@
 "use client";
 
-import { Crown, Dumbbell, Map, UserRound } from "lucide-react";
+import { Crown, Map, RotateCcw, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/tones";
@@ -15,7 +15,7 @@ export function BottomNav() {
 
   const tabs = [
     { href: "/", label: "Trilha", icon: Map, active: path === "/" },
-    { href: "/revisar", label: "Revisar", icon: Dumbbell, active: path.startsWith("/revisar"), badge: mistakes },
+    { href: "/revisar", label: "Revisar", icon: RotateCcw, active: path.startsWith("/revisar"), badge: mistakes },
     { href: null, label: "Pro", icon: Crown, active: false },
     { href: "/perfil", label: "Perfil", icon: UserRound, active: path.startsWith("/perfil") },
   ];

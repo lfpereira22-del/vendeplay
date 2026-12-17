@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Dumbbell, Heart, RotateCcw, ShieldCheck } from "lucide-react";
+import { Heart, RotateCcw, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { CARD_TYPE_META, cardPreview, getCard, getLesson } from "@/lib/content/track";
@@ -57,7 +57,7 @@ function ReviewList() {
         <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-white/10" />
         <div className="relative flex items-center gap-3">
           <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20">
-            <Dumbbell size={30} strokeWidth={2.4} />
+            <RotateCcw size={30} strokeWidth={2.4} />
           </span>
           <div>
             <p className="text-2xl font-black">{items.length} {items.length === 1 ? "card" : "cards"}</p>

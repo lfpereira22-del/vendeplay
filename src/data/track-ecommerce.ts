@@ -280,6 +280,7 @@ export const trackEcommerce: Track = {
                 kind: "ad",
                 product: "headphone",
                 photo: "clean",
+                imageSrc: "/images/exemplo-fone-capa.webp",
                 title: "Fone de Ouvido Bluetooth Sem Fio com Microfone",
                 price: 129.9,
                 rating: 4.8,
@@ -388,6 +389,7 @@ export const trackEcommerce: Track = {
                 dims: "30 × 20 × 20 cm",
                 label: "Produto leve de 200 g",
                 weightNote: "Cobrado como 2 kg (30×20×20 ÷ 6.000)",
+                imageSrc: "/images/exemplo-peso-cubado.webp",
               },
             },
             {

@@ -23,6 +23,15 @@ Aparecem no topo do "Papo do Mentor" (campo `image` do card `chat_pill`).
 | `boss-black-friday.webp`    | Chefão: Sobrevivendo à Black Friday *(falta)* |
 | `mentor/leo.webp`           | Avatar do Léo (`track.mentor.avatar`) |
 
+**Exemplos visuais (abaixo do texto da pílula):**
+
+| Arquivo                       | Onde aparece | Formato |
+| ----------------------------- | ------------ | ------- |
+| `exemplo-fone-capa.webp`      | 1.3 · foto do anúncio (`AdVisual.imageSrc`) | quadrado 1200×1200 + `-800` |
+| `exemplo-peso-cubado.webp`    | 1.4 · caixa do peso cubado (`BoxVisual.imageSrc`) | 4:3, 1200×900 + `-800` |
+
+Se o arquivo faltar ou falhar, o card volta sozinho para o desenho em SVG.
+
 **Padrão para ficar leve sem perder qualidade:**
 
 - WebP, 16:9, **1200×675** (qualidade ~82) → cerca de 20 KB.
