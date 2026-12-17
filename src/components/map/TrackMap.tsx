@@ -11,7 +11,7 @@ import { lessonStatus, type LessonStatus } from "@/lib/progress/engine";
 import { cn } from "@/lib/tones";
 import { usePaywall } from "@/components/paywall/PaywallProvider";
 import { useProgress } from "@/components/providers/ProgressProvider";
-import { ArtImage } from "@/components/ui/ArtImage";
+import { ArtImage, useImageState } from "@/components/ui/ArtImage";
 import { Button } from "@/components/ui/Button";
 import { MentorAvatar } from "@/components/ui/MentorAvatar";
 
@@ -217,6 +217,10 @@ function LessonNode({ lesson, status, onClick }: { lesson: Lesson; status: Lesso
   const Icon = getIcon(lesson.icon);
   const size = boss ? 88 : 72;
   const isCurrent = status === "current";
+  const closed = status === "locked" || status === "premium";
+  const art = useImageState(lesson.art) === "ok" ? lesson.art : undefined;
+  /** A ilustração fica dentro do botão, deixando um aro na cor do status. */
+  const artSize = size - 16;
 
   return (
     <div className="relative flex flex-col items-center">
@@ -253,8 +257,33 @@ function LessonNode({ lesson, status, onClick }: { lesson: Lesson; status: Lesso
         )}
         style={{ width: size, height: size }}
       >
-        <span className="pointer-events-none absolute inset-x-3 top-2 h-3 rounded-full bg-white/25" />
-        {status === "completed" ? (
+        {art ? (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={art}
+              alt=""
+              width={artSize}
+              height={artSize}
+              draggable={false}
+              className={cn("pointer-events-none absolute rounded-full object-cover", closed && "opacity-60 grayscale")}
+              style={{ width: artSize, height: artSize, left: 8, top: 4 }}
+            />
+            {status === "completed" && (
+              <span className={cn("absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white text-white", boss ? "bg-xp" : "bg-success")}>
+                {boss ? <Crown size={14} strokeWidth={2.8} /> : <Check size={15} strokeWidth={3.5} />}
+              </span>
+            )}
+            {status === "locked" && (
+              <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-slate-400 text-white">
+                <Lock size={13} strokeWidth={2.8} />
+              </span>
+            )}
+          </>
+        ) : (
+          <span className="pointer-events-none absolute inset-x-3 top-2 h-3 rounded-full bg-white/25" />
+        )}
+        {art ? null : status === "completed" ? (
           boss ? <Crown size={38} strokeWidth={2.6} /> : <Check size={34} strokeWidth={3.5} />
         ) : status === "locked" || status === "premium" ? (
           boss ? <Crown size={34} strokeWidth={2.4} /> : <Lock size={28} strokeWidth={2.6} />
@@ -279,6 +308,7 @@ function LessonPopover({ lesson, status, top, arrowX }: { lesson: Lesson; status
   const Icon = getIcon(lesson.icon);
   const locked = status === "locked";
   const boss = lesson.kind === "boss";
+  const art = useImageState(lesson.art) === "ok" ? lesson.art : undefined;
   const ref = useRef<HTMLDivElement>(null);
 
   // Lição perto do rodapé: rola até o balão ficar inteiro acima do menu inferior
@@ -302,8 +332,15 @@ function LessonPopover({ lesson, status, top, arrowX }: { lesson: Lesson; status
         style={{ left: arrowX + 16 - 8 }}
       />
       <div className={cn("flex items-start gap-3", locked ? "text-slate-500" : "text-white")}>
-        <span className={cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl", locked ? "bg-slate-200" : "bg-white/20")}>
-          {locked ? <Lock size={22} /> : <Icon size={22} strokeWidth={2.4} />}
+        <span className={cn("flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl", locked ? "bg-slate-200" : "bg-white/20")}>
+          {locked ? (
+            <Lock size={22} />
+          ) : art ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={art} alt="" width={44} height={44} className="h-full w-full object-cover" />
+          ) : (
+            <Icon size={22} strokeWidth={2.4} />
+          )}
         </span>
         <div className="min-w-0 flex-1">
           <p className={cn("text-[11px] font-black uppercase tracking-wider", locked ? "text-slate-400" : "text-white/75")}>

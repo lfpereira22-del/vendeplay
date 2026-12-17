@@ -62,5 +62,6 @@ foto, pra uma foto real não entregar a resposta.
 | `cliente-marina`, `cliente-carlos`, `cliente-rafael`, `cliente-juliana` | Rosto no chat (`customer.avatar`) | quadrado 384, arquivo único |
 | `medalha-primeira-venda`, `medalha-black-friday` | Fim do chefão e Perfil (`medal.image`) | quadrado 256, arquivo único |
 | `modulo-1-capa`, `modulo-2-capa` | Cartão do módulo na trilha (`module.cover`) | quadrado 256, fundo roxo |
+| `trilha-1-1` … `trilha-1-boss`, `trilha-2-1` … `trilha-2-boss` | Botão redondo de cada lição na trilha (`lesson.art`) | quadrado 256, arquivo único, recortado em círculo |
 | `exemplo-fone-capa`, `produto-*` | Foto do anúncio (`AdVisual.imageSrc`) | quadrado 800 + `-400` |
 

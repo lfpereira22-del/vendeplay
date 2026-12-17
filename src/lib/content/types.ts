@@ -262,6 +262,8 @@ export interface Lesson {
   title: string;
   subtitle: string;
   icon: IconKey;
+  /** Ilustração do botão na trilha (quadrada 256px, fundo lavanda). Sem arquivo, usa o ícone. */
+  art?: string;
   kind: "lesson" | "boss";
   xpReward: number;
   estimatedMinutes?: number;

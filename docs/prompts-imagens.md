@@ -161,3 +161,82 @@ O topo da tela do Pro é roxo, por isso esta também pede fundo roxo.
 ```
 3D clay render icon-style illustration of a golden crown resting on a small stack of cardboard boxes, a red heart with an infinity symbol shape and an unlocked golden padlock beside it, golden coins and sparkles, premium celebratory mood. Soft matte materials, rounded friendly shapes, soft studio lighting, centered, generous empty space, solid flat indigo background (#4F46E5) so it blends into a purple card. No text, no letters, no numbers, no logos. Square 1:1.
 ```
+
+---
+
+## Lote F · Ilhas da trilha (quadrado 1:1)
+
+Ficam **dentro dos botões redondos** da trilha, bem pequenas (cerca de 2 cm na
+tela) e **recortadas em círculo**. Por isso cada prompt pede **um objeto só**,
+formas simples e bastante espaço nas bordas. O app cuida do resto: a lição
+concluída ganha o selo verde, a atual pisca e as bloqueadas ficam cinza com um
+cadeado. Não precisa gerar versões diferentes.
+
+**Antes do F1**, anexe de novo a imagem `pill-kits` e escreva:
+
+```
+New series: small round app icons. Same 3D clay style as the attached image. Each one: a single simple object, bold readable silhouette, centered inside the middle 60% of the frame because the image will be cropped into a circle and shown very small. Solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers, no logos. Square 1:1. Reply with the image only.
+```
+
+### F1 · `trilha-1-1` — O Mito do Preço Dobrado
+```
+3D clay render icon: a golden price tag cracked in half with a small indigo calculator leaning on it. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### F2 · `trilha-1-2` — Taxas Ocultas dos Marketplaces
+```
+3D clay render icon: an indigo piggy bank with a small crack at the bottom, golden coins dripping out of it. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### F3 · `trilha-1-3` — O Anúncio que Vende Sozinho
+```
+3D clay render icon: a chunky indigo photo camera with an orange lens, a small yellow sparkle above it. Single centered object inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### F4 · `trilha-1-4` — Embalagem e Logística sem Prejuízo
+```
+3D clay render icon: a closed cardboard box sealed with orange tape, wrapped partly in bubble wrap, a small green checkmark shield beside it. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### F5 · `trilha-1-5` — Atendimento que Converte
+```
+3D clay render icon: two overlapping rounded speech bubbles, one indigo and one emerald green, with a small orange heart. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### F6 · `trilha-1-boss` — Chefão: Operação Pedido #001
+```
+3D clay render icon: a cute but determined cardboard box character with a confident face and small arms, wearing a golden crown. Single centered character inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light peach background (#FFEDD5). No text, no letters, no numbers. Square 1:1.
+```
+
+### F7 · `trilha-2-1` — Ads sem Queimar Dinheiro
+```
+3D clay render icon: an orange megaphone with a small indigo target and golden coins coming out of it. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### F8 · `trilha-2-2` — Curva ABC na Prática
+```
+3D clay render icon: three rounded bars of decreasing height side by side, colored emerald green, golden yellow and orange, a tiny cardboard box on top of the tallest bar. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### F9 · `trilha-2-3` — Kits que Aumentam o Ticket
+```
+3D clay render icon: three small gift boxes (indigo, emerald and golden) stacked and tied together with one orange ribbon and bow. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### F10 · `trilha-2-4` — Live Commerce
+```
+3D clay render icon: a smartphone on a small tripod with a glowing red recording dot on its screen and small hearts floating up. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### F11 · `trilha-2-5` — Negociando com Fornecedor
+```
+3D clay render icon: two cartoon hands in a firm handshake, one with an indigo sleeve and one with an orange sleeve, a small cardboard box below them. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### F12 · `trilha-2-boss` — Chefão: Sobrevivendo à Black Friday
+```
+3D clay render icon: a cute but determined black shopping bag character with an orange lightning bolt on it, confident face and small arms, wearing a golden crown. Single centered character inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light peach background (#FFEDD5). No text, no letters, no numbers. Square 1:1.
+```
+
+**Se o objeto vier grande demais** (encostando nas bordas), responda:
+`Make the object smaller, keep it inside the middle 60% of the frame.`
