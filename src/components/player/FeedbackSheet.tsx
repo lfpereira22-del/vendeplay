@@ -13,10 +13,14 @@ const RIGHT = ["Mandou bem!", "Isso aí!", "Show de bola!", "Na mosca!", "Arraso
 const WRONG = ["Quase lá!", "Opa, não foi dessa vez", "Errar faz parte!", "Bora ajustar isso"];
 
 export function FeedbackSheet({ result, onContinue, showXp = true }: { result: ActivityResult | null; onContinue: () => void; showXp?: boolean }) {
-  const title = useMemo(() => {
-    if (!result) return "";
+  // Se a explicação já abre com uma exclamação curta ("Na mosca!", "Opa, inverteu um passo!"),
+  // ela vira o título — evita repetir "Na mosca! ... Na mosca!".
+  const { title, body } = useMemo(() => {
+    if (!result) return { title: "", body: "" };
+    const m = result.explanation.match(/^([^.!?:\n]{2,32}!)\s+([\s\S]+)$/);
+    if (m) return { title: m[1], body: m[2] };
     const list = result.correct ? RIGHT : WRONG;
-    return list[Math.floor(Math.random() * list.length)];
+    return { title: list[Math.floor(Math.random() * list.length)], body: result.explanation };
   }, [result]);
 
   const ok = result?.correct;
@@ -42,18 +46,18 @@ export function FeedbackSheet({ result, onContinue, showXp = true }: { result: A
                     initial={{ scale: 0, y: 8 }}
                     animate={{ scale: [0, 1.25, 1], y: 0 }}
                     transition={{ delay: 0.2, duration: 0.45 }}
-                    className="flex items-center gap-1 rounded-full bg-xp px-2.5 py-1 text-xs font-black text-white"
+                    className="flex items-center gap-1 rounded-full bg-xp px-2.5 py-1 text-xs font-black text-amber-950"
                   >
-                    <Zap size={12} className="fill-white" /> +{appConfig.game.xpPerCorrect} XP
+                    <Zap size={12} className="fill-current" /> +{appConfig.game.xpPerCorrect} XP
                   </motion.span>
                 )}
               </div>
               {!ok && result.answer && (
                 <p className="mt-1 text-sm font-extrabold text-danger-dark">
-                  Resposta certa: <span className="font-bold">{result.answer}</span>
+                  {result.answerLabel ?? "Resposta certa"}: <span className="font-bold">{result.answer}</span>
                 </p>
               )}
-              <p className={cn("mt-1.5 text-[15px] font-semibold leading-snug", ok ? "text-success-dark/90" : "text-danger-dark/90")}>{result.explanation}</p>
+              <p className={cn("mt-1.5 text-[15px] font-semibold leading-snug", ok ? "text-success-dark/90" : "text-danger-dark/90")}>{body}</p>
             </div>
           </div>
           <Button full variant={ok ? "success" : "danger"} className="mt-5" onClick={onContinue} autoFocus>

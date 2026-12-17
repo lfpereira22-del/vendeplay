@@ -1,11 +1,30 @@
 # Imagens
 
-Pasta pronta para fotos reais. O app funciona sem nenhuma imagem (tudo tem
-ilustração SVG de fallback), mas você pode trocar por fotos de verdade:
+O app funciona sem nenhuma imagem (tudo tem ilustração SVG de reserva).
+Quando a imagem existe, ela aparece; quando não existe, nada quebra.
 
-- `produtos/` → use em `AdVisual.imageSrc`, ex.: `"/images/produtos/fone-fundo-branco.jpg"`
-- `mentor/`   → avatar do mentor (troque o componente `MentorAvatar` se quiser foto)
+## Ilustrações das lições (`pill-*.webp`, `boss-*.webp`)
+
+Aparecem no topo do "Papo do Mentor" (campo `image` do card `chat_pill`).
+
+| Arquivo                     | Onde aparece                         |
+| --------------------------- | ------------------------------------ |
+| `pill-preco-dobrado.webp`   | 1.1 O Mito do Preço Dobrado          |
+| `pill-taxas-ocultas.webp`   | 1.2 Taxas Ocultas dos Marketplaces   |
+| `pill-anuncio-capa.webp`    | 1.3 O Anúncio que Vende Sozinho      |
+| `pill-embalagem.webp`       | 1.4 Embalagem e Logística            |
+| `pill-atendimento.webp`     | 1.5 Atendimento que Converte         |
+| `boss-operacao-001.webp`    | Chefão: Operação Pedido #001         |
+| `mentor/leo.webp`           | Avatar do Léo (`track.mentor.avatar`) |
+
+**Padrão para ficar leve sem perder qualidade:**
+
+- WebP, 16:9, **1200×675** (qualidade ~82) → cerca de 20 KB.
+- Junto, uma versão **`-800.webp`** (800×450) com o mesmo nome. O app monta o
+  `srcset` sozinho: celular comum baixa a de 800, tela Retina baixa a de 1200.
+- Avatar do mentor: quadrado, 384×384.
+
+## Outras pastas
+
+- `produtos/` → fotos reais em `AdVisual.imageSrc`, ex.: `"/images/produtos/fone.webp"`
 - Qualquer card aceita `{ kind: "image", src: "/images/...", alt: "..." }`.
-  Se o arquivo não existir, aparece um placeholder elegante com o caminho.
-
-Recomendado: JPG/WebP quadrado 800×800 para produtos.

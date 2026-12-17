@@ -4,7 +4,7 @@
  * reaproveitar num backend (ex.: Edge Function do Supabase).
  */
 import { appConfig } from "@/config/app.config";
-import { allLessons } from "@/lib/content/track";
+import { allLessons, getCard } from "@/lib/content/track";
 import type { UserProgress } from "./types";
 
 const MAX_HEARTS = appConfig.game.maxHearts;
@@ -48,6 +48,9 @@ export function normalize(p: UserProgress, now = new Date()): UserProgress {
   if (last && last !== today && last !== yesterdayKey(now) && p.streak.count > 0) {
     next = { ...next, streak: { ...next.streak, count: 0 } };
   }
+  // Conteúdo atualizado: descarta erros de cards que não existem mais.
+  const mistakes = next.mistakes.filter((m) => getCard(m.cardId));
+  if (mistakes.length !== next.mistakes.length) next = { ...next, mistakes };
   return next;
 }
 

@@ -47,7 +47,9 @@ export function cardPreview(card: Card): string {
     case "order_steps":
       return card.instruction;
     case "boss_chat":
-      return `Atendimento: ${card.customer.name} (${card.rounds.length} rodadas)`;
+      return card.rounds.length > 1
+        ? `Atendimento: ${card.customer.name} (${card.rounds.length} rodadas)`
+        : `${card.customer.name}: ${card.rounds[0]?.messages[0]?.text ?? "atendimento"}`;
   }
 }
 

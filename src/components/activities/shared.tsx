@@ -1,7 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
+import type { LucideIcon } from "lucide-react";
 import type { Card } from "@/lib/content/types";
+import { getIcon, type IconKey } from "@/lib/icons";
 import { cn } from "@/lib/tones";
 
 export interface ActivityResult {
@@ -9,10 +11,14 @@ export interface ActivityResult {
   explanation: string;
   /** Mostrado no feedback quando erra: "Resposta certa: ..." */
   answer?: string;
+  /** Rótulo do `answer` no feedback. Padrão: "Resposta certa". */
+  answerLabel?: string;
   /** true = continua no mesmo card (rodadas do Chefão). */
   stay?: boolean;
   /** Preenchido na última rodada do Chefão. */
   boss?: { reputation: number; passed: boolean };
+  /** Impacto próprio na reputação (opções do boss_chat). Sem ele, o Chefão usa o padrão da lição. */
+  reputationDelta?: number;
 }
 
 export interface ActivityProps<C extends Card> {
@@ -25,6 +31,8 @@ export interface ActivityProps<C extends Card> {
   locked: boolean;
   /** Incrementado quando o usuário toca "Continuar" num resultado `stay`. */
   resumeKey: number;
+  /** true no Chefão: a reputação é exibida pelo player, não pelo card. */
+  sharedReputation?: boolean;
 }
 
 export type OptionState = "idle" | "selected" | "correct" | "wrong" | "dim";
@@ -116,6 +124,12 @@ export function Kicker({ icon, label, className }: { icon: React.ReactNode; labe
       {label}
     </span>
   );
+}
+
+/** Ícone do card (definido no conteúdo) ou o padrão do tipo de atividade. */
+export function KickerIcon({ icon, fallback: Fallback }: { icon?: IconKey; fallback: LucideIcon }) {
+  const Icon = icon ? getIcon(icon) : Fallback;
+  return <Icon size={12} strokeWidth={3} />;
 }
 
 /** Embaralha de forma determinística (seed = id do card), garantindo ordem diferente da original. */

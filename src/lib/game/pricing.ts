@@ -16,11 +16,13 @@ export interface PricingResult {
   markup: number;
 }
 
-export function simulatePrice(price: number, p: PricingParams): PricingResult {
+/** `units` > 1 = kit: o custo do produto multiplica, as taxas fixas por pedido não. */
+export function simulatePrice(price: number, p: PricingParams, units = 1): PricingResult {
+  const productCost = p.productCost * units;
   const commission = (price * p.commissionPct) / 100;
   const tax = (price * p.taxPct) / 100;
   const packaging = p.packaging ?? 0;
-  const totalCosts = commission + tax + p.fixedFee + p.shipping + p.productCost + packaging;
+  const totalCosts = commission + tax + p.fixedFee + p.shipping + productCost + packaging;
   const profit = price - totalCosts;
   return {
     price,
@@ -28,12 +30,12 @@ export function simulatePrice(price: number, p: PricingParams): PricingResult {
     fixedFee: p.fixedFee,
     tax,
     shipping: p.shipping,
-    productCost: p.productCost,
+    productCost,
     packaging,
     totalCosts,
     profit,
     margin: price > 0 ? profit / price : 0,
-    markup: p.productCost > 0 ? (price - p.productCost) / p.productCost : 0,
+    markup: productCost > 0 ? (price - productCost) / productCost : 0,
   };
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, Crown, Lock, Play, RotateCcw, Sparkles, Star, Trophy, Zap } from "lucide-react";
+import { Check, Clock, Crown, Lock, Play, RotateCcw, Sparkles, Star, Trophy, Zap } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Lesson, Module } from "@/lib/content/types";
@@ -80,7 +80,7 @@ function ModuleSection({ module }: { module: Module }) {
             <p className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-white/75">
               Módulo {module.number}
               {locked && (
-                <span className="inline-flex items-center gap-1 rounded-md bg-xp px-1.5 py-0.5 text-[10px] text-white">
+                <span className="inline-flex items-center gap-1 rounded-md bg-xp px-1.5 py-0.5 text-[10px] text-amber-950">
                   <Crown size={10} /> PRO
                 </span>
               )}
@@ -263,15 +263,23 @@ function LessonPopover({ lesson, status, top, arrowX }: { lesson: Lesson; status
   const Icon = getIcon(lesson.icon);
   const locked = status === "locked";
   const boss = lesson.kind === "boss";
+  const ref = useRef<HTMLDivElement>(null);
+
+  // Lição perto do rodapé: rola até o balão ficar inteiro acima do menu inferior
+  useEffect(() => {
+    const t = setTimeout(() => ref.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 120);
+    return () => clearTimeout(t);
+  }, []);
 
   return (
     <motion.div
+      ref={ref}
       initial={{ opacity: 0, scale: 0.9, y: -8 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.9, y: -8 }}
       transition={{ type: "spring", stiffness: 500, damping: 30 }}
       style={{ top, transformOrigin: `${arrowX}px 0px` }}
-      className={cn("absolute -left-4 -right-4 z-20 rounded-3xl border-b-[6px] p-4", locked ? "border-slate-300 bg-slate-100" : boss ? "border-accent-dark bg-accent" : "border-primary-dark bg-primary")}
+      className={cn("absolute -left-4 -right-4 z-20 scroll-mb-28 rounded-3xl border-b-[6px] p-4", locked ? "border-slate-300 bg-slate-100" : boss ? "border-accent-dark bg-accent" : "border-primary-dark bg-primary")}
     >
       <span
         className={cn("absolute -top-2 h-4 w-4 rotate-45", locked ? "bg-slate-100" : boss ? "bg-accent" : "bg-primary")}
@@ -301,6 +309,11 @@ function LessonPopover({ lesson, status, top, arrowX }: { lesson: Lesson; status
             <span className="flex items-center gap-1 rounded-lg bg-white/20 px-2 py-1">
               <Star size={12} className="fill-white" /> {lesson.cards.length} {lesson.cards.length === 1 ? "card" : "cards"}
             </span>
+            {lesson.estimatedMinutes && (
+              <span className="flex items-center gap-1 rounded-lg bg-white/20 px-2 py-1">
+                <Clock size={12} strokeWidth={3} /> ~{lesson.estimatedMinutes} min
+              </span>
+            )}
           </div>
           <button
             type="button"

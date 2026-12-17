@@ -1,7 +1,25 @@
+"use client";
+
+import { useState } from "react";
+import { appConfig } from "@/config/app.config";
 import { cn } from "@/lib/tones";
 
-/** Avatar ilustrado do mentor (SVG). Troque por /public/images/mentor/... se quiser. */
+/** Avatar do mentor: foto da trilha (track.mentor.avatar) com o SVG como reserva. */
 export function MentorAvatar({ size = 48, className }: { size?: number; className?: string }) {
+  const src = appConfig.track.mentor.avatar;
+  const [failed, setFailed] = useState(false);
+  if (src && !failed) {
+    return (
+      <span
+        className={cn("relative inline-flex shrink-0 overflow-hidden rounded-full bg-primary-soft ring-4 ring-white", className)}
+        style={{ width: size, height: size }}
+        aria-hidden
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt="" width={size} height={size} decoding="async" className="h-full w-full object-cover" onError={() => setFailed(true)} />
+      </span>
+    );
+  }
   return (
     <span
       className={cn("relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary-soft ring-4 ring-white", className)}

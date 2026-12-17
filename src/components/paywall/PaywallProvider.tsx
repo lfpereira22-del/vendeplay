@@ -140,7 +140,7 @@ export function PaywallProvider({ children }: { children: React.ReactNode }) {
                               <span className="block text-xs font-semibold text-muted">{p.sub}</span>
                             </span>
                             <span className="font-black text-ink">{p.price}</span>
-                            {p.tag && <span className="absolute -top-2.5 right-4 rounded-full bg-accent px-2 py-0.5 text-[11px] font-black text-white">{p.tag}</span>}
+                            {p.tag && <span className="absolute -top-2.5 right-4 rounded-full bg-accent-dark px-2 py-0.5 text-[11px] font-black text-white">{p.tag}</span>}
                           </button>
                         );
                       })}

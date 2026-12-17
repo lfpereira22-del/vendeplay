@@ -1,13 +1,13 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Check, Swords, X } from "lucide-react";
 import { useState } from "react";
 import type { VisualBattleCard } from "@/lib/content/types";
 import { cn } from "@/lib/tones";
 import { Button } from "@/components/ui/Button";
 import { VisualRenderer } from "@/components/visuals/Visuals";
-import { ActivityLayout, Kicker, Prompt, type ActivityProps } from "./shared";
+import { ActivityLayout, Kicker, KickerIcon, Prompt, type ActivityProps } from "./shared";
 
 export function VisualBattle({ card, onResult, locked }: ActivityProps<VisualBattleCard>) {
   const [selected, setSelected] = useState<"a" | "b" | null>(null);
@@ -63,6 +63,21 @@ export function VisualBattle({ card, onResult, locked }: ActivityProps<VisualBat
         <div className="pointer-events-none">
           <VisualRenderer visual={item.visual} compact />
         </div>
+        <AnimatePresence>
+          {checked && item.reveal && (
+            <motion.p
+              initial={{ opacity: 0, height: 0, y: -6 }}
+              animate={{ opacity: 1, height: "auto", y: 0 }}
+              transition={{ delay: key === card.correct ? 0.15 : 0.3, type: "spring", stiffness: 320, damping: 26 }}
+              className={cn(
+                "overflow-hidden rounded-xl px-2 py-1.5 text-center text-[11.5px] font-extrabold leading-snug",
+                key === card.correct ? "bg-success-dark text-white" : "bg-slate-100 text-slate-600",
+              )}
+            >
+              {item.reveal}
+            </motion.p>
+          )}
+        </AnimatePresence>
       </motion.button>
     );
   };
@@ -75,7 +90,7 @@ export function VisualBattle({ card, onResult, locked }: ActivityProps<VisualBat
         </Button>
       }
     >
-      <Prompt kicker={<Kicker icon={<Swords size={12} strokeWidth={3} />} label="Batalha visual" className="bg-accent-soft text-accent-dark" />}>
+      <Prompt kicker={<Kicker icon={<KickerIcon icon={card.icon} fallback={Swords} />} label="Batalha visual" className="bg-accent-soft text-accent-dark" />}>
         {card.question}
       </Prompt>
       <div className="relative grid grid-cols-2 items-start gap-3">

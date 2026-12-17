@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Flame, RotateCcw, ShieldAlert, Target, Trophy, Zap } from "lucide-react";
+import { getIcon, type IconKey } from "@/lib/icons";
 import { cn } from "@/lib/tones";
 import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
 import { Button } from "@/components/ui/Button";
@@ -17,14 +18,50 @@ export interface CompletionData {
   streak: number;
   passed: boolean;
   boss?: { reputation: number };
+  medal?: { name: string; description: string; icon: IconKey; isNew: boolean };
+}
+
+function MedalCard({ medal }: { medal: NonNullable<CompletionData["medal"]> }) {
+  const Icon = getIcon(medal.icon);
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.7, y: 20 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      transition={{ delay: 1.05, type: "spring", stiffness: 260, damping: 16 }}
+      className="relative mt-5 flex w-full items-center gap-3 overflow-hidden rounded-3xl border-2 border-b-4 border-xp-dark/30 bg-xp-soft p-3.5 text-left"
+    >
+      <motion.span
+        aria-hidden
+        className="pointer-events-none absolute inset-y-0 w-16 -skew-x-12 bg-white/70"
+        initial={{ left: "-20%" }}
+        animate={{ left: "120%" }}
+        transition={{ delay: 1.5, duration: 0.9, ease: "easeInOut" }}
+      />
+      <motion.span
+        initial={{ rotate: -180, scale: 0 }}
+        animate={{ rotate: 0, scale: 1 }}
+        transition={{ delay: 1.15, type: "spring", stiffness: 200, damping: 12 }}
+        className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-4 border-white bg-gradient-to-br from-xp to-accent text-white shadow-lg"
+      >
+        <Icon size={28} strokeWidth={2.4} />
+      </motion.span>
+      <div className="relative min-w-0">
+        <p className="text-[11px] font-black uppercase tracking-wider text-xp-dark">
+          {medal.isNew ? "Medalha desbloqueada!" : "Medalha conquistada"}
+        </p>
+        <p className="text-[17px] font-black leading-tight text-ink">{medal.name}</p>
+        <p className="text-xs font-semibold text-slate-600">{medal.description}</p>
+      </div>
+    </motion.div>
+  );
 }
 
 export function CompletionScreen({ data, onContinue, onRetry }: { data: CompletionData; onContinue: () => void; onRetry?: () => void }) {
   const { passed } = data;
   const stats = [
-    { label: "XP ganho", value: data.xp, suffix: "", prefix: "+", icon: Zap, cls: "bg-xp border-xp-dark", text: "text-xp-dark" },
-    { label: "Precisão", value: Math.round(data.accuracy * 100), suffix: "%", prefix: "", icon: Target, cls: "bg-success border-success-dark", text: "text-success-dark" },
-    { label: "Ofensiva", value: data.streak, suffix: data.streak === 1 ? " dia" : " dias", prefix: "", icon: Flame, cls: "bg-accent border-accent-dark", text: "text-accent-dark" },
+    { label: "XP ganho", value: data.xp, suffix: "", prefix: "+", icon: Zap, cls: "bg-xp-dark border-xp-dark", text: "text-xp-dark" },
+    { label: "Precisão", value: Math.round(data.accuracy * 100), suffix: "%", prefix: "", icon: Target, cls: "bg-success-dark border-success-dark", text: "text-success-dark" },
+    { label: "Ofensiva", value: data.streak, suffix: data.streak === 1 ? " dia" : " dias", prefix: "", icon: Flame, cls: "bg-accent-dark border-accent-dark", text: "text-accent-dark" },
   ];
 
   return (
@@ -85,11 +122,13 @@ export function CompletionScreen({ data, onContinue, onRetry }: { data: Completi
           </motion.p>
         )}
 
+        {passed && data.medal && <MedalCard medal={data.medal} />}
+
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.95 }}
-          className="mt-6 flex w-full items-start gap-3 rounded-3xl border border-line bg-white p-4 text-left"
+          className="mt-5 flex w-full items-start gap-3 rounded-3xl border border-line bg-white p-4 text-left"
         >
           <MentorAvatar size={40} />
           <p className="text-[15px] font-semibold leading-snug text-slate-700">{data.summary}</p>

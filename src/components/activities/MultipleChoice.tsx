@@ -7,7 +7,7 @@ import type { MultipleChoiceCard } from "@/lib/content/types";
 import { getIcon } from "@/lib/icons";
 import { Button } from "@/components/ui/Button";
 import { VisualRenderer } from "@/components/visuals/Visuals";
-import { ActivityLayout, Kicker, LetterBadge, OptionButton, Prompt, type ActivityProps, type OptionState } from "./shared";
+import { ActivityLayout, Kicker, KickerIcon, LetterBadge, OptionButton, Prompt, type ActivityProps, type OptionState } from "./shared";
 
 export function MultipleChoice({ card, onResult, locked }: ActivityProps<MultipleChoiceCard>) {
   const [selected, setSelected] = useState<string | null>(null);
@@ -39,7 +39,7 @@ export function MultipleChoice({ card, onResult, locked }: ActivityProps<Multipl
         </Button>
       }
     >
-      <Prompt kicker={<Kicker icon={<Target size={12} strokeWidth={3} />} label="Quiz rápido" />}>{card.question}</Prompt>
+      <Prompt kicker={<Kicker icon={<KickerIcon icon={card.icon} fallback={Target} />} label="Quiz rápido" />}>{card.question}</Prompt>
       {card.visual && <div className="mb-5">{<VisualRenderer visual={card.visual} />}</div>}
       <div className="space-y-3">
         {card.options.map((o, i) => {

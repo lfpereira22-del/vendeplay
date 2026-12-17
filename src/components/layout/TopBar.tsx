@@ -52,7 +52,7 @@ export function TopBar({ title }: { title?: string }) {
         {title ? <h1 className="text-xl font-black text-ink">{title}</h1> : <Logo size={30} />}
         <div className="flex items-center gap-0.5">
           <Stat
-            label={`Ofensiva de ${progress.streak.count} dias`}
+            label={`Ofensiva de ${progress.streak.count} ${progress.streak.count === 1 ? "dia" : "dias"}`}
             className={activeToday ? "text-accent" : "text-slate-400"}
             icon={<Flame size={22} strokeWidth={2.4} className={activeToday ? "fill-accent/30" : ""} />}
             value={progress.streak.count}

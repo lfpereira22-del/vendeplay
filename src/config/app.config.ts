@@ -41,9 +41,9 @@ export const appConfig = {
     perfectBonusXp: 10,
     /** Meta diária: minutos → XP necessário */
     dailyGoals: [
-      { minutes: 3, xp: 20, label: "Leve", description: "1 lição por dia" },
-      { minutes: 5, xp: 40, label: "Firme", description: "2 lições por dia" },
-      { minutes: 10, xp: 80, label: "Intenso", description: "Modo foguete 🚀" },
+      { minutes: 3, xp: 50, label: "Leve", description: "1 lição por dia" },
+      { minutes: 5, xp: 100, label: "Firme", description: "2 lições por dia" },
+      { minutes: 10, xp: 200, label: "Intenso", description: "Modo foguete 🚀" },
     ],
   },
 

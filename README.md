@@ -60,7 +60,7 @@ src/
     └── ui/                       # Button 3D, BottomSheet, ProgressBar, Confetti…
 public/
 ├── icons/                        # Ícones PWA (svg + png)
-├── images/produtos | mentor      # Slots para fotos reais (opcional)
+├── images/                       # Ilustrações das lições + avatar do mentor (ver images/README.md)
 └── sw.js                         # Service worker (offline do app shell)
 ```
 

@@ -5,7 +5,7 @@ import { Crown, Dumbbell, Heart, HeartCrack, Infinity as InfinityIcon, X } from 
 import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import { appConfig } from "@/config/app.config";
-import type { Card, Lesson } from "@/lib/content/types";
+import type { BossConfig, Card, Lesson } from "@/lib/content/types";
 import { gradedCount } from "@/lib/content/track";
 import * as engine from "@/lib/progress/engine";
 import { ActivityRenderer, type ActivityResult } from "@/components/activities";
@@ -14,8 +14,12 @@ import { useProgress } from "@/components/providers/ProgressProvider";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
+import { BossReputationBar } from "./BossReputationBar";
 import { CompletionScreen, type CompletionData } from "./CompletionScreen";
 import { FeedbackSheet } from "./FeedbackSheet";
+
+const DEFAULT_BOSS: BossConfig = { startReputation: 50, passReputation: 70, correctDelta: 15, wrongDelta: 15 };
+const clampRep = (v: number) => Math.max(0, Math.min(100, v));
 
 export interface PlayItem {
   card: Card;
@@ -41,7 +45,9 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
   const [answeredInCard, setAnsweredInCard] = useState(0);
   const [cardMissed, setCardMissed] = useState(false);
   const [score, setScore] = useState({ correct: 0, total: 0 });
-  const [boss, setBoss] = useState<ActivityResult["boss"]>();
+  const bossCfg = mode === "lesson" && lesson?.kind === "boss" ? (lesson.boss ?? DEFAULT_BOSS) : undefined;
+  const [rep, setRep] = useState(bossCfg?.startReputation ?? 0);
+  const [repDelta, setRepDelta] = useState<{ v: number; key: number } | null>(null);
   const [done, setDone] = useState<CompletionData | null>(null);
   const [confirmExit, setConfirmExit] = useState(false);
   const [outOfHearts, setOutOfHearts] = useState(false);
@@ -54,7 +60,7 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
   const pctDone = (idx + Math.min(1, cardFraction)) / items.length;
 
   const finish = useCallback(
-    (finalScore: { correct: number; total: number }, finalBoss: ActivityResult["boss"]) => {
+    (finalScore: { correct: number; total: number }) => {
       if (!progress) return;
       const accuracy = finalScore.total ? finalScore.correct / finalScore.total : 1;
       const streak = engine.addXp(progress, 0).streak.count;
@@ -75,43 +81,55 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
       }
 
       if (!lesson) return;
-      const passed = lesson.kind === "boss" ? (finalBoss?.passed ?? true) : true;
+      const passed = bossCfg ? rep >= bossCfg.passReputation : true;
+      const medal = passed && lesson.reward ? { ...lesson.reward.medal, isNew: !progress.completedLessons[lesson.id] } : undefined;
       const xp = passed ? engine.calcLessonXp(finalScore.correct, finalScore.total, lesson.xpReward) : finalScore.correct * appConfig.game.xpPerCorrect;
       actions.completeLesson({ lessonId: lesson.id, xp, accuracy, passed });
       setDone({
         title: lesson.kind === "boss" ? (passed ? "Chefão derrotado!" : "Quase, chefe!") : "Lição concluída!",
         subtitle: `${lesson.code} · ${lesson.title}`,
-        summary: passed ? lesson.summary : "A reputação ficou abaixo de 70%. Revise as respostas e tenta de novo — você tá perto!",
+        summary: passed
+          ? lesson.summary
+          : `A reputação ficou abaixo de ${bossCfg?.passReputation ?? 70}%. Revise as respostas e tenta de novo — você tá perto!`,
         xp,
         accuracy,
         streak,
         passed,
-        boss: finalBoss ? { reputation: finalBoss.reputation } : undefined,
+        boss: bossCfg ? { reputation: rep } : undefined,
+        medal,
       });
     },
-    [actions, lesson, mode, progress],
+    [actions, bossCfg, lesson, mode, progress, rep],
   );
 
   const advance = useCallback(
-    (missed: boolean, nextScore = score, nextBoss = boss) => {
+    (missed: boolean, nextScore = score) => {
       if (mode === "review" && !missed) update((p) => engine.resolveMistake(p, item.card.id));
       if (idx + 1 < items.length) {
         setIdx((i) => i + 1);
         setAnsweredInCard(0);
         setCardMissed(false);
       } else {
-        finish(nextScore, nextBoss);
+        finish(nextScore);
       }
     },
-    [boss, finish, idx, item, items.length, mode, score, update],
+    [finish, idx, item, items.length, mode, score, update],
   );
 
   const onResult = (r: ActivityResult) => {
+    // Feedback tátil (Android): toque curto no acerto, duplo no erro
+    try {
+      navigator.vibrate?.(r.correct ? 18 : [35, 50, 35]);
+    } catch {}
     setResult(r);
     setAnsweredInCard((n) => n + 1);
     setScore((s) => ({ correct: s.correct + (r.correct ? 1 : 0), total: s.total + 1 }));
     if (!r.correct) setCardMissed(true);
-    if (r.boss) setBoss(r.boss);
+    if (bossCfg) {
+      const d = r.reputationDelta ?? (r.correct ? bossCfg.correctDelta : -bossCfg.wrongDelta);
+      setRep((v) => clampRep(v + d));
+      setRepDelta({ v: d, key: Date.now() });
+    }
     actions.answer({ correct: r.correct, cardId: item.card.id, lessonId: item.lessonId, review: mode === "review" });
   };
 
@@ -137,7 +155,8 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
     setAnsweredInCard(0);
     setCardMissed(false);
     setScore({ correct: 0, total: 0 });
-    setBoss(undefined);
+    setRep(bossCfg?.startReputation ?? 0);
+    setRepDelta(null);
     setDone(null);
   };
 
@@ -175,11 +194,7 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
         )}
       </header>
 
-      {lesson?.kind === "boss" && idx === items.length - 1 && (
-        <div className="mx-5 mb-2 flex items-center gap-2 rounded-2xl bg-gradient-to-r from-accent to-danger px-3 py-1.5 text-xs font-black uppercase tracking-wider text-white">
-          <Crown size={14} /> Chefão · {lesson.title}
-        </div>
-      )}
+      {bossCfg && lesson && <BossReputationBar title={lesson.title} reputation={rep} pass={bossCfg.passReputation} delta={repDelta} />}
 
       {/* Card atual */}
       <AnimatePresence mode="wait" initial={false}>
@@ -197,6 +212,7 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
             onContinue={() => advance(false)}
             locked={!!result}
             resumeKey={resumeKey}
+            sharedReputation={!!bossCfg}
           />
         </motion.div>
       </AnimatePresence>

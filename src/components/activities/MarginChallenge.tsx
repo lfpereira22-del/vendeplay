@@ -2,33 +2,48 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Calculator, Minus, Plus, Store, Target } from "lucide-react";
-import { useState } from "react";
-import type { MarginChallengeCard } from "@/lib/content/types";
+import { useEffect, useRef, useState } from "react";
+import type { MarginChallengeCard, PriceOption } from "@/lib/content/types";
 import { brl, judgePrice, pct, simulatePrice, type PriceVerdict } from "@/lib/game/pricing";
 import { cn } from "@/lib/tones";
 import { Button } from "@/components/ui/Button";
 import { ProductPhoto } from "@/components/visuals/ProductArt";
-import { ActivityLayout, Kicker, Prompt, type ActivityProps } from "./shared";
+import { ActivityLayout, Kicker, KickerIcon, Prompt, type ActivityProps } from "./shared";
 
 const VERDICT: Record<PriceVerdict, { label: string; cls: string }> = {
-  loss: { label: "Prejuízo!", cls: "bg-danger text-white" },
-  low: { label: "Margem baixa", cls: "bg-xp text-white" },
-  ok: { label: "Lucro saudável", cls: "bg-success text-white" },
+  loss: { label: "Prejuízo!", cls: "bg-danger-dark text-white" },
+  low: { label: "Margem baixa", cls: "bg-xp text-amber-950" },
+  ok: { label: "Lucro saudável", cls: "bg-success-dark text-white" },
   expensive: { label: "Mais caro que o concorrente", cls: "bg-slate-700 text-white" },
 };
 
+const unitsOf = (o?: PriceOption) => Math.max(1, o?.units ?? 1);
+
 export function MarginChallenge({ card, onResult, locked }: ActivityProps<MarginChallengeCard>) {
   const { params, mode } = card;
-  const [price, setPrice] = useState<number | null>(mode.kind === "slider" ? mode.start : null);
+  const [sliderPrice, setSliderPrice] = useState(mode.kind === "slider" ? mode.start : 0);
+  const [choice, setChoice] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
 
-  const sim = price !== null ? simulatePrice(price, params) : null;
+  // Escolheu uma opção → mostra o painel com a barra animando
+  useEffect(() => {
+    if (choice !== null) panelRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [choice]);
+
+  const options = mode.kind === "choice" ? mode.options : [];
+  const picked = mode.kind === "choice" ? (choice !== null ? options[choice] : null) : { price: sliderPrice };
+  const units = unitsOf(picked ?? undefined);
+  const hasKits = options.some((o) => unitsOf(o) > 1);
+  const labeled = options.some((o) => o.label);
+
+  const sim = picked ? simulatePrice(picked.price, params, units) : null;
   const verdict = sim ? judgePrice(sim, card.targetMarginPct, card.competitorPrice) : null;
 
   const fees = [
-    { label: "Custo", value: brl(params.productCost), show: true },
+    { label: hasKits ? "Custo/un." : "Custo", value: brl(params.productCost), show: true },
     { label: "Comissão", value: `${params.commissionPct}%`, show: params.commissionPct > 0 },
-    { label: "Taxa fixa", value: brl(params.fixedFee), show: params.fixedFee > 0 },
+    { label: hasKits ? "Taxa fixa/pedido" : "Taxa fixa", value: brl(params.fixedFee), show: params.fixedFee > 0 },
     { label: "Imposto", value: `${params.taxPct}%`, show: params.taxPct > 0 },
     { label: "Frete", value: brl(params.shipping), show: params.shipping > 0 },
     { label: "Embalagem", value: brl(params.packaging ?? 0), show: (params.packaging ?? 0) > 0 },
@@ -38,48 +53,78 @@ export function MarginChallenge({ card, onResult, locked }: ActivityProps<Margin
     if (!sim || !verdict) return;
     setChecked(true);
     const correct = verdict === "ok";
-    const detail =
-      verdict === "expensive"
-        ? `A ${brl(sim.price)} você fica mais caro que o concorrente (${brl(card.competitorPrice!)}).`
-        : `A ${brl(sim.price)}: lucro de ${brl(sim.profit)} (${pct(sim.margin, 1)} de margem).`;
+    const describe = (price: number, u: number, label?: string) => {
+      const r = simulatePrice(price, params, u);
+      const what = label ? `${label} a ${brl(price)}` : brl(price);
+      return `${what} → ${r.profit >= 0 ? "lucro" : "prejuízo"} de ${brl(Math.abs(r.profit))} (${pct(r.margin, 1)})`;
+    };
+    if (mode.kind === "choice") {
+      const right = options.find((o) => judgePrice(simulatePrice(o.price, params, unitsOf(o)), card.targetMarginPct, card.competitorPrice) === "ok");
+      onResult({
+        correct,
+        explanation: correct ? card.explanation.correct : card.explanation.wrong,
+        answer: correct || !right ? undefined : describe(right.price, unitsOf(right), right.label),
+      });
+      return;
+    }
     onResult({
       correct,
-      explanation: `${correct ? card.explanation.correct : card.explanation.wrong}`,
-      answer: correct ? undefined : detail,
+      explanation: correct ? card.explanation.correct : card.explanation.wrong,
+      answer: correct
+        ? undefined
+        : verdict === "expensive"
+          ? `${brl(sim.price)} fica acima do concorrente (${brl(card.competitorPrice!)})`
+          : describe(sim.price, 1),
+      answerLabel: "Seu preço",
     });
   };
 
   const nudge = (dir: 1 | -1) => {
-    if (mode.kind !== "slider" || price === null) return;
-    setPrice(Math.min(mode.max, Math.max(mode.min, +(price + dir * mode.step).toFixed(2))));
+    if (mode.kind !== "slider") return;
+    setSliderPrice((p) => Math.min(mode.max, Math.max(mode.min, +(p + dir * mode.step).toFixed(2))));
   };
 
   // Segmentos da barra
   const segs = sim
     ? [
-        { key: "Produto", v: sim.productCost + sim.packaging, cls: "bg-slate-400" },
+        { key: units > 1 ? `Produto ×${units}` : "Produto", v: sim.productCost + sim.packaging, cls: "bg-slate-400" },
         { key: "Taxas", v: sim.commission + sim.fixedFee + sim.tax, cls: "bg-accent" },
         { key: "Frete", v: sim.shipping, cls: "bg-sky-500" },
       ].filter((s) => s.v > 0)
     : [];
   const base = sim ? Math.max(sim.price, sim.totalCosts) : 1;
 
+  const goal = card.targetMarginPct > 0 ? `Meta: ${card.targetMarginPct}% de margem` : "Meta: sair no lucro";
+
   return (
     <ActivityLayout
       footer={
-        <Button full disabled={price === null || checked || locked} onClick={check}>
+        <Button full disabled={!picked || checked || locked} onClick={check}>
           Verificar preço
         </Button>
       }
     >
-      <Prompt kicker={<Kicker icon={<Calculator size={12} strokeWidth={3} />} label="Desafio de margem" className="bg-xp-soft text-xp-dark" />}>
+      <Prompt kicker={<Kicker icon={<KickerIcon icon={card.icon} fallback={Calculator} />} label="Desafio de margem" className="bg-xp-soft text-xp-dark" />}>
         {card.question}
       </Prompt>
 
       {/* Produto + custos */}
       <div className="flex gap-3 rounded-3xl border border-line bg-white p-3">
-        <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-line">
-          <ProductPhoto kind={card.product.art} photo="clean" />
+        <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-line">
+          <ProductPhoto kind={card.product.art} photo="clean" quantity={units} />
+          <AnimatePresence>
+            {units > 1 && (
+              <motion.span
+                key={units}
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                exit={{ scale: 0 }}
+                className="absolute right-1 top-1 rounded-md bg-accent-dark px-1.5 text-[10px] font-black text-white"
+              >
+                ×{units}
+              </motion.span>
+            )}
+          </AnimatePresence>
         </div>
         <div className="min-w-0 flex-1">
           <p className="font-extrabold text-ink">{card.product.name}</p>
@@ -95,7 +140,7 @@ export function MarginChallenge({ card, onResult, locked }: ActivityProps<Margin
 
       <div className="mt-3 flex gap-2">
         <span className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-primary-soft px-2 py-2 text-xs font-extrabold text-primary">
-          <Target size={14} strokeWidth={2.6} /> Meta: {card.targetMarginPct}% de margem
+          <Target size={14} strokeWidth={2.6} /> {goal}
         </span>
         {card.competitorPrice && (
           <span className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-slate-100 px-2 py-2 text-xs font-extrabold text-slate-600">
@@ -104,10 +149,68 @@ export function MarginChallenge({ card, onResult, locked }: ActivityProps<Margin
         )}
       </div>
 
+      {mode.kind === "choice" && (
+        <div className={cn("mt-4 grid gap-3", labeled ? "grid-cols-1" : options.length === 3 ? "grid-cols-3" : "grid-cols-2")}>
+          {options.map((o, i) => {
+            const sel = choice === i;
+            const r = simulatePrice(o.price, params, unitsOf(o));
+            const v = judgePrice(r, card.targetMarginPct, card.competitorPrice);
+            const ok = checked && v === "ok";
+            const bad = checked && sel && v !== "ok";
+            return (
+              <motion.button
+                key={`${o.price}-${i}`}
+                type="button"
+                disabled={checked}
+                onClick={() => setChoice(i)}
+                initial={{ opacity: 0, y: 10 }}
+                animate={bad ? { opacity: 1, y: 0, x: [0, -6, 6, -4, 4, 0] } : { opacity: 1, y: 0, scale: ok ? [1, 1.04, 1] : 1 }}
+                transition={{ duration: 0.45, delay: checked ? 0 : 0.05 * i }}
+                className={cn(
+                  "rounded-2xl border-2 border-b-4 bg-white transition-[transform,border-width] duration-75",
+                  labeled ? "flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 px-4 py-3.5 text-left" : "py-4 text-center",
+                  !checked && "active:translate-y-1 active:border-b-2",
+                  !checked && (sel ? "border-primary bg-primary-soft text-primary-dark" : "border-line text-ink"),
+                  ok && "border-success bg-success-soft text-success-dark",
+                  bad && "border-danger bg-danger-soft text-danger-dark",
+                  checked && !ok && !bad && "border-line text-slate-400",
+                )}
+              >
+                {labeled && (
+                  <span className="min-w-0">
+                    <span className="block font-extrabold leading-tight">{o.label}</span>
+                    {unitsOf(o) > 1 && <span className="text-[11px] font-bold opacity-70">{unitsOf(o)} unidades · 1 taxa fixa</span>}
+                  </span>
+                )}
+                <span className={cn("shrink-0 font-black", labeled ? "text-lg" : options.length === 3 ? "text-lg" : "text-xl")}>{brl(o.price)}</span>
+                <AnimatePresence>
+                  {checked && (
+                    <motion.span
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      transition={{ delay: 0.2 + 0.08 * i }}
+                      className={cn(
+                        "block overflow-hidden text-[11px] font-extrabold",
+                        labeled && "basis-full",
+                        r.profit >= 0 ? "text-success-dark" : "text-danger-dark",
+                      )}
+                    >
+                      {r.profit >= 0 ? "+" : "−"}
+                      {brl(Math.abs(r.profit))} · {pct(r.margin, 1)}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </motion.button>
+            );
+          })}
+        </div>
+      )}
       {/* Painel do simulador */}
-      <div className="mt-4 rounded-3xl border border-line bg-white p-4">
+      <div ref={panelRef} className="mt-4 scroll-mb-28 rounded-3xl border border-line bg-white p-4">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-muted">Seu preço</span>
+          <span className="text-xs font-extrabold uppercase tracking-wider text-muted">
+            {picked && "label" in picked && picked.label ? picked.label : "Seu preço"}
+          </span>
           <AnimatePresence mode="popLayout">
             {checked && verdict && (
               <motion.span
@@ -124,13 +227,13 @@ export function MarginChallenge({ card, onResult, locked }: ActivityProps<Margin
         </div>
 
         <div className="mt-1 flex items-end justify-between">
-          <motion.p key={price ?? "x"} initial={{ y: -4, opacity: 0.6 }} animate={{ y: 0, opacity: 1 }} className="text-4xl font-black tracking-tight text-ink">
-            {price !== null ? brl(price) : "R$ —"}
+          <motion.p key={picked?.price ?? "x"} initial={{ y: -4, opacity: 0.6 }} animate={{ y: 0, opacity: 1 }} className="text-4xl font-black tracking-tight text-ink">
+            {picked ? brl(picked.price) : "R$\u00a0—"}
           </motion.p>
           {sim && (
             <p className={cn("text-right text-sm font-extrabold", sim.profit >= 0 ? "text-success" : "text-danger")}>
-              {sim.profit >= 0 ? "+" : ""}
-              {brl(sim.profit)}
+              {sim.profit >= 0 ? "+" : "−"}
+              {brl(Math.abs(sim.profit))}
               <span className="block text-xs text-muted">margem {pct(sim.margin, 1)}</span>
             </p>
           )}
@@ -149,7 +252,7 @@ export function MarginChallenge({ card, onResult, locked }: ActivityProps<Margin
             />
           )}
         </div>
-        {sim && (
+        {sim ? (
           <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-bold text-slate-500">
             {segs.map((s) => (
               <span key={s.key} className="flex items-center gap-1">
@@ -162,9 +265,11 @@ export function MarginChallenge({ card, onResult, locked }: ActivityProps<Margin
               {sim.profit >= 0 ? "Lucro" : "Prejuízo"} {brl(Math.abs(sim.profit))}
             </span>
           </div>
+        ) : (
+          <p className="mt-2 text-[11px] font-bold text-slate-400">Escolha uma opção pra ver pra onde vai cada real.</p>
         )}
 
-        {mode.kind === "slider" && price !== null && (
+        {mode.kind === "slider" && (
           <div className="mt-4 flex items-center gap-2">
             <button type="button" aria-label="Diminuir" disabled={checked} onClick={() => nudge(-1)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-b-4 border-line bg-white text-ink active:translate-y-0.5 active:border-b-2">
               <Minus size={18} strokeWidth={3} />
@@ -175,11 +280,11 @@ export function MarginChallenge({ card, onResult, locked }: ActivityProps<Margin
               min={mode.min}
               max={mode.max}
               step={mode.step}
-              value={price}
+              value={sliderPrice}
               disabled={checked}
               aria-label="Preço de venda"
-              onChange={(e) => setPrice(Number(e.target.value))}
-              style={{ ["--fill" as string]: `${((price - mode.min) / (mode.max - mode.min)) * 100}%` }}
+              onChange={(e) => setSliderPrice(Number(e.target.value))}
+              style={{ ["--fill" as string]: `${((sliderPrice - mode.min) / (mode.max - mode.min)) * 100}%` }}
             />
             <button type="button" aria-label="Aumentar" disabled={checked} onClick={() => nudge(1)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-b-4 border-line bg-white text-ink active:translate-y-0.5 active:border-b-2">
               <Plus size={18} strokeWidth={3} />
@@ -188,35 +293,6 @@ export function MarginChallenge({ card, onResult, locked }: ActivityProps<Margin
         )}
       </div>
 
-      {mode.kind === "choice" && (
-        <div className="mt-4 grid grid-cols-2 gap-3">
-          {mode.prices.map((p) => {
-            const sel = price === p;
-            const r = simulatePrice(p, params);
-            const v = judgePrice(r, card.targetMarginPct, card.competitorPrice);
-            const ok = checked && v === "ok";
-            const bad = checked && sel && v !== "ok";
-            return (
-              <button
-                key={p}
-                type="button"
-                disabled={checked}
-                onClick={() => setPrice(p)}
-                className={cn(
-                  "rounded-2xl border-2 border-b-4 bg-white py-4 text-xl font-black transition-[transform,border-width] duration-75",
-                  !checked && "active:translate-y-1 active:border-b-2",
-                  !checked && (sel ? "border-primary bg-primary-soft text-primary-dark" : "border-line text-ink"),
-                  ok && "border-success bg-success-soft text-success-dark",
-                  bad && "border-danger bg-danger-soft text-danger-dark",
-                  checked && !ok && !bad && "border-line text-slate-400",
-                )}
-              >
-                {brl(p)}
-              </button>
-            );
-          })}
-        </div>
-      )}
     </ActivityLayout>
   );
 }

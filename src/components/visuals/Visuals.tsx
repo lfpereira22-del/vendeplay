@@ -10,6 +10,7 @@ import type {
   ChecklistVisual,
   CompareVisual,
   ImageVisual,
+  LabelVisual,
   SearchVisual,
   StatVisual,
   Visual,
@@ -38,7 +39,7 @@ export function AdMockup({ v, compact }: { v: AdVisual } & VisualProps) {
           <ProductPhoto kind={v.product} photo={v.photo} quantity={v.quantity} />
         )}
         {v.badge && (
-          <span className="absolute left-2 top-2 rounded-lg bg-accent px-2 py-0.5 text-[10px] font-black tracking-wider text-white shadow">
+          <span className="absolute left-2 top-2 rounded-lg bg-accent-dark px-2 py-0.5 text-[10px] font-black tracking-wider text-white shadow">
             {v.badge}
           </span>
         )}
@@ -47,6 +48,11 @@ export function AdMockup({ v, compact }: { v: AdVisual } & VisualProps) {
         <p className={cn("line-clamp-2 font-semibold leading-snug text-slate-700", compact ? "text-[11px]" : "text-sm")}>{v.title}</p>
         {v.oldPrice && <p className="text-[10px] text-slate-400 line-through">{brl(v.oldPrice)}</p>}
         <p className={cn("font-black text-ink", compact ? "text-base" : "text-xl")}>{brl(v.price)}</p>
+        {v.note && (
+          <p className={cn("inline-block rounded-md bg-accent-soft font-extrabold text-accent-dark", compact ? "px-1.5 py-0.5 text-[10px]" : "px-2 py-0.5 text-xs")}>
+            {v.note}
+          </p>
+        )}
         {v.freeShipping && (
           <p className={cn("flex items-center gap-1 font-bold text-success", compact ? "text-[10px]" : "text-xs")}>
             <Truck size={compact ? 11 : 13} strokeWidth={2.6} /> Frete grátis
@@ -219,6 +225,62 @@ export function BoxMockup({ v, compact }: { v: BoxVisual } & VisualProps) {
   );
 }
 
+/* --------------------------- Etiqueta --------------------------- */
+
+const BARS = [2, 1, 3, 1, 1, 2, 1, 3, 2, 1, 1, 2, 3, 1, 2, 1];
+
+function Barcode({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
+  const total = BARS.reduce((a, b) => a + b, 0) * 2;
+  const unit = w / total;
+  let cx = x;
+  return (
+    <g>
+      {BARS.map((b, i) => {
+        const rect = <rect key={i} x={cx} y={y} width={b * unit} height={h} fill="#0F172A" />;
+        cx += b * unit * 2;
+        return rect;
+      })}
+    </g>
+  );
+}
+
+export function LabelMockup({ v, compact }: { v: LabelVisual } & VisualProps) {
+  const flat = v.state === "flat";
+  return (
+    <div className={cn("rounded-2xl border border-line bg-white text-center", compact ? "p-2.5" : "p-4")}>
+      <svg viewBox="0 0 120 100" className={cn("mx-auto w-full", compact ? "max-w-[150px]" : "max-w-[220px]")}>
+        {/* caixa */}
+        <path d="M14 38l18-14h76l-18 14z" fill="#E7BE85" />
+        <path d="M90 38l18-14v48l-18 14z" fill="#B98546" />
+        <rect x="14" y="38" width="76" height="48" fill="#D6A26A" />
+        {flat ? (
+          <g>
+            <rect x="26" y="45" width="52" height="34" rx="2" fill="#fff" stroke="#CBD5E1" />
+            <rect x="30" y="49" width="22" height="3" rx="1.5" fill="#94A3B8" />
+            <rect x="30" y="54" width="14" height="3" rx="1.5" fill="#CBD5E1" />
+            <Barcode x={30} y={60} w={44} h={14} />
+            {/* laser do leitor (vermelho nos dois lados: não entrega a resposta) */}
+            <rect x="22" y="66" width="60" height="1.6" fill="#EF4444" opacity=".85" />
+          </g>
+        ) : (
+          <g>
+            {/* metade na frente */}
+            <rect x="58" y="45" width="32" height="34" fill="#fff" stroke="#CBD5E1" />
+            <Barcode x={62} y={60} w={30} h={14} />
+            {/* metade dobrada na lateral */}
+            <path d="M90 45l12-9.3v34L90 79z" fill="#F1F5F9" stroke="#CBD5E1" />
+            <path d="M92 60l2-1.6v14L92 74zM95.5 57.3l1.5-1.2v14l-1.5 1.2zM98.5 55l1.5-1.2v14l-1.5 1.2z" fill="#334155" opacity=".7" />
+            {/* vinco */}
+            <path d="M90 44v36" stroke="#94A3B8" strokeWidth="1.2" strokeDasharray="2 2" />
+            <rect x="54" y="66" width="52" height="1.6" fill="#EF4444" opacity=".85" />
+          </g>
+        )}
+      </svg>
+      {v.caption && <p className={cn("font-semibold text-muted", compact ? "mt-1 text-[10px] leading-snug" : "mt-2 text-xs")}>{v.caption}</p>}
+    </div>
+  );
+}
+
 /* --------------------------- Chat --------------------------- */
 
 export function ChatMockup({ v, compact }: { v: ChatVisual } & VisualProps) {
@@ -316,6 +378,8 @@ export function VisualRenderer({ visual, compact }: { visual: Visual } & VisualP
       return <ChecklistCard v={visual} />;
     case "stat":
       return <StatCard v={visual} />;
+    case "label":
+      return <LabelMockup v={visual} compact={compact} />;
     case "image":
       return <ImageSlot v={visual} />;
   }

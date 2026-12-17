@@ -33,6 +33,8 @@ export interface AdVisual {
   /** Opcional: foto real em /public/images/... (substitui a ilustração). */
   imageSrc?: string;
   badge?: string;
+  /** Linha de destaque abaixo do preço (ex.: "Taxa fixa: R$ 6,00"). */
+  note?: string;
 }
 
 export interface BreakdownVisual {
@@ -85,6 +87,13 @@ export interface StatVisual {
   label: string;
 }
 
+/** Etiqueta de envio colada na caixa: plana (lê) ou dobrada na quina (não lê). */
+export interface LabelVisual {
+  kind: "label";
+  state: "flat" | "folded";
+  caption?: string;
+}
+
 export interface ImageVisual {
   kind: "image";
   src: string;
@@ -102,6 +111,7 @@ export type Visual =
   | ChatVisual
   | ChecklistVisual
   | StatVisual
+  | LabelVisual
   | ImageVisual;
 
 /* ----------------------------- CARDS ----------------------------- */
@@ -113,12 +123,22 @@ export interface Explanation {
 
 interface BaseCard {
   id: string;
+  /** Ícone do card (aparece na etiqueta acima da pergunta). */
+  icon?: IconKey;
 }
 
 export interface ChatPillCard extends BaseCard {
   type: "chat_pill";
+  /** Selo curto acima da fala (ex.: "Papo Reto"). */
+  badge?: string;
+  /** Frase de impacto em negrito no topo do balão. */
+  title?: string;
   /** Fala do mentor (até ~3 linhas). Use **negrito** para destacar. */
   message: string;
+  /** Caixa de destaque ("regra de ouro") abaixo da fala. */
+  highlight?: string;
+  /** Imagem opcional em /public/images. Enquanto não existir, mostra o `visual`. */
+  image?: string;
   visual?: Visual;
   cta?: string;
 }
@@ -132,11 +152,18 @@ export interface MultipleChoiceCard extends BaseCard {
   explanation: Explanation;
 }
 
+export interface BattleSide {
+  label: string;
+  visual: Visual;
+  /** Revelado só depois de verificar (não entrega a resposta antes). */
+  reveal?: string;
+}
+
 export interface VisualBattleCard extends BaseCard {
   type: "visual_battle";
   question: string;
-  a: { label: string; visual: Visual };
-  b: { label: string; visual: Visual };
+  a: BattleSide;
+  b: BattleSide;
   correct: "a" | "b";
   explanation: Explanation;
 }
@@ -160,16 +187,25 @@ export interface PricingParams {
   packaging?: number;
 }
 
+export interface PriceOption {
+  price: number;
+  /** Ex.: "Kit com 3". Sem label, o botão mostra só o preço. */
+  label?: string;
+  /** Unidades vendidas nesse preço (kits). Custo = productCost × units. Padrão 1. */
+  units?: number;
+}
+
 export interface MarginChallengeCard extends BaseCard {
   type: "margin_challenge";
   question: string;
   product: { name: string; art: ProductArt };
   params: PricingParams;
+  /** 0 = basta sair no lucro. */
   targetMarginPct: number;
   competitorPrice?: number;
   mode:
     | { kind: "slider"; min: number; max: number; step: number; start: number }
-    | { kind: "choice"; prices: number[] };
+    | { kind: "choice"; options: PriceOption[] };
   explanation: Explanation;
 }
 
@@ -189,10 +225,12 @@ export interface BossRound {
 
 export interface BossChatCard extends BaseCard {
   type: "boss_chat";
-  customer: { name: string; initials: string };
-  storeName: string;
-  startReputation: number;
-  passReputation: number;
+  /** `role` substitui o "Cliente" no cabeçalho (ex.: "Pré-venda"). */
+  customer: { name: string; initials: string; role?: string };
+  storeName?: string;
+  /** Usados quando o card roda sozinho. No Chefão vale a reputação da lição. */
+  startReputation?: number;
+  passReputation?: number;
   rounds: BossRound[];
 }
 
@@ -216,9 +254,29 @@ export interface Lesson {
   icon: IconKey;
   kind: "lesson" | "boss";
   xpReward: number;
+  estimatedMinutes?: number;
+  /** Só no Chefão: reputação compartilhada por todas as decisões da lição. */
+  boss?: BossConfig;
+  /** Medalha conquistada ao concluir a lição. */
+  reward?: { medal: Medal };
   /** Resumo em 1 frase mostrado na tela de conclusão. */
   summary: string;
   cards: Card[];
+}
+
+export interface BossConfig {
+  startReputation: number;
+  passReputation: number;
+  /** Pontos ganhos/perdidos por acerto/erro em cards sem valor próprio. */
+  correctDelta: number;
+  wrongDelta: number;
+}
+
+export interface Medal {
+  id: string;
+  name: string;
+  description: string;
+  icon: IconKey;
 }
 
 export interface Module {
@@ -242,7 +300,8 @@ export interface Track {
   id: string;
   appName: string;
   niche: string;
-  mentor: { name: string; role: string };
+  /** `avatar`: foto em /public/images (opcional; sem ela usa o avatar em SVG). */
+  mentor: { name: string; role: string; avatar?: string };
   onboarding: {
     levels: OnboardingOption[];
     goals: OnboardingOption[];

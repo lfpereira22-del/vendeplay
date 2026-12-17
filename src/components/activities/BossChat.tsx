@@ -17,12 +17,25 @@ function repColor(v: number) {
   return { bar: "bg-danger", text: "text-danger" };
 }
 
-export function BossChat({ card, onResult, locked, resumeKey }: ActivityProps<BossChatCard>) {
+const DEFAULT_START = 60;
+const DEFAULT_PASS = 70;
+
+export function BossChat({
+  card,
+  onResult,
+  locked,
+  resumeKey,
+  sharedReputation,
+}: ActivityProps<BossChatCard>) {
+  const passReputation = card.passReputation ?? DEFAULT_PASS;
+  const multiRound = card.rounds.length > 1;
   const [round, setRound] = useState(0);
   const [shown, setShown] = useState(0);
   const [replies, setReplies] = useState<Reply[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
-  const [reputation, setReputation] = useState(card.startReputation);
+  const [reputation, setReputation] = useState(
+    card.startReputation ?? DEFAULT_START,
+  );
   const [delta, setDelta] = useState<{ v: number; key: number } | null>(null);
   const lastResume = useRef(resumeKey);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -36,7 +49,12 @@ export function BossChat({ card, onResult, locked, resumeKey }: ActivityProps<Bo
   // Revela as mensagens da rodada uma a uma (com "digitando...")
   useEffect(() => {
     if (shown >= current.messages.length) return;
-    const delay = current.messages[shown].from === "customer" ? (shown === 0 && round === 0 ? 500 : 1000) : 650;
+    const delay =
+      current.messages[shown].from === "customer"
+        ? shown === 0 && round === 0
+          ? 500
+          : 1000
+        : 650;
     const t = setTimeout(() => setShown((s) => s + 1), delay);
     return () => clearTimeout(t);
   }, [shown, round, current.messages]);
@@ -68,9 +86,15 @@ export function BossChat({ card, onResult, locked, resumeKey }: ActivityProps<Bo
     onResult({
       correct: opt.correct,
       explanation: opt.feedback,
-      answer: opt.correct ? undefined : current.options.find((o) => o.correct)?.text,
+      answer: opt.correct
+        ? undefined
+        : current.options.find((o) => o.correct)?.text,
       stay: !isLast,
-      boss: isLast ? { reputation: next, passed: next >= card.passReputation } : undefined,
+      reputationDelta: opt.reputation,
+      boss:
+        isLast && !sharedReputation
+          ? { reputation: next, passed: next >= passReputation }
+          : undefined,
     });
   };
 
@@ -96,74 +120,116 @@ export function BossChat({ card, onResult, locked, resumeKey }: ActivityProps<Bo
             <span className="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-success" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate font-extrabold text-ink">{card.customer.name}</p>
-            <p className="text-xs font-semibold text-muted">Cliente · {card.storeName}</p>
+            <p className="truncate font-extrabold text-ink">
+              {card.customer.name}
+            </p>
+            <p className="truncate text-xs font-semibold text-muted">
+              {card.customer.role ?? "Cliente"}
+              {card.storeName && ` · ${card.storeName}`}
+            </p>
           </div>
-          <span className="rounded-xl bg-accent-soft px-2.5 py-1 text-xs font-black text-accent-dark">
-            Rodada {round + 1}/{card.rounds.length}
-          </span>
+          {multiRound && (
+            <span className="shrink-0 rounded-xl bg-accent-soft px-2.5 py-1 text-xs font-black text-accent-dark">
+              Rodada {round + 1}/{card.rounds.length}
+            </span>
+          )}
         </div>
 
-        <div className="mt-3">
-          <div className="mb-1.5 flex items-center justify-between text-xs font-extrabold">
-            <span className="flex items-center gap-1 text-slate-600">
-              <ShieldCheck size={14} className={rc.text} strokeWidth={2.6} /> Reputação da Loja
-            </span>
-            <span className="relative flex items-center gap-1.5">
-              <span className="flex">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} size={12} className={i < stars ? "fill-xp text-xp" : "text-slate-300"} />
-                ))}
+        {!sharedReputation && (
+          <div className="mt-3">
+            <div className="mb-1.5 flex items-center justify-between text-xs font-extrabold">
+              <span className="flex items-center gap-1 text-slate-600">
+                <ShieldCheck size={14} className={rc.text} strokeWidth={2.6} />{" "}
+                Reputação da Loja
               </span>
-              <span className={rc.text}>{reputation}%</span>
-              <AnimatePresence>
-                {delta && (
-                  <motion.span
-                    key={delta.key}
-                    initial={{ opacity: 0, y: 6, scale: 0.6 }}
-                    animate={{ opacity: [0, 1, 1, 0], y: -22, scale: 1 }}
-                    transition={{ duration: 1.4 }}
-                    className={cn("absolute -right-1 -top-1 rounded-full px-1.5 text-[11px] font-black text-white", delta.v >= 0 ? "bg-success" : "bg-danger")}
-                  >
-                    {delta.v > 0 ? `+${delta.v}` : delta.v}
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            </span>
+              <span className="relative flex items-center gap-1.5">
+                <span className="flex">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star
+                      key={i}
+                      size={12}
+                      className={
+                        i < stars ? "fill-xp text-xp" : "text-slate-300"
+                      }
+                    />
+                  ))}
+                </span>
+                <span className={rc.text}>{reputation}%</span>
+                <AnimatePresence>
+                  {delta && (
+                    <motion.span
+                      key={delta.key}
+                      initial={{ opacity: 0, y: 6, scale: 0.6 }}
+                      animate={{ opacity: [0, 1, 1, 0], y: -22, scale: 1 }}
+                      transition={{ duration: 1.4 }}
+                      className={cn(
+                        "absolute -right-1 -top-1 rounded-full px-1.5 text-[11px] font-black text-white",
+                        delta.v >= 0 ? "bg-success" : "bg-danger",
+                      )}
+                    >
+                      {delta.v > 0 ? `+${delta.v}` : delta.v}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </span>
+            </div>
+            <div className="relative h-3.5 overflow-hidden rounded-full bg-line">
+              <motion.div
+                className={cn("h-full rounded-full", rc.bar)}
+                initial={false}
+                animate={{ width: `${reputation}%` }}
+                transition={{ type: "spring", stiffness: 120, damping: 14 }}
+              />
+              <span
+                className="absolute inset-y-0 w-0.5 bg-ink/40"
+                style={{ left: `${passReputation}%` }}
+                title="Mínimo para vencer"
+              />
+            </div>
           </div>
-          <div className="relative h-3.5 overflow-hidden rounded-full bg-line">
-            <motion.div
-              className={cn("h-full rounded-full", rc.bar)}
-              initial={false}
-              animate={{ width: `${reputation}%` }}
-              transition={{ type: "spring", stiffness: 120, damping: 14 }}
-            />
-            <span className="absolute inset-y-0 w-0.5 bg-ink/40" style={{ left: `${card.passReputation}%` }} title="Mínimo para vencer" />
-          </div>
-        </div>
+        )}
 
-        <div className="mt-3 grid grid-cols-3 gap-1.5">
-          {card.rounds.map((r, i) => {
-            const Icon = getIcon(r.icon);
-            const res = replies[i];
-            return (
-              <div
-                key={r.id}
-                className={cn(
-                  "flex items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[11px] font-extrabold",
-                  res ? (res.correct ? "bg-success-soft text-success-dark" : "bg-danger-soft text-danger-dark") : i === round ? "bg-primary-soft text-primary" : "bg-slate-100 text-slate-400",
-                )}
-              >
-                {res ? res.correct ? <Check size={12} strokeWidth={3.5} /> : <X size={12} strokeWidth={3.5} /> : <Icon size={12} strokeWidth={2.8} />}
-                <span className="truncate">{r.title}</span>
-              </div>
-            );
-          })}
-        </div>
+        {multiRound && (
+          <div className="mt-3 grid grid-cols-3 gap-1.5">
+            {card.rounds.map((r, i) => {
+              const Icon = getIcon(r.icon);
+              const res = replies[i];
+              return (
+                <div
+                  key={r.id}
+                  className={cn(
+                    "flex items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[11px] font-extrabold",
+                    res
+                      ? res.correct
+                        ? "bg-success-soft text-success-dark"
+                        : "bg-danger-soft text-danger-dark"
+                      : i === round
+                        ? "bg-primary-soft text-primary"
+                        : "bg-slate-100 text-slate-400",
+                  )}
+                >
+                  {res ? (
+                    res.correct ? (
+                      <Check size={12} strokeWidth={3.5} />
+                    ) : (
+                      <X size={12} strokeWidth={3.5} />
+                    )
+                  ) : (
+                    <Icon size={12} strokeWidth={2.8} />
+                  )}
+                  <span className="truncate">{r.title}</span>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Conversa */}
-      <div ref={scrollRef} className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-5 pb-4 pt-2">
+      <div
+        ref={scrollRef}
+        className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-5 pb-4 pt-2"
+      >
         <div className="flex flex-col gap-2.5">
           {card.rounds.slice(0, round + 1).map((r, ri) => {
             const msgs = ri < round ? r.messages : r.messages.slice(0, shown);
@@ -171,7 +237,8 @@ export function BossChat({ card, onResult, locked, resumeKey }: ActivityProps<Bo
               <div key={r.id} className="flex flex-col gap-2.5">
                 {ri > 0 && (
                   <div className="my-1 flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-400">
-                    <span className="h-px flex-1 bg-line" /> {r.title} <span className="h-px flex-1 bg-line" />
+                    <span className="h-px flex-1 bg-line" /> {r.title}{" "}
+                    <span className="h-px flex-1 bg-line" />
                   </div>
                 )}
                 {msgs.map((m, mi) =>
@@ -182,7 +249,11 @@ export function BossChat({ card, onResult, locked, resumeKey }: ActivityProps<Bo
                       animate={{ opacity: 1, scale: 1 }}
                       className="mx-auto flex max-w-[92%] items-start gap-1.5 rounded-2xl bg-xp-soft px-3 py-2 text-center text-[12.5px] font-bold text-xp-dark"
                     >
-                      <Info size={14} className="mt-0.5 shrink-0" strokeWidth={2.6} />
+                      <Info
+                        size={14}
+                        className="mt-0.5 shrink-0"
+                        strokeWidth={2.6}
+                      />
                       {m.text}
                     </motion.div>
                   ) : (
@@ -219,17 +290,32 @@ export function BossChat({ card, onResult, locked, resumeKey }: ActivityProps<Bo
                   key={i}
                   className="h-2 w-2 rounded-full bg-slate-400"
                   animate={{ y: [0, -4, 0] }}
-                  transition={{ duration: 0.6, repeat: Infinity, delay: i * 0.15 }}
+                  transition={{
+                    duration: 0.6,
+                    repeat: Infinity,
+                    delay: i * 0.15,
+                  }}
                 />
               ))}
             </div>
           )}
 
           {allShown && !answered && (
-            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mt-2 space-y-2.5">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-muted">Sua resposta</p>
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mt-2 space-y-2.5"
+            >
+              <p className="text-xs font-extrabold uppercase tracking-wider text-muted">
+                Sua resposta
+              </p>
               {current.options.map((o) => (
-                <OptionButton key={o.id} state={optState(o)} onClick={() => setSelected(o.id)} className="py-3 text-[14px]">
+                <OptionButton
+                  key={o.id}
+                  state={optState(o)}
+                  onClick={() => setSelected(o.id)}
+                  className="py-3 text-[14px]"
+                >
                   {o.text}
                 </OptionButton>
               ))}
@@ -239,7 +325,11 @@ export function BossChat({ card, onResult, locked, resumeKey }: ActivityProps<Bo
       </div>
 
       <div className="border-t border-line bg-bg/90 px-5 pb-[max(env(safe-area-inset-bottom),16px)] pt-4 backdrop-blur">
-        <Button full disabled={!selected || answered || locked || !allShown} onClick={send}>
+        <Button
+          full
+          disabled={!selected || answered || locked || !allShown}
+          onClick={send}
+        >
           Enviar resposta
         </Button>
       </div>

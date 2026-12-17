@@ -1,9 +1,10 @@
 "use client";
 
-import { BookOpenCheck, CloudCheck, CloudOff, Crown, Flame, RefreshCw, RotateCcw, Smartphone, Target, Trophy, Zap } from "lucide-react";
+import { BookOpenCheck, CloudCheck, CloudOff, Crown, Flame, Lock, RefreshCw, RotateCcw, Smartphone, Target, Trophy, Zap } from "lucide-react";
 import { useState } from "react";
 import { appConfig } from "@/config/app.config";
 import { allLessons, track } from "@/lib/content/track";
+import { getIcon } from "@/lib/icons";
 import { cn } from "@/lib/tones";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { RequireOnboarding } from "@/components/layout/RequireOnboarding";
@@ -35,6 +36,7 @@ function Profile() {
   const accuracy = progress.stats.answered ? Math.round((progress.stats.correct / progress.stats.answered) * 100) : 0;
   const level = track.onboarding.levels.find((l) => l.id === progress.onboarding.level);
   const goal = track.onboarding.goals.find((g) => g.id === progress.onboarding.goal);
+  const medals = allLessons.flatMap((r) => (r.lesson.reward ? [{ ...r.lesson.reward.medal, lesson: r.lesson, earned: !!progress.completedLessons[r.lesson.id] }] : []));
 
   const stats = [
     { icon: Zap, label: "XP total", value: progress.xp, cls: "text-xp bg-xp-soft" },
@@ -78,6 +80,33 @@ function Profile() {
           </p>
         </div>
       </div>
+
+      {medals.length > 0 && (
+        <>
+          <h3 className="mb-3 mt-7 px-1 text-xs font-black uppercase tracking-wider text-muted">Medalhas</h3>
+          <div className="space-y-2.5">
+            {medals.map((m) => {
+              const Icon = getIcon(m.icon);
+              return (
+                <div key={m.id} className={cn("flex items-center gap-3 rounded-3xl border p-3.5", m.earned ? "border-xp/40 bg-xp-soft" : "border-line bg-white")}>
+                  <span
+                    className={cn(
+                      "flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-4",
+                      m.earned ? "border-white bg-gradient-to-br from-xp to-accent text-white shadow-md" : "border-slate-100 bg-slate-100 text-slate-400",
+                    )}
+                  >
+                    {m.earned ? <Icon size={24} strokeWidth={2.4} /> : <Lock size={20} strokeWidth={2.6} />}
+                  </span>
+                  <div className="min-w-0">
+                    <p className={cn("font-black leading-tight", m.earned ? "text-ink" : "text-slate-500")}>{m.name}</p>
+                    <p className="text-xs font-semibold text-muted">{m.earned ? m.description : `Vença o ${m.lesson.kind === "boss" ? "Chefão" : `lição ${m.lesson.code}`}: ${m.lesson.title}`}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </>
+      )}
 
       <SyncCard status={syncStatus} />
 

@@ -7,7 +7,7 @@ import type { OrderStepsCard } from "@/lib/content/types";
 import { getIcon } from "@/lib/icons";
 import { cn } from "@/lib/tones";
 import { Button } from "@/components/ui/Button";
-import { ActivityLayout, Kicker, Prompt, seededShuffle, type ActivityProps } from "./shared";
+import { ActivityLayout, Kicker, KickerIcon, Prompt, seededShuffle, type ActivityProps } from "./shared";
 
 export function OrderSteps({ card, onResult, locked }: ActivityProps<OrderStepsCard>) {
   const shuffled = useMemo(() => seededShuffle(card.steps, card.id), [card]);
@@ -77,7 +77,7 @@ export function OrderSteps({ card, onResult, locked }: ActivityProps<OrderStepsC
         </div>
       }
     >
-      <Prompt kicker={<Kicker icon={<Layers size={12} strokeWidth={3} />} label="Monte a ordem" className="bg-success-soft text-success-dark" />}>
+      <Prompt kicker={<Kicker icon={<KickerIcon icon={card.icon} fallback={Layers} />} label="Monte a ordem" className="bg-success-soft text-success-dark" />}>
         {card.instruction}
       </Prompt>
 
