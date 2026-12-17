@@ -237,7 +237,7 @@ function LessonNode({ lesson, status, onClick }: { lesson: Lesson; status: Lesso
 
       {isCurrent && (
         <motion.span
-          className="absolute rounded-full border-4 border-primary/40"
+          className={cn("absolute rounded-full border-4", boss ? "border-accent/40" : "border-primary/40")}
           style={{ width: size + 18, height: size + 18, top: -9 }}
           animate={{ scale: [1, 1.12, 1], opacity: [0.8, 0.2, 0.8] }}
           transition={{ duration: 1.8, repeat: Infinity }}
@@ -251,9 +251,11 @@ function LessonNode({ lesson, status, onClick }: { lesson: Lesson; status: Lesso
         aria-label={`${lesson.code} ${lesson.title}`}
         className={cn(
           "relative flex items-center justify-center rounded-full border-b-[7px] transition-[transform,border-width] duration-75 active:translate-y-1.5 active:border-b-[2px]",
-          NODE_STYLE[status],
-          boss && status === "current" && "border-accent-dark bg-accent",
-          boss && status === "completed" && "border-xp-dark bg-xp",
+          boss && status === "current"
+            ? "border-accent-dark bg-accent text-white"
+            : boss && status === "completed"
+              ? "border-xp-dark bg-xp text-white"
+              : NODE_STYLE[status],
         )}
         style={{ width: size, height: size }}
       >
