@@ -748,7 +748,8 @@ export const trackEcommerce: Track = {
       title: "Escalando suas Vendas",
       subtitle: "Ads, curva ABC, kits, live commerce e fornecedor",
       icon: "trending",
-      premium: true,
+      // Liberado de graça até a cobrança do Pro existir. Para voltar a ser Pro: true.
+      premium: false,
       lessons: [
         /* ---------------------------- 2.1 ---------------------------- */
         {
