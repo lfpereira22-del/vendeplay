@@ -1,16 +1,35 @@
 # VendePlay · Prompts de imagens (lote 2)
 
-Como usar no Nano Banana:
+> **Não envie este arquivo inteiro ao Nano Banana.** Ele gera uma imagem por
+> pedido: mande **um bloco cinza por vez**, na mesma conversa.
 
-1. Anexe uma imagem já aprovada como referência e escreva antes do prompt:
-   *"Use esta imagem como referência de estilo."*
-   - Cenas e objetos → anexe `boss-operacao-001` ou `pill-kits`.
-   - Personagens → anexe o avatar do **Léo**.
-2. Cole o prompt inteiro (já inclui o estilo).
-3. Me mande as imagens com o **nome do arquivo** (ou na ordem abaixo).
+## Passo a passo
 
-Se vier texto escrito na imagem: *"Remove all text and letters"*.
-Se o objeto ficar grande demais: *"Zoom out, more empty space around"*.
+**1. Primeira mensagem (só uma vez).** Anexe a imagem `pill-kits` (ou
+`boss-operacao-001`) e cole:
+
+```
+Vou te pedir várias ilustrações para um app. Todas devem seguir exatamente o estilo da imagem anexada: render 3D tipo massinha, materiais foscos, formas arredondadas, luz suave de estúdio, fundo branco-gelo, cores roxo índigo, laranja, dourado e verde. Nunca coloque textos, letras, números ou logos. Vou mandar um pedido por vez. Responda apenas com a imagem.
+```
+
+**2. Uma imagem por vez.** Copie só o bloco cinza da imagem, cole e envie.
+Ficou boa? Salve com o nome do título (ex.: `licao-concluida`) e vá para a próxima.
+
+**3. Rostos dos clientes (Lote B).** Antes do B1, anexe o avatar do **Léo** e escreva:
+
+```
+Agora mude a referência: use este personagem como estilo para os próximos retratos.
+```
+
+**4. Fone com foto ruim (D1).** Anexe a imagem do fone (`exemplo-fone-capa`) junto com o prompt.
+
+**Ajustes rápidos:**
+- Veio texto na imagem → `Remove all text and letters`
+- Objeto grande demais → `Zoom out, more empty space around`
+- Estilo começou a fugir → anexe de novo a imagem de referência.
+
+**Ordem sugerida:** Lote A primeiro (é o que mais muda a experiência), depois B, C, D e E.
+Pode me mandar aos poucos, com o nome do arquivo ou na ordem deste guia.
 
 ---
 
