@@ -9,7 +9,7 @@
 `boss-operacao-001`) e cole:
 
 ```
-Vou te pedir várias ilustrações para um app. Todas devem seguir exatamente o estilo da imagem anexada: render 3D tipo massinha, materiais foscos, formas arredondadas, luz suave de estúdio, fundo branco-gelo, cores roxo índigo, laranja, dourado e verde. Nunca coloque textos, letras, números ou logos. Vou mandar um pedido por vez. Responda apenas com a imagem.
+I will ask you for several illustrations for an app. All of them must match the exact style of the attached image: 3D clay render, soft matte materials, rounded friendly shapes, soft studio lighting, clean off-white background (#F8FAFC), color palette indigo purple (#4F46E5), vibrant orange (#F97316), golden yellow (#F59E0B) and emerald green (#10B981). Never include text, letters, numbers or logos. I will send one request at a time. Reply with the image only.
 ```
 
 **2. Uma imagem por vez.** Copie só o bloco cinza da imagem, cole e envie.
@@ -18,15 +18,15 @@ Ficou boa? Salve com o nome do título (ex.: `licao-concluida`) e vá para a pr�
 **3. Rostos dos clientes (Lote B).** Antes do B1, anexe o avatar do **Léo** e escreva:
 
 ```
-Agora mude a referência: use este personagem como estilo para os próximos retratos.
+Now switch the reference: use this character as the style for the next portraits (same 3D animated look, framing, lighting and background).
 ```
 
 **4. Fone com foto ruim (D1).** Anexe a imagem do fone (`exemplo-fone-capa`) junto com o prompt.
 
 **Ajustes rápidos:**
-- Veio texto na imagem → `Remove all text and letters`
-- Objeto grande demais → `Zoom out, more empty space around`
-- Estilo começou a fugir → anexe de novo a imagem de referência.
+- Veio texto na imagem → `Remove all text and letters.`
+- Objeto grande demais → `Zoom out and leave more empty space around the objects.`
+- Estilo começou a fugir → anexe de novo a imagem de referência e escreva `Match the style of the attached image exactly.`
 
 **Ordem sugerida:** Lote A primeiro (é o que mais muda a experiência), depois B, C, D e E.
 Pode me mandar aos poucos, com o nome do arquivo ou na ordem deste guia.
