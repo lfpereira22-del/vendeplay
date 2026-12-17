@@ -14,6 +14,8 @@ export interface MistakeEntry {
 /** Tudo o que é salvo do usuário. Mesmo formato no localStorage e no Supabase. */
 export interface UserProgress {
   version: 1;
+  /** Momento da última ação do usuário (ISO). Decide quem vence na sincronização. */
+  updatedAt?: string;
   onboarding: {
     completed: boolean;
     level?: string;

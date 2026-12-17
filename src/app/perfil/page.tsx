@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpenCheck, Crown, Flame, RotateCcw, Target, Trophy, Zap } from "lucide-react";
+import { BookOpenCheck, CloudCheck, CloudOff, Crown, Flame, RefreshCw, RotateCcw, Smartphone, Target, Trophy, Zap } from "lucide-react";
 import { useState } from "react";
 import { appConfig } from "@/config/app.config";
 import { allLessons, track } from "@/lib/content/track";
@@ -25,7 +25,7 @@ export default function ProfilePage() {
 }
 
 function Profile() {
-  const { progress, update, actions } = useProgress();
+  const { progress, syncStatus, update, actions } = useProgress();
   const { openPaywall } = usePaywall();
   const [confirm, setConfirm] = useState(false);
   if (!progress) return null;
@@ -78,6 +78,8 @@ function Profile() {
           </p>
         </div>
       </div>
+
+      <SyncCard status={syncStatus} />
 
       <h3 className="mb-3 mt-7 px-1 text-xs font-black uppercase tracking-wider text-muted">Meta diária</h3>
       <div className="grid grid-cols-3 gap-2">
@@ -132,5 +134,27 @@ function Profile() {
         </div>
       </BottomSheet>
     </main>
+  );
+}
+
+const SYNC = {
+  synced: { icon: CloudCheck, title: "Progresso salvo na nuvem", text: "Tudo guardado com segurança", cls: "bg-success-soft text-success" },
+  syncing: { icon: RefreshCw, title: "Sincronizando…", text: "Enviando suas últimas conquistas", cls: "bg-primary-soft text-primary" },
+  error: { icon: CloudOff, title: "Sem conexão com a nuvem", text: "Salvo neste aparelho — envio assim que der", cls: "bg-xp-soft text-xp-dark" },
+  local: { icon: Smartphone, title: "Salvo neste aparelho", text: "Sincronização na nuvem desligada", cls: "bg-slate-100 text-slate-500" },
+} as const;
+
+function SyncCard({ status }: { status: keyof typeof SYNC }) {
+  const s = SYNC[status];
+  return (
+    <div className="mt-4 flex items-center gap-3 rounded-3xl border border-line bg-white p-4">
+      <span className={cn("flex h-10 w-10 items-center justify-center rounded-xl", s.cls)}>
+        <s.icon size={20} strokeWidth={2.6} className={status === "syncing" ? "animate-spin" : ""} />
+      </span>
+      <div className="flex-1">
+        <p className="font-extrabold text-ink">{s.title}</p>
+        <p className="text-sm font-semibold text-muted">{s.text}</p>
+      </div>
+    </div>
   );
 }

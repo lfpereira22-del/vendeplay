@@ -36,8 +36,9 @@ src/
 │   │   ├── engine.ts             # Regras do jogo (funções puras)
 │   │   ├── repository.ts         # Interface de persistência
 │   │   ├── local-storage-repository.ts
-│   │   ├── supabase-repository.ts# Esqueleto + SQL da tabela com RLS
-│   │   └── index.ts              # Factory (NEXT_PUBLIC_PROGRESS_BACKEND)
+│   │   ├── supabase-repository.ts# Tabela user_progress + login anônimo
+│   │   ├── synced-repository.ts  # Local-first + sincronização com a nuvem
+│   │   └── index.ts              # Factory (escolhe pelo .env)
 │   ├── icons.ts                  # Ícones permitidos no conteúdo (por nome)
 │   └── tones.ts                  # Classes de cor por "tom"
 │
@@ -78,9 +79,23 @@ Novo tipo de atividade? Adicione o tipo em `lib/content/types.ts`, crie o compon
 - **Chefão:** vence quem termina com reputação ≥ 70%.
 - **Fila de revisão:** todo card errado entra; sai quando é refeito sem erro.
 
-## Próximo passo: Supabase
+## Progresso na nuvem (Supabase)
 
-Veja `src/lib/progress/supabase-repository.ts` (SQL da tabela + RLS). Implemente os 3 métodos
-e defina `NEXT_PUBLIC_PROGRESS_BACKEND=supabase`. O formato `UserProgress` é o mesmo do localStorage.
+O app é **local-first**: lê e grava sempre no aparelho (instantâneo e offline) e
+sincroniza com o Supabase por trás. Se a nuvem cair, nada trava.
+
+- **Projeto:** `vendeplay` (São Paulo, `sa-east-1`) · tabela `public.user_progress`
+  (uma linha por usuário + trilha), protegida por RLS — cada usuário só vê o próprio progresso.
+- **Login:** anônimo e automático na primeira visita (sem tela de cadastro).
+  No painel do Supabase: *Authentication → Sign In / Providers → Allow anonymous sign-ins* precisa estar **ligado**.
+- **Conflitos:** vence a versão com `updatedAt` mais recente (carimbado a cada ação do usuário).
+- **Configuração:** copie `.env.example` para `.env.local` (e cadastre as mesmas variáveis na Vercel).
+  A chave publicável pode ficar pública: a segurança vem das políticas RLS.
+- **Desligar a nuvem:** `NEXT_PUBLIC_PROGRESS_BACKEND=local`.
+- **SQL:** `supabase/migrations/20261217_create_user_progress.sql`.
+- **Status:** o Perfil mostra se o progresso está salvo na nuvem, sincronizando ou só no aparelho.
+
+Próximo passo natural: login por e-mail vinculado ao usuário anônimo
+(`supabase.auth.updateUser({ email })`) para levar o progresso a outro aparelho.
 
 > Valores de taxas nas lições são exemplos didáticos; cada marketplace tem sua tabela e ela muda com frequência.

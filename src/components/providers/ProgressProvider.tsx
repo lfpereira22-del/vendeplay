@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { createProgressRepository, type UserProgress } from "@/lib/progress";
+import { createProgressRepository, progressStamp, type ProgressRepository, type SyncStatus, type UserProgress } from "@/lib/progress";
 import * as engine from "@/lib/progress/engine";
 
 type Updater = (p: UserProgress) => UserProgress;
@@ -9,6 +9,8 @@ type Updater = (p: UserProgress) => UserProgress;
 interface ProgressContextValue {
   progress: UserProgress | null;
   ready: boolean;
+  /** Onde o progresso está salvo agora (aparelho / nuvem). */
+  syncStatus: SyncStatus;
   update: (fn: Updater) => void;
   actions: {
     finishOnboarding: (data: { level: string; goal: string; dailyMinutes: number }) => void;
@@ -23,30 +25,40 @@ interface ProgressContextValue {
 const ProgressContext = createContext<ProgressContextValue | null>(null);
 
 export function ProgressProvider({ children }: { children: React.ReactNode }) {
-  const repo = useRef(createProgressRepository());
+  // Criado só no navegador (o cliente do Supabase não deve nascer no servidor)
+  const repo = useRef<ProgressRepository | null>(null);
   const [progress, setProgress] = useState<UserProgress | null>(null);
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>("local");
 
   useEffect(() => {
+    const r = (repo.current ??= createProgressRepository());
     let alive = true;
-    repo.current
-      .load()
+    const unsubscribe = r.subscribe?.({
+      onStatus: (s) => alive && setSyncStatus(s),
+      // Versão mais nova vinda de outro aparelho: só substitui se for mesmo mais recente
+      onRemoteProgress: (remote) =>
+        alive && setProgress((cur) => (!cur || progressStamp(remote) > progressStamp(cur) ? engine.normalize(remote) : cur)),
+    });
+    r.load()
       .catch(() => null)
       .then((loaded) => {
         if (!alive) return;
-        setProgress(engine.normalize(loaded ?? engine.createInitialProgress()));
+        setProgress((cur) => cur ?? engine.normalize(loaded ?? engine.createInitialProgress()));
       });
     return () => {
       alive = false;
+      unsubscribe?.();
     };
   }, []);
 
   // Persiste a cada mudança
   useEffect(() => {
-    if (progress) void repo.current.save(progress).catch(() => undefined);
+    if (progress) void repo.current?.save(progress).catch(() => undefined);
   }, [progress]);
 
+  /** Toda ação do usuário passa aqui e recebe o carimbo de tempo da sincronização. */
   const update = useCallback((fn: Updater) => {
-    setProgress((p) => (p ? fn(p) : p));
+    setProgress((p) => (p ? { ...fn(p), updatedAt: new Date().toISOString() } : p));
   }, []);
 
   const actions = useMemo<ProgressContextValue["actions"]>(
@@ -72,7 +84,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       joinProWaitlist: () => update((p) => ({ ...p, pro: { ...p.pro, waitlist: true } })),
 
       reset: async () => {
-        await repo.current.reset();
+        await repo.current?.reset();
         setProgress(engine.createInitialProgress());
       },
     }),
@@ -81,8 +93,8 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
 
   /** Resolver erro fica separado: só no FIM do card de revisão. */
   const value = useMemo<ProgressContextValue>(
-    () => ({ progress, ready: progress !== null, update, actions }),
-    [progress, update, actions],
+    () => ({ progress, ready: progress !== null, syncStatus, update, actions }),
+    [progress, syncStatus, update, actions],
   );
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;

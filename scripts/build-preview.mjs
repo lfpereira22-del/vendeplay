@@ -23,7 +23,13 @@ const js = await build({
   jsx: "automatic",
   tsconfig: path.join(root, "tsconfig.json"),
   alias: { "next/link": shim("next-link.tsx"), "next/navigation": shim("next-navigation.ts") },
-  define: { "process.env.NODE_ENV": '"production"', "process.env.NEXT_PUBLIC_PROGRESS_BACKEND": '""' },
+  // O frame do artifact bloqueia outros sites: o preview fica só no aparelho.
+  define: {
+    "process.env.NODE_ENV": '"production"',
+    "process.env.NEXT_PUBLIC_PROGRESS_BACKEND": '"local"',
+    "process.env.NEXT_PUBLIC_SUPABASE_URL": '""',
+    "process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": '""',
+  },
   logLevel: "error",
 });
 

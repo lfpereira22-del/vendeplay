@@ -1,44 +1,80 @@
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { ProgressRepository } from "./repository";
 import type { UserProgress } from "./types";
 
 /**
- * ESQUELETO para a próxima fase (Supabase).
+ * Progresso na tabela public.user_progress (uma linha por usuário + trilha).
  *
- * 1) npm i @supabase/supabase-js
- * 2) Tabela sugerida:
+ * Login: anônimo e automático (supabase.auth.signInAnonymously), sem atrito
+ * no onboarding. A sessão fica salva no navegador. Para levar o progresso a
+ * outro aparelho, no futuro basta vincular um e-mail a esse mesmo usuário
+ * (supabase.auth.updateUser({ email })) — o user_id não muda.
  *
- *    create table public.user_progress (
- *      user_id    uuid primary key references auth.users on delete cascade,
- *      track_id   text not null,
- *      data       jsonb not null,
- *      updated_at timestamptz not null default now()
- *    );
- *    alter table public.user_progress enable row level security;
- *    create policy "dono lê"   on public.user_progress for select using (auth.uid() = user_id);
- *    create policy "dono grava" on public.user_progress for insert with check (auth.uid() = user_id);
- *    create policy "dono edita" on public.user_progress for update using (auth.uid() = user_id);
- *
- * 3) Implemente os métodos abaixo com o client e troque o factory em
- *    `index.ts` (NEXT_PUBLIC_PROGRESS_BACKEND=supabase).
- *
- * Dica: mantenha o LocalStorage como cache offline e sincronize por
- * `updated_at` (last-write-wins) — o formato `UserProgress` é o mesmo.
+ * Segurança: RLS garante que cada usuário só lê/grava as próprias linhas.
+ * Migração: supabase/migrations/20261217_create_user_progress.sql
  */
 export class SupabaseProgressRepository implements ProgressRepository {
-  constructor(private readonly trackId: string) {}
+  private readonly client: SupabaseClient;
+  private userId: Promise<string> | null = null;
 
-  async load(): Promise<UserProgress | null> {
-    // const { data } = await supabase.from("user_progress").select("data").eq("track_id", this.trackId).maybeSingle();
-    // return (data?.data as UserProgress) ?? null;
-    throw new Error(`SupabaseProgressRepository ainda não configurado (track ${this.trackId}).`);
+  constructor(
+    private readonly trackId: string,
+    url: string,
+    publishableKey: string,
+  ) {
+    this.client = createClient(url, publishableKey, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
+    });
   }
 
-  async save(_progress: UserProgress): Promise<void> {
-    // await supabase.from("user_progress").upsert({ user_id, track_id: this.trackId, data: _progress, updated_at: new Date().toISOString() });
-    throw new Error("SupabaseProgressRepository ainda não configurado.");
+  /** Garante uma sessão (reaproveita a salva ou cria um usuário anônimo). */
+  private session(): Promise<string> {
+    if (!this.userId) {
+      this.userId = (async () => {
+        const { data } = await this.client.auth.getSession();
+        if (data.session?.user) return data.session.user.id;
+        const { data: signed, error } = await this.client.auth.signInAnonymously();
+        if (error || !signed.user) throw error ?? new Error("Login anônimo indisponível");
+        return signed.user.id;
+      })();
+      // Falhou? Tenta de novo na próxima chamada.
+      this.userId.catch(() => {
+        this.userId = null;
+      });
+    }
+    return this.userId;
+  }
+
+  async load(): Promise<UserProgress | null> {
+    const uid = await this.session();
+    const { data, error } = await this.client
+      .from("user_progress")
+      .select("data")
+      .eq("user_id", uid)
+      .eq("track_id", this.trackId)
+      .maybeSingle();
+    if (error) throw error;
+    const p = data?.data as UserProgress | undefined;
+    return p?.version === 1 ? p : null;
+  }
+
+  async save(progress: UserProgress): Promise<void> {
+    const uid = await this.session();
+    const { error } = await this.client.from("user_progress").upsert(
+      {
+        user_id: uid,
+        track_id: this.trackId,
+        data: progress,
+        updated_at: progress.updatedAt ?? new Date().toISOString(),
+      },
+      { onConflict: "user_id,track_id" },
+    );
+    if (error) throw error;
   }
 
   async reset(): Promise<void> {
-    throw new Error("SupabaseProgressRepository ainda não configurado.");
+    const uid = await this.session();
+    const { error } = await this.client.from("user_progress").delete().eq("user_id", uid).eq("track_id", this.trackId);
+    if (error) throw error;
   }
 }
