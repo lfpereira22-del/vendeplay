@@ -15,6 +15,12 @@ Aparecem no topo do "Papo do Mentor" (campo `image` do card `chat_pill`).
 | `pill-embalagem.webp`       | 1.4 Embalagem e Logística            |
 | `pill-atendimento.webp`     | 1.5 Atendimento que Converte         |
 | `boss-operacao-001.webp`    | Chefão: Operação Pedido #001         |
+| `pill-ads.webp`            | 2.1 Ads sem Queimar Dinheiro *(falta)* |
+| `pill-curva-abc.webp`       | 2.2 Curva ABC na Prática *(falta)*     |
+| `pill-kits.webp`            | 2.3 Kits que Aumentam o Ticket *(falta)* |
+| `pill-live.webp`            | 2.4 Live Commerce *(falta)*            |
+| `pill-fornecedor.webp`      | 2.5 Negociando com Fornecedor *(falta)* |
+| `boss-black-friday.webp`    | Chefão: Sobrevivendo à Black Friday *(falta)* |
 | `mentor/leo.webp`           | Avatar do Léo (`track.mentor.avatar`) |
 
 **Padrão para ficar leve sem perder qualidade:**

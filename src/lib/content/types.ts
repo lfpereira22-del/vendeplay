@@ -185,6 +185,8 @@ export interface PricingParams {
   taxPct: number;
   shipping: number;
   packaging?: number;
+  /** Custo de anúncio como % do preço (ACOS). */
+  adsPct?: number;
 }
 
 export interface PriceOption {

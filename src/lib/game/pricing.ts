@@ -5,6 +5,8 @@ export interface PricingResult {
   commission: number;
   fixedFee: number;
   tax: number;
+  /** Custo do anúncio (ACOS × preço). */
+  ads: number;
   shipping: number;
   productCost: number;
   packaging: number;
@@ -22,13 +24,15 @@ export function simulatePrice(price: number, p: PricingParams, units = 1): Prici
   const commission = (price * p.commissionPct) / 100;
   const tax = (price * p.taxPct) / 100;
   const packaging = p.packaging ?? 0;
-  const totalCosts = commission + tax + p.fixedFee + p.shipping + productCost + packaging;
+  const ads = (price * (p.adsPct ?? 0)) / 100;
+  const totalCosts = commission + tax + ads + p.fixedFee + p.shipping + productCost + packaging;
   const profit = price - totalCosts;
   return {
     price,
     commission,
     fixedFee: p.fixedFee,
     tax,
+    ads,
     shipping: p.shipping,
     productCost,
     packaging,

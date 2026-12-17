@@ -45,6 +45,7 @@ export function MarginChallenge({ card, onResult, locked }: ActivityProps<Margin
     { label: "Comissão", value: `${params.commissionPct}%`, show: params.commissionPct > 0 },
     { label: hasKits ? "Taxa fixa/pedido" : "Taxa fixa", value: brl(params.fixedFee), show: params.fixedFee > 0 },
     { label: "Imposto", value: `${params.taxPct}%`, show: params.taxPct > 0 },
+    { label: "Anúncio (ACOS)", value: `${params.adsPct ?? 0}%`, show: (params.adsPct ?? 0) > 0 },
     { label: "Frete", value: brl(params.shipping), show: params.shipping > 0 },
     { label: "Embalagem", value: brl(params.packaging ?? 0), show: (params.packaging ?? 0) > 0 },
   ].filter((f) => f.show);
@@ -89,6 +90,7 @@ export function MarginChallenge({ card, onResult, locked }: ActivityProps<Margin
     ? [
         { key: units > 1 ? `Produto ×${units}` : "Produto", v: sim.productCost + sim.packaging, cls: "bg-slate-400" },
         { key: "Taxas", v: sim.commission + sim.fixedFee + sim.tax, cls: "bg-accent" },
+        { key: "Anúncio", v: sim.ads, cls: "bg-primary" },
         { key: "Frete", v: sim.shipping, cls: "bg-sky-500" },
       ].filter((s) => s.v > 0)
     : [];
