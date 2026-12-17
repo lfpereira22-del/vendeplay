@@ -88,9 +88,9 @@ function QuickRating({ context }: { context: string }) {
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2 }} className="mt-4 w-full">
       <AnimatePresence mode="wait" initial={false}>
         {sent === null ? (
-          <motion.div key="ask" exit={{ opacity: 0, y: -6 }} className="flex items-center justify-between gap-2 rounded-3xl border border-line bg-white px-4 py-2.5">
-            <p className="text-sm font-extrabold text-slate-600">O que achou?</p>
-            <div className="flex gap-1" role="group" aria-label="Avalie esta lição">
+          <motion.div key="ask" exit={{ opacity: 0, y: -6 }} className="flex items-center justify-between gap-2 rounded-3xl border border-line bg-white py-2 pl-4 pr-2">
+            <p className="whitespace-nowrap text-sm font-extrabold text-slate-600">O que achou?</p>
+            <div className="flex gap-0.5" role="group" aria-label="Avalie esta lição">
               {RATINGS.map((r) => (
                 <button
                   key={r.value}
@@ -98,7 +98,7 @@ function QuickRating({ context }: { context: string }) {
                   onClick={() => rate(r.value)}
                   aria-label={r.label}
                   title={r.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl text-2xl transition hover:scale-110 hover:bg-slate-100 active:scale-95"
+                  className="flex h-10 w-9 items-center justify-center rounded-xl text-[22px] transition hover:scale-110 hover:bg-slate-100 active:scale-95"
                 >
                   {r.emoji}
                 </button>
