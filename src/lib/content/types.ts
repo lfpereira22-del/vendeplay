@@ -202,7 +202,14 @@ export interface PriceOption {
 export interface MarginChallengeCard extends BaseCard {
   type: "margin_challenge";
   question: string;
-  product: { name: string; art: ProductArt };
+  product: {
+    name: string;
+    art: ProductArt;
+    /** Foto real de 1 unidade (sem ela, usa a ilustração). */
+    image?: string;
+    /** Foto do kit, mostrada quando a opção escolhida tem mais de 1 unidade. */
+    kitImage?: string;
+  };
   params: PricingParams;
   /** 0 = basta sair no lucro. */
   targetMarginPct: number;

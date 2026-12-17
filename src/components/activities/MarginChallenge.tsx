@@ -8,6 +8,8 @@ import { brl, judgePrice, pct, simulatePrice, type PriceVerdict } from "@/lib/ga
 import { cn } from "@/lib/tones";
 import { Button } from "@/components/ui/Button";
 import { ProductPhoto } from "@/components/visuals/ProductArt";
+import { preloadArt, useImageState } from "@/components/ui/ArtImage";
+import { SQUARE_WIDTHS, webpSrcSet } from "@/lib/images";
 import { ActivityLayout, Kicker, KickerIcon, Prompt, type ActivityProps } from "./shared";
 
 const VERDICT: Record<PriceVerdict, { label: string; cls: string }> = {
@@ -113,7 +115,7 @@ export function MarginChallenge({ card, onResult, locked }: ActivityProps<Margin
       {/* Produto + custos */}
       <div className="flex gap-3 rounded-3xl border border-line bg-white p-3">
         <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-line">
-          <ProductPhoto kind={card.product.art} photo="clean" quantity={units} />
+          <ProductImage card={card} units={units} />
           <AnimatePresence>
             {units > 1 && (
               <motion.span
@@ -296,5 +298,28 @@ export function MarginChallenge({ card, onResult, locked }: ActivityProps<Margin
       </div>
 
     </ActivityLayout>
+  );
+}
+
+/** Foto real do produto (ou do kit) com a ilustração como reserva enquanto carrega ou se falhar. */
+function ProductImage({ card, units }: { card: MarginChallengeCard; units: number }) {
+  const src = units > 1 ? card.product.kitImage : card.product.image;
+  const state = useImageState(src, SQUARE_WIDTHS, "80px");
+  // Já baixa a foto do kit, pra trocar sem piscar quando a pessoa escolher o kit
+  useEffect(() => preloadArt(card.product.kitImage, SQUARE_WIDTHS, "80px"), [card.product.kitImage]);
+  if (!src || state !== "ok") return <ProductPhoto kind={card.product.art} photo="clean" quantity={units} />;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      key={src}
+      src={src}
+      srcSet={webpSrcSet(src, SQUARE_WIDTHS)}
+      sizes="80px"
+      alt={units > 1 ? `${card.product.name} — kit com ${units}` : card.product.name}
+      width={800}
+      height={800}
+      decoding="async"
+      className="h-full w-full object-cover"
+    />
   );
 }

@@ -223,7 +223,7 @@ export const trackEcommerce: Track = {
               icon: "boxes",
               question:
                 "Você vende um item que custa R$ 12 (comissão 20%, imposto 6%, taxa fixa R$ 6 por pedido). Compare vender 1 unidade por R$ 25 ou um kit com 3 unidades por R$ 75:",
-              product: { name: "Caneca de Cerâmica", art: "mug" },
+              product: { name: "Caneca de Cerâmica", art: "mug", image: "/images/produto-caneca.webp", kitImage: "/images/produto-caneca-kit3.webp" },
               params: { productCost: 12, commissionPct: 20, fixedFee: 6, taxPct: 6, shipping: 0 },
               targetMarginPct: 15,
               mode: {
