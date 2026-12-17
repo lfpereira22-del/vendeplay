@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { appConfig } from "@/config/app.config";
 import { CARD_TYPE_META, cardPreview, getCard, getLesson } from "@/lib/content/track";
 import { SQUARE_WIDTHS } from "@/lib/images";
+import { AppFooter } from "@/components/layout/AppFooter";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { RequireOnboarding } from "@/components/layout/RequireOnboarding";
 import { TopBar } from "@/components/layout/TopBar";
@@ -57,7 +58,8 @@ function ReviewList() {
         <Link href="/" className="mt-8 w-full">
           <Button full>Ir pra trilha</Button>
         </Link>
-      </main>
+        <AppFooter className="mt-10" />
+    </main>
     );
   }
 
@@ -116,6 +118,7 @@ function ReviewList() {
           );
         })}
       </ul>
+      <AppFooter className="mt-10" />
     </main>
   );
 }

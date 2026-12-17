@@ -9,6 +9,7 @@ import type { IconKey } from "@/lib/icons";
 import { track } from "@/lib/content/track";
 import { CARD_IMAGE_SIZES, webpSrcSet } from "@/lib/images";
 import { cn } from "@/lib/tones";
+import { AppFooter } from "@/components/layout/AppFooter";
 import { Splash } from "@/components/layout/Splash";
 import { useProgress } from "@/components/providers/ProgressProvider";
 import { Button } from "@/components/ui/Button";
@@ -133,6 +134,7 @@ export default function OnboardingPage() {
         <Button full disabled={!value} onClick={next}>
           {last ? "Começar minha 1ª lição" : "Continuar"}
         </Button>
+        {step === 0 && <AppFooter className="mt-3" />}
       </footer>
     </div>
   );

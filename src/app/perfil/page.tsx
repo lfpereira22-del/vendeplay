@@ -6,6 +6,7 @@ import { appConfig } from "@/config/app.config";
 import { allLessons, track } from "@/lib/content/track";
 import { getIcon } from "@/lib/icons";
 import { cn } from "@/lib/tones";
+import { AppFooter } from "@/components/layout/AppFooter";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { RequireOnboarding } from "@/components/layout/RequireOnboarding";
 import { TopBar } from "@/components/layout/TopBar";
@@ -173,6 +174,7 @@ function Profile() {
           </div>
         </div>
       </BottomSheet>
+      <AppFooter className="mt-10" />
     </main>
   );
 }
