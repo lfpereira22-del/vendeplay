@@ -3,6 +3,8 @@
 Microlearning gamificado de **E-commerce e Vendas Online** (Mercado Livre, Shopee, TikTok Shop).
 Web App / PWA mobile-first — Next.js (App Router) + TypeScript + Tailwind CSS 4 + Framer Motion + lucide-react.
 
+**🌐 No ar:** https://vendeplay.vercel.app — publicado na Vercel a cada push na `main`.
+
 ```bash
 npm install
 npm run dev        # http://localhost:3000
