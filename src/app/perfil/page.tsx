@@ -1,11 +1,12 @@
 "use client";
 
-import { BookOpenCheck, CloudCheck, CloudOff, Crown, Flame, Lock, RefreshCw, RotateCcw, Smartphone, Target, Trophy, Zap } from "lucide-react";
+import { BookOpenCheck, CloudCheck, CloudOff, Crown, Flame, Lock, MessageCircleHeart, RefreshCw, RotateCcw, Smartphone, Target, Trophy, Zap } from "lucide-react";
 import { useState } from "react";
 import { appConfig } from "@/config/app.config";
 import { allLessons, track } from "@/lib/content/track";
 import { getIcon } from "@/lib/icons";
 import { cn } from "@/lib/tones";
+import { useFeedback } from "@/components/feedback/FeedbackProvider";
 import { AppFooter } from "@/components/layout/AppFooter";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { RequireOnboarding } from "@/components/layout/RequireOnboarding";
@@ -30,6 +31,7 @@ export default function ProfilePage() {
 function Profile() {
   const { progress, syncStatus, update, actions } = useProgress();
   const { openPaywall } = usePaywall();
+  const { openFeedback } = useFeedback();
   const [confirm, setConfirm] = useState(false);
   if (!progress) return null;
 
@@ -155,6 +157,19 @@ function Profile() {
         </span>
       </button>
 
+      <button
+        onClick={() => openFeedback({ context: "perfil" })}
+        className="mt-3 flex w-full items-center gap-3 rounded-3xl border-2 border-b-[6px] border-line bg-white p-4 text-left transition-[transform,border-width] duration-75 active:translate-y-1 active:border-b-2"
+      >
+        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-soft text-accent">
+          <MessageCircleHeart size={26} strokeWidth={2.4} />
+        </span>
+        <span className="flex-1">
+          <span className="block font-black text-ink">Ajude a melhorar o {appConfig.name}</span>
+          <span className="block text-sm font-semibold text-muted">Você tá no beta! Conta o que achou</span>
+        </span>
+      </button>
+
       <Button variant="ghost" full className="mt-6 !text-danger" onClick={() => setConfirm(true)}>
         <RotateCcw size={18} /> Recomeçar do zero
       </Button>
@@ -174,7 +189,7 @@ function Profile() {
           </div>
         </div>
       </BottomSheet>
-      <AppFooter className="mt-10" />
+      <AppFooter className="mt-10" feedback={false} />
     </main>
   );
 }

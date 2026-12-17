@@ -1,15 +1,31 @@
+"use client";
+
+import { MessageCircleHeart } from "lucide-react";
 import { appConfig } from "@/config/app.config";
 import { cn } from "@/lib/tones";
+import { useFeedback } from "@/components/feedback/FeedbackProvider";
 
-/** Rodapé discreto no fim das telas: fase do app + assinatura. */
-export function AppFooter({ className }: { className?: string }) {
+/** Rodapé discreto no fim das telas: fase do app + assinatura + atalho de feedback. */
+export function AppFooter({ className, feedback = true }: { className?: string; feedback?: boolean }) {
   const { stage, author } = appConfig.release;
+  const { openFeedback } = useFeedback();
   return (
-    <div className={cn("flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 px-4 text-center text-xs font-bold text-slate-500", className)}>
-      <span className="rounded-md bg-accent-soft px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-accent-dark">Beta</span>
-      <span>
-        {appConfig.name} · {stage} · por {author}
-      </span>
+    <div className={cn("flex flex-col items-center gap-2 px-4 text-center", className)}>
+      {feedback && (
+        <button
+          type="button"
+          onClick={() => openFeedback({ context: "rodape" })}
+          className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-black text-primary transition hover:bg-primary-soft"
+        >
+          <MessageCircleHeart size={17} strokeWidth={2.4} /> Dar feedback do beta
+        </button>
+      )}
+      <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-xs font-bold text-slate-500">
+        <span className="rounded-md bg-accent-soft px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-accent-dark">Beta</span>
+        <span>
+          {appConfig.name} · {stage} · por {author}
+        </span>
+      </div>
     </div>
   );
 }

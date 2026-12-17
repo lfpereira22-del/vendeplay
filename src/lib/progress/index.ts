@@ -1,6 +1,7 @@
 import { appConfig } from "@/config/app.config";
 import { LocalStorageProgressRepository } from "./local-storage-repository";
 import type { ProgressRepository } from "./repository";
+import { getSupabase } from "@/lib/supabase/client";
 import { SupabaseProgressRepository } from "./supabase-repository";
 import { SyncedProgressRepository } from "./synced-repository";
 
@@ -11,10 +12,9 @@ import { SyncedProgressRepository } from "./synced-repository";
  */
 export function createProgressRepository(): ProgressRepository {
   const local = new LocalStorageProgressRepository(`${appConfig.track.id}:progress:v1`);
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key || process.env.NEXT_PUBLIC_PROGRESS_BACKEND === "local") return local;
-  return new SyncedProgressRepository(local, new SupabaseProgressRepository(appConfig.track.id, url, key));
+  const sb = process.env.NEXT_PUBLIC_PROGRESS_BACKEND === "local" ? null : getSupabase();
+  if (!sb) return local;
+  return new SyncedProgressRepository(local, new SupabaseProgressRepository(appConfig.track.id, sb));
 }
 
 export * from "./types";

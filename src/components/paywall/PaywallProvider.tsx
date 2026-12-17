@@ -6,6 +6,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { appConfig } from "@/config/app.config";
 import { brl } from "@/lib/game/pricing";
 import { SQUARE_WIDTHS } from "@/lib/images";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/tones";
 import { ArtImage } from "@/components/ui/ArtImage";
 import { Button } from "@/components/ui/Button";
@@ -37,6 +38,7 @@ export function PaywallProvider({ children }: { children: React.ReactNode }) {
   const { progress, actions } = useProgress();
 
   const openPaywall = useCallback((r?: string) => {
+    track("paywall_open", { props: { reason: r?.slice(0, 80) ?? "padrao" } });
     setReason(r);
     setJoined(false);
     setOpen(true);
