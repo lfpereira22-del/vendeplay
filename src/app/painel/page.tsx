@@ -86,7 +86,7 @@ function lessonName(id: string) {
 
 function contextLabel(ctx: string) {
   if (ctx.startsWith("licao:")) return `Lição ${lessonName(ctx.slice(6))}`;
-  return { perfil: "Perfil", rodape: "Rodapé" }[ctx] ?? ctx;
+  return { perfil: "Perfil", rodape: "Rodapé", sobre: "Página Sobre" }[ctx] ?? ctx;
 }
 
 function contactHref(c: string) {

@@ -13,6 +13,8 @@ export interface ActivityResult {
   answer?: string;
   /** Rótulo do `answer` no feedback. Padrão: "Resposta certa". */
   answerLabel?: string;
+  /** Dica extra do card (Explanation.tip), mostrada num quadro à parte. */
+  tip?: string;
   /** true = continua no mesmo card (rodadas do Chefão). */
   stay?: boolean;
   /** Preenchido na última rodada do Chefão. */

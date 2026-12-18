@@ -59,9 +59,11 @@ foto, pra uma foto real não entregar a resposta.
 | --- | --- | --- |
 | `licao-concluida`, `chefao-vitoria`, `chefao-quase`, `revisao-feita`, `revisar-vazio` | Telas de conquista (`appConfig.art`) | quadrado 800 + `-400` |
 | `pro-capa` | Topo da tela do Pro (`appConfig.art.proHeader`) | quadrado 800 + `-400`, fundo roxo |
-| `cliente-marina`, `cliente-carlos`, `cliente-rafael`, `cliente-juliana` | Rosto no chat (`customer.avatar`) | quadrado 384, arquivo único |
-| `medalha-primeira-venda`, `medalha-black-friday` | Fim do chefão e Perfil (`medal.image`) | quadrado 256, arquivo único |
-| `modulo-1-capa`, `modulo-2-capa` | Cartão do módulo na trilha (`module.cover`) | quadrado 256, fundo roxo |
-| `trilha-1-1` … `trilha-1-boss`, `trilha-2-1` … `trilha-2-boss` | Botão redondo de cada lição na trilha (`lesson.art`) | quadrado 256, arquivo único, recortado em círculo |
+| `cliente-marina`, `cliente-carlos`, `cliente-rafael`, `cliente-juliana`, `cliente-bia` | Rosto no chat (`customer.avatar`) | quadrado 384, arquivo único |
+| `criador` | Foto do criador: página /sobre, Perfil e boas-vindas do Módulo 0 (`appConfig.creator.avatar`) | quadrado 384, arquivo único |
+| `medalha-primeira-venda`, `medalha-black-friday`, `medalha-primeiros-passos`, `medalha-escala-1`, `medalha-escala-2` | Fim do chefão/desafio e Perfil (`medal.image`) | quadrado 256, arquivo único |
+| `modulo-0-capa`, `modulo-1-capa`, `modulo-2-capa` | Cartão do módulo na trilha (`module.cover`) | quadrado 256, fundo roxo |
+| `trilha-0-1` … `trilha-0-boss`, `trilha-1-1` … `trilha-1-boss`, `trilha-2-1` … `trilha-2-boss` | Botão redondo de cada lição na trilha (`lesson.art`) | quadrado 256, arquivo único, recortado em círculo |
+| `trilha-1-desafio`, `trilha-2-desafio` | Botão do Desafio de Escala (fundo escuro) | quadrado 256, arquivo único, recortado em círculo |
 | `exemplo-fone-capa`, `produto-*` | Foto do anúncio (`AdVisual.imageSrc`) e do desafio de margem (`product.image` / `kitImage`) | quadrado 800 + `-400` |
 

@@ -125,7 +125,7 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
         props: { ...stats, xp, passed, reputation: bossCfg ? rep : undefined, first_time: !progress.completedLessons[lesson.id] },
       });
       setDone({
-        title: lesson.kind === "boss" ? (passed ? "Chefão derrotado!" : "Quase, chefe!") : "Lição concluída!",
+        title: lesson.kind === "boss" ? (passed ? "Chefão derrotado!" : "Quase, chefe!") : lesson.kind === "challenge" ? "Desafio concluído!" : "Lição concluída!",
         subtitle: `${lesson.code} · ${lesson.title}`,
         summary: passed
           ? lesson.summary
@@ -161,7 +161,8 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
     try {
       navigator.vibrate?.(r.correct ? 18 : [35, 50, 35]);
     } catch {}
-    setResult(r);
+    const tip = "explanation" in item.card ? item.card.explanation.tip : undefined;
+    setResult(tip && !r.stay ? { ...r, tip } : r);
     setAnsweredInCard((n) => n + 1);
     setScore((s) => ({ correct: s.correct + (r.correct ? 1 : 0), total: s.total + 1 }));
     if (!r.correct) setCardMissed(true);

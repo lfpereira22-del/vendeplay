@@ -3,11 +3,13 @@
 import { motion } from "framer-motion";
 import { Lightbulb } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { appConfig } from "@/config/app.config";
 import type { ChatPillCard } from "@/lib/content/types";
 import { track } from "@/lib/content/track";
 import { getIcon } from "@/lib/icons";
 import { CARD_IMAGE_SIZES, webpSrcSet } from "@/lib/images";
 import { Button } from "@/components/ui/Button";
+import { CreatorAvatar } from "@/components/ui/CreatorAvatar";
 import { MentorAvatar } from "@/components/ui/MentorAvatar";
 import { RichText } from "@/components/ui/RichText";
 import { VisualRenderer } from "@/components/visuals/Visuals";
@@ -16,6 +18,7 @@ import { ActivityLayout, type ActivityProps } from "./shared";
 /** "/images/x.webp" → srcset com a versão leve "/images/x-800.webp" (se existir). */
 export function ChatPill({ card, onContinue }: ActivityProps<ChatPillCard>) {
   const Icon = getIcon(card.icon ?? "message");
+  const creator = card.speaker === "creator";
   const [imgState, setImgState] = useState<"loading" | "ok" | "fail">("loading");
   const imgRef = useRef<HTMLImageElement>(null);
 
@@ -59,11 +62,11 @@ export function ChatPill({ card, onContinue }: ActivityProps<ChatPillCard>) {
 
       <div className="flex items-end gap-3 pt-2">
         <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 420, damping: 18 }}>
-          <MentorAvatar size={56} className="shadow-md" />
+          {creator ? <CreatorAvatar size={56} className="shadow-md" /> : <MentorAvatar size={56} className="shadow-md" />}
         </motion.div>
         <div className="min-w-0 flex-1 pb-1">
-          <p className="text-sm font-extrabold text-ink">{track.mentor.name}</p>
-          <p className="text-xs font-semibold text-muted">{track.mentor.role}</p>
+          <p className="text-sm font-extrabold text-ink">{creator ? appConfig.creator.name : track.mentor.name}</p>
+          <p className="text-xs font-semibold text-muted">{creator ? appConfig.creator.role : track.mentor.role}</p>
         </div>
         {card.badge && (
           <motion.span

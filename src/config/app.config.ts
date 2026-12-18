@@ -16,6 +16,32 @@ export const appConfig = {
   release: { stage: "Versão beta", author: "L.F.Pereira22" },
   track: trackEcommerce,
 
+  /**
+   * Quem criou o app: página /sobre, cartão no Perfil, assinatura do rodapé
+   * e a mensagem de boas-vindas do Módulo 0. Foto opcional (sem ela, iniciais).
+   */
+  creator: {
+    name: "L.F. Pereira",
+    initials: "LF",
+    role: "Criador do VendePlay",
+    /** Quadrada 384px (como os rostos dos clientes). */
+    avatar: "/images/criador.webp",
+    headline: "22 anos de e-commerce, agora em formato de jogo.",
+    bio: [
+      "Oi! Eu sou o L.F. Pereira, criador do VendePlay. Mexo com informática desde os 14 anos e há **22 anos vivo o e-commerce por dentro**: loja virtual, marketplace, anúncio, estoque e expedição.",
+      "Por muitos anos fui **professor de informática** e dei treinamentos em tecnologia. Foi ali que aprendi que qualquer pessoa aprende qualquer coisa quando a explicação é clara e cada passo tem o tamanho certo.",
+      "Hoje eu toco uma **operação de vendas online** e trabalho com **logística para e-commerce**. Preço, taxa, embalagem e cliente perguntando do prazo fazem parte do meu dia, e é exatamente isso que você treina aqui.",
+      "Criei o VendePlay porque sou apaixonado por e-commerce e quero ver mais gente vendendo do jeito certo, sem queimar dinheiro aprendendo na marra. **5 minutos por dia, um passo de cada vez.** O céu é o limite. 🚀",
+    ],
+    highlights: [
+      { icon: "store", value: "22 anos", label: "de e-commerce" },
+      { icon: "graduation", value: "Professor", label: "de informática e tecnologia" },
+      { icon: "truck", value: "Logística", label: "e vendas online no dia a dia" },
+    ],
+    /** Opcional: links de contato mostrados na página /sobre. */
+    links: [] as { label: string; href: string }[],
+  },
+
   theme: {
     bg: "#F8FAFC",
     card: "#FFFFFF",

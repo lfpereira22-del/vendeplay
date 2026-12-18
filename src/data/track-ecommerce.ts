@@ -1,4 +1,6 @@
 import type { Track } from "@/lib/content/types";
+import { desafioModulo1, desafioModulo2 } from "./ecommerce/desafios";
+import { modulo0 } from "./ecommerce/modulo-0";
 
 /**
  * TRILHA: E-commerce & Vendas Online
@@ -18,9 +20,10 @@ export const trackEcommerce: Track = {
 
   onboarding: {
     firstLessonId: "1-1",
+    advancedLevels: ["seller"],
     welcomeImage: "/images/boas-vindas.webp",
     levels: [
-      { id: "zero", label: "Tô começando do zero", description: "Nunca vendi nada online", icon: "sprout" },
+      { id: "zero", label: "Tô começando do zero", description: "Nunca vendi online: começo pelo básico", icon: "sprout" },
       { id: "some", label: "Já fiz algumas vendas", description: "Vendi umas vezes, mas sem método", icon: "bag" },
       { id: "seller", label: "Já vendo todo mês", description: "Quero lucrar mais e escalar", icon: "rocket" },
     ],
@@ -33,6 +36,9 @@ export const trackEcommerce: Track = {
   },
 
   modules: [
+    /* Módulo 0 (Primeiros Passos): obrigatório para quem começa do zero → ./ecommerce/modulo-0.ts */
+    modulo0,
+
     /* ================================================================ */
     /*  MÓDULO 1 — 30 atividades (5 lições × 5 + Chefão com 5)            */
     /* ================================================================ */
@@ -747,6 +753,7 @@ export const trackEcommerce: Track = {
             },
           ],
         },
+        desafioModulo1,
       ],
     },
 
@@ -1496,6 +1503,7 @@ export const trackEcommerce: Track = {
             },
           ],
         },
+        desafioModulo2,
       ],
     },
   ],

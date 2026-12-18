@@ -121,6 +121,8 @@ export type Visual =
 export interface Explanation {
   correct: string;
   wrong: string;
+  /** Dica extra mostrada no feedback, com ou sem acerto (ex.: "Para escalar"). */
+  tip?: string;
 }
 
 interface BaseCard {
@@ -131,6 +133,8 @@ interface BaseCard {
 
 export interface ChatPillCard extends BaseCard {
   type: "chat_pill";
+  /** Quem fala: o mentor (padrão) ou o criador do app (appConfig.creator). */
+  speaker?: "mentor" | "creator";
   /** Selo curto acima da fala (ex.: "Papo Reto"). */
   badge?: string;
   /** Frase de impacto em negrito no topo do balão. */
@@ -271,7 +275,11 @@ export interface Lesson {
   icon: IconKey;
   /** Ilustração do botão na trilha (quadrada 256px, fundo lavanda). Sem arquivo, usa o ícone. */
   art?: string;
-  kind: "lesson" | "boss";
+  /**
+   * `challenge`: Desafio de Escala. Fica fora da sequência obrigatória:
+   * abre direto para os níveis avançados e, para os outros, depois do Chefão.
+   */
+  kind: "lesson" | "boss" | "challenge";
   xpReward: number;
   estimatedMinutes?: number;
   /** Só no Chefão: reputação compartilhada por todas as decisões da lição. */
@@ -309,6 +317,11 @@ export interface Module {
   /** Capinha do cartão do módulo na trilha (quadrada, fundo roxo, 256px). */
   cover?: string;
   premium: boolean;
+  /**
+   * Módulo de base (ex.: Módulo 0). Obrigatório só para os níveis listados;
+   * para os outros aparece recolhido como "opcional".
+   */
+  starter?: { requiredForLevels: string[] };
   lessons: Lesson[];
 }
 
@@ -331,6 +344,8 @@ export interface Track {
     levels: OnboardingOption[];
     goals: OnboardingOption[];
     firstLessonId: string;
+    /** Níveis que já começam com os Desafios de Escala liberados. */
+    advancedLevels?: string[];
   };
   modules: Module[];
 }

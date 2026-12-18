@@ -1,17 +1,18 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, Clock, Crown, Lock, Play, RotateCcw, Sparkles, Star, Trophy, Zap } from "lucide-react";
+import { Check, ChevronDown, Clock, Crown, Flame, Lock, Play, RotateCcw, Sparkles, Star, Trophy, Zap } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Lesson, Module } from "@/lib/content/types";
 import { track } from "@/lib/content/track";
 import { getIcon } from "@/lib/icons";
-import { lessonStatus, type LessonStatus } from "@/lib/progress/engine";
+import { isAdvanced, lessonStatus, nextLesson, starterRequired, type LessonStatus } from "@/lib/progress/engine";
 import { cn } from "@/lib/tones";
 import { usePaywall } from "@/components/paywall/PaywallProvider";
 import { useProgress } from "@/components/providers/ProgressProvider";
 import { ArtImage, useImageState } from "@/components/ui/ArtImage";
+import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
 import { MentorAvatar } from "@/components/ui/MentorAvatar";
 
@@ -44,26 +45,50 @@ export function TrackMap() {
 }
 
 function ModuleSection({ module }: { module: Module }) {
-  const { progress } = useProgress();
+  const { progress, actions } = useProgress();
   const { openPaywall } = usePaywall();
   const [open, setOpen] = useState<string | null>(null);
   const currentRef = useRef<HTMLDivElement>(null);
   const scrolled = useRef(false);
 
   const statuses = module.lessons.map((l) => (progress ? lessonStatus(progress, l.id) : "locked"));
-  const done = statuses.filter((s) => s === "completed").length;
+  /** Lições "de verdade" do módulo (o Desafio de Escala é bônus, fica fora da contagem). */
+  const core = module.lessons.filter((l) => l.kind !== "challenge");
+  const done = module.lessons.filter((l, i) => l.kind !== "challenge" && statuses[i] === "completed").length;
+  const lastCore = module.lessons.findIndex((l) => l.id === core[core.length - 1]?.id);
+  const nextId = progress ? nextLesson(progress)?.lesson.id : undefined;
+  const advanced = progress ? isAdvanced(progress) : false;
   const locked = module.premium && !progress?.pro.active;
+
+  // Módulo de base: obrigatório para o iniciante; para os outros, recolhido e opcional
+  const starter = !!module.starter;
+  const required = starter && !!progress && starterRequired(progress);
+  const optional = starter && !required;
+  const [expanded, setExpanded] = useState(false);
+  const [confirmSkip, setConfirmSkip] = useState(false);
+  const showMap = !optional || expanded;
   const ModIcon = getIcon(module.icon);
   const height = module.lessons.length * ROW_H + 24;
+  const moduleName = `Módulo ${module.number}`;
 
   useEffect(() => {
     if (scrolled.current || !currentRef.current) return;
     scrolled.current = true;
-    const t = setTimeout(() => currentRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 350);
+    const t = setTimeout(
+      () =>
+        currentRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        }),
+      350,
+    );
     return () => clearTimeout(t);
   }, []);
 
-  const centers = module.lessons.map((_, i) => ({ x: MAP_W / 2 + offsetAt(i), y: i * ROW_H + 64 }));
+  const centers = module.lessons.map((_, i) => ({
+    x: MAP_W / 2 + offsetAt(i),
+    y: i * ROW_H + 64,
+  }));
 
   return (
     <section>
@@ -79,7 +104,9 @@ function ModuleSection({ module }: { module: Module }) {
         <div className="relative flex items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-white/75">
-              Módulo {module.number}
+              {moduleName}
+              {required && <span className="rounded-md bg-accent px-1.5 py-0.5 text-[10px] text-white">Comece por aqui</span>}
+              {optional && <span className="rounded-md bg-white/20 px-1.5 py-0.5 text-[10px] text-white">Opcional</span>}
               {locked && (
                 <span className="inline-flex items-center gap-1 rounded-md bg-xp px-1.5 py-0.5 text-[10px] text-amber-950">
                   <Crown size={10} /> PRO
@@ -109,114 +136,183 @@ function ModuleSection({ module }: { module: Module }) {
           )}
         </div>
         {locked ? (
-          <Button variant="xp" size="md" full className="relative mt-4" onClick={() => openPaywall(`Desbloqueie o Módulo ${module.number}: ${module.title}.`)}>
+          <Button variant="xp" size="md" full className="relative mt-4" onClick={() => openPaywall(`Desbloqueie o ${moduleName}: ${module.title}.`)}>
             <Crown size={18} /> Desbloquear com o Pro
           </Button>
         ) : (
           <div className="relative mt-3 flex items-center gap-2">
             <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-white/20">
-              <motion.div className="h-full rounded-full bg-xp" initial={false} animate={{ width: `${(done / module.lessons.length) * 100}%` }} transition={{ type: "spring", stiffness: 120, damping: 16 }} />
+              <motion.div
+                className="h-full rounded-full bg-xp"
+                initial={false}
+                animate={{ width: `${(done / module.lessons.length) * 100}%` }}
+                transition={{ type: "spring", stiffness: 120, damping: 16 }}
+              />
             </div>
             <span className="text-xs font-black">
-              {done}/{module.lessons.length}
+              {done}/{core.length}
             </span>
           </div>
         )}
+        {optional && (
+          <button
+            type="button"
+            onClick={() => setExpanded((e) => !e)}
+            aria-expanded={expanded}
+            className="relative mt-3 flex h-10 w-full items-center justify-center gap-1.5 rounded-2xl bg-white/15 text-sm font-black transition hover:bg-white/25"
+          >
+            {expanded ? "Esconder as lições" : done === core.length ? "Rever o básico" : "Revisar o básico"}
+            <ChevronDown size={18} strokeWidth={3} className={cn("transition-transform", expanded && "rotate-180")} />
+          </button>
+        )}
+        {required && done === 0 && (
+          <button
+            type="button"
+            onClick={() => setConfirmSkip(true)}
+            className="relative mt-2 w-full text-center text-xs font-bold text-white/75 underline decoration-white/30 underline-offset-2"
+          >
+            Já sei o básico? Pular para o Módulo 1
+          </button>
+        )}
       </div>
+
+      <BottomSheet open={confirmSkip} onClose={() => setConfirmSkip(false)}>
+        <div className="px-6 pt-6 text-center">
+          <MentorAvatar size={56} className="mx-auto" />
+          <h3 className="mt-3 text-xl font-black text-ink">Pular o {moduleName}?</h3>
+          <p className="mt-1 font-semibold text-muted">
+            O Módulo 1 fica liberado na hora. O {moduleName} continua na trilha, recolhido, pra você rever quando quiser.
+          </p>
+          <div className="mt-5 space-y-2">
+            <Button full onClick={() => setConfirmSkip(false)}>
+              Fazer o básico primeiro
+            </Button>
+            <Button
+              full
+              variant="ghost"
+              onClick={() => {
+                actions.skipStarter();
+                setConfirmSkip(false);
+              }}
+            >
+              Pular, já sei o básico
+            </Button>
+          </div>
+        </div>
+      </BottomSheet>
 
       {/* Trilha */}
-      <div className={cn("relative mx-auto mt-4", locked && "opacity-60 grayscale-[30%]")} style={{ width: MAP_W, height }}>
-        <svg className="absolute inset-0" width={MAP_W} height={height} aria-hidden>
-          {centers.slice(1).map((c, i) => {
-            const p = centers[i];
-            const reached = statuses[i] === "completed";
+      {showMap && (
+        <div className={cn("relative mx-auto mt-4", locked && "opacity-60 grayscale-[30%]")} style={{ width: MAP_W, height }}>
+          <svg className="absolute inset-0" width={MAP_W} height={height} aria-hidden>
+            {centers.slice(1).map((c, i) => {
+              const p = centers[i];
+              const reached = statuses[i] === "completed";
+              const toChallenge = module.lessons[i + 1]?.kind === "challenge";
+              return (
+                <path
+                  key={i}
+                  d={`M ${p.x} ${p.y} C ${p.x} ${p.y + ROW_H * 0.55}, ${c.x} ${c.y - ROW_H * 0.55}, ${c.x} ${c.y}`}
+                  fill="none"
+                  stroke={toChallenge ? (reached || advanced ? "var(--vp-xp)" : "var(--vp-line)") : reached ? "var(--vp-success)" : "var(--vp-line)"}
+                  strokeWidth={10}
+                  strokeLinecap="round"
+                  strokeDasharray={reached && !toChallenge ? undefined : "2 18"}
+                />
+              );
+            })}
+          </svg>
+
+          {/* Mentor decorativo */}
+          {!locked && (
+            <motion.div
+              className="absolute flex flex-col items-center"
+              style={{ left: MAP_W / 2 - 86 - 70, top: 2 * ROW_H + 14 }}
+              animate={{ y: [0, -6, 0] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <span className="mb-1 rounded-xl bg-white px-2 py-1 text-[11px] font-black text-primary shadow-sm ring-1 ring-line">Bora! 💪</span>
+              <MentorAvatar size={52} className="shadow-md" />
+            </motion.div>
+          )}
+
+          {module.lessons.map((lesson, i) => {
+            const status = statuses[i];
+            const c = centers[i];
             return (
-              <path
-                key={i}
-                d={`M ${p.x} ${p.y} C ${p.x} ${p.y + ROW_H * 0.55}, ${c.x} ${c.y - ROW_H * 0.55}, ${c.x} ${c.y}`}
-                fill="none"
-                stroke={reached ? "var(--vp-success)" : "var(--vp-line)"}
-                strokeWidth={10}
-                strokeLinecap="round"
-                strokeDasharray={reached ? undefined : "2 18"}
-              />
+              <div
+                key={lesson.id}
+                ref={lesson.id === nextId ? currentRef : undefined}
+                className="absolute"
+                style={{
+                  left: c.x,
+                  top: c.y,
+                  transform: "translate(-50%, -50%)",
+                  zIndex: open === lesson.id ? 20 : 1,
+                }}
+              >
+                <LessonNode
+                  lesson={lesson}
+                  status={status}
+                  highlight={lesson.id === nextId}
+                  onClick={() => {
+                    if (status === "premium") openPaywall(`Desbloqueie o ${moduleName}: ${module.title}.`);
+                    else setOpen((o) => (o === lesson.id ? null : lesson.id));
+                  }}
+                />
+              </div>
             );
           })}
-        </svg>
 
-        {/* Mentor decorativo */}
-        {!locked && (
-          <motion.div
-            className="absolute flex flex-col items-center"
-            style={{ left: MAP_W / 2 - 86 - 70, top: 2 * ROW_H + 14 }}
-            animate={{ y: [0, -6, 0] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <span className="mb-1 rounded-xl bg-white px-2 py-1 text-[11px] font-black text-primary shadow-sm ring-1 ring-line">Bora! 💪</span>
-            <MentorAvatar size={52} className="shadow-md" />
-          </motion.div>
-        )}
-
-        {module.lessons.map((lesson, i) => {
-          const status = statuses[i];
-          const c = centers[i];
-          return (
-            <div
-              key={lesson.id}
-              ref={status === "current" ? currentRef : undefined}
-              className="absolute"
-              style={{ left: c.x, top: c.y, transform: "translate(-50%, -50%)", zIndex: open === lesson.id ? 20 : 1 }}
-            >
-              <LessonNode
-                lesson={lesson}
-                status={status}
-                onClick={() => {
-                  if (status === "premium") openPaywall(`Desbloqueie o Módulo ${module.number}: ${module.title}.`);
-                  else setOpen((o) => (o === lesson.id ? null : lesson.id));
-                }}
-              />
+          {/* Troféu do fim do módulo */}
+          {!locked && (
+            <div className="absolute flex flex-col items-center" style={{ left: MAP_W / 2 + 70, top: lastCore * ROW_H + 40 }}>
+              <span
+                className={cn(
+                  "flex h-12 w-12 items-center justify-center rounded-2xl border-b-4",
+                  done === core.length ? "border-xp-dark bg-xp text-white" : "border-slate-300 bg-slate-200 text-slate-400",
+                )}
+              >
+                <Trophy size={24} strokeWidth={2.4} />
+              </span>
             </div>
-          );
-        })}
+          )}
 
-        {/* Troféu do fim do módulo */}
-        {!locked && (
-          <div className="absolute flex flex-col items-center" style={{ left: MAP_W / 2 + 70, top: (module.lessons.length - 1) * ROW_H + 40 }}>
-            <span
-              className={cn(
-                "flex h-12 w-12 items-center justify-center rounded-2xl border-b-4",
-                done === module.lessons.length ? "border-xp-dark bg-xp text-white" : "border-slate-300 bg-slate-200 text-slate-400",
-              )}
-            >
-              <Trophy size={24} strokeWidth={2.4} />
-            </span>
-          </div>
-        )}
-
-        {/* Popover da lição */}
-        <AnimatePresence>
-          {open &&
-            (() => {
-              const i = module.lessons.findIndex((l) => l.id === open);
-              const lesson = module.lessons[i];
-              return (
-                <>
-                  <div className="fixed inset-0 z-10" onClick={() => setOpen(null)} />
-                  <LessonPopover key={open} lesson={lesson} status={statuses[i]} top={centers[i].y + (lesson.kind === "boss" ? 82 : 74)} arrowX={centers[i].x} />
-                </>
-              );
-            })()}
-        </AnimatePresence>
-      </div>
+          {/* Popover da lição */}
+          <AnimatePresence>
+            {open &&
+              (() => {
+                const i = module.lessons.findIndex((l) => l.id === open);
+                const lesson = module.lessons[i];
+                return (
+                  <>
+                    <div className="fixed inset-0 z-10" onClick={() => setOpen(null)} />
+                    <LessonPopover
+                      key={open}
+                      lesson={lesson}
+                      status={statuses[i]}
+                      moduleName={moduleName}
+                      top={centers[i].y + (lesson.kind === "lesson" ? 74 : 82)}
+                      arrowX={centers[i].x}
+                    />
+                  </>
+                );
+              })()}
+          </AnimatePresence>
+        </div>
+      )}
     </section>
   );
 }
 
-function LessonNode({ lesson, status, onClick }: { lesson: Lesson; status: LessonStatus; onClick: () => void }) {
+function LessonNode({ lesson, status, highlight, onClick }: { lesson: Lesson; status: LessonStatus; highlight: boolean; onClick: () => void }) {
   const boss = lesson.kind === "boss";
+  const challenge = lesson.kind === "challenge";
+  const big = boss || challenge;
   const Icon = getIcon(lesson.icon);
-  const size = boss ? 88 : 72;
-  const isCurrent = status === "current";
+  const size = big ? 88 : 72;
+  /** Balão "Começar" e pulso: só na próxima lição da sequência. */
+  const isCurrent = status === "current" && highlight;
   const closed = status === "locked" || status === "premium";
   const art = useImageState(lesson.art) === "ok" ? lesson.art : undefined;
   /** A ilustração fica dentro do botão, deixando um aro na cor do status. */
@@ -253,9 +349,11 @@ function LessonNode({ lesson, status, onClick }: { lesson: Lesson; status: Lesso
           "relative flex items-center justify-center rounded-full border-b-[7px] transition-[transform,border-width] duration-75 active:translate-y-1.5 active:border-b-[2px]",
           boss && status === "current"
             ? "border-accent-dark bg-accent text-white"
-            : boss && status === "completed"
+            : big && status === "completed"
               ? "border-xp-dark bg-xp text-white"
-              : NODE_STYLE[status],
+              : challenge && status === "current"
+                ? "border-slate-950 bg-slate-800 text-xp"
+                : NODE_STYLE[status],
         )}
         style={{ width: size, height: size }}
       >
@@ -272,8 +370,13 @@ function LessonNode({ lesson, status, onClick }: { lesson: Lesson; status: Lesso
               style={{ width: artSize, height: artSize, left: 8, top: 4 }}
             />
             {status === "completed" && (
-              <span className={cn("absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white text-white", boss ? "bg-xp" : "bg-success")}>
-                {boss ? <Crown size={14} strokeWidth={2.8} /> : <Check size={15} strokeWidth={3.5} />}
+              <span
+                className={cn(
+                  "absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white text-white",
+                  big ? "bg-xp" : "bg-success",
+                )}
+              >
+                {challenge ? <Flame size={14} strokeWidth={2.8} /> : boss ? <Crown size={14} strokeWidth={2.8} /> : <Check size={15} strokeWidth={3.5} />}
               </span>
             )}
             {status === "locked" && (
@@ -286,11 +389,23 @@ function LessonNode({ lesson, status, onClick }: { lesson: Lesson; status: Lesso
           <span className="pointer-events-none absolute inset-x-3 top-2 h-3 rounded-full bg-white/25" />
         )}
         {art ? null : status === "completed" ? (
-          boss ? <Crown size={38} strokeWidth={2.6} /> : <Check size={34} strokeWidth={3.5} />
+          challenge ? (
+            <Flame size={38} strokeWidth={2.6} />
+          ) : boss ? (
+            <Crown size={38} strokeWidth={2.6} />
+          ) : (
+            <Check size={34} strokeWidth={3.5} />
+          )
         ) : status === "locked" || status === "premium" ? (
-          boss ? <Crown size={34} strokeWidth={2.4} /> : <Lock size={28} strokeWidth={2.6} />
+          challenge ? (
+            <Flame size={34} strokeWidth={2.4} />
+          ) : boss ? (
+            <Crown size={34} strokeWidth={2.4} />
+          ) : (
+            <Lock size={28} strokeWidth={2.6} />
+          )
         ) : (
-          <Icon size={boss ? 40 : 32} strokeWidth={2.4} />
+          <Icon size={big ? 40 : 32} strokeWidth={2.4} />
         )}
         {status === "premium" && (
           <span className="absolute -right-1 -top-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-xp text-white">
@@ -298,18 +413,28 @@ function LessonNode({ lesson, status, onClick }: { lesson: Lesson; status: Lesso
           </span>
         )}
       </motion.button>
-      <span className={cn("mt-1.5 rounded-lg px-2 py-0.5 text-[11px] font-black", status === "locked" || status === "premium" ? "text-slate-400" : "bg-white text-slate-600 shadow-sm ring-1 ring-line")}>
+      <span
+        className={cn(
+          "mt-1.5 rounded-lg px-2 py-0.5 text-[11px] font-black",
+          status === "locked" || status === "premium"
+            ? "text-slate-400"
+            : challenge
+              ? "bg-slate-800 text-xp shadow-sm"
+              : "bg-white text-slate-600 shadow-sm ring-1 ring-line",
+        )}
+      >
         {lesson.code}
       </span>
     </div>
   );
 }
 
-function LessonPopover({ lesson, status, top, arrowX }: { lesson: Lesson; status: LessonStatus; top: number; arrowX: number }) {
+function LessonPopover({ lesson, status, moduleName, top, arrowX }: { lesson: Lesson; status: LessonStatus; moduleName: string; top: number; arrowX: number }) {
   const router = useRouter();
   const Icon = getIcon(lesson.icon);
   const locked = status === "locked";
   const boss = lesson.kind === "boss";
+  const challenge = lesson.kind === "challenge";
   const art = useImageState(lesson.art) === "ok" ? lesson.art : undefined;
   const ref = useRef<HTMLDivElement>(null);
 
@@ -327,10 +452,19 @@ function LessonPopover({ lesson, status, top, arrowX }: { lesson: Lesson; status
       exit={{ opacity: 0, scale: 0.9, y: -8 }}
       transition={{ type: "spring", stiffness: 500, damping: 30 }}
       style={{ top, transformOrigin: `${arrowX}px 0px` }}
-      className={cn("absolute -left-4 -right-4 z-20 scroll-mb-28 rounded-3xl border-b-[6px] p-4", locked ? "border-slate-300 bg-slate-100" : boss ? "border-accent-dark bg-accent" : "border-primary-dark bg-primary")}
+      className={cn(
+        "absolute -left-4 -right-4 z-20 scroll-mb-28 rounded-3xl border-b-[6px] p-4",
+        locked
+          ? "border-slate-300 bg-slate-100"
+          : challenge
+            ? "border-slate-950 bg-slate-800"
+            : boss
+              ? "border-accent-dark bg-accent"
+              : "border-primary-dark bg-primary",
+      )}
     >
       <span
-        className={cn("absolute -top-2 h-4 w-4 rotate-45", locked ? "bg-slate-100" : boss ? "bg-accent" : "bg-primary")}
+        className={cn("absolute -top-2 h-4 w-4 rotate-45", locked ? "bg-slate-100" : challenge ? "bg-slate-800" : boss ? "bg-accent" : "bg-primary")}
         style={{ left: arrowX + 16 - 8 }}
       />
       <div className={cn("flex items-start gap-3", locked ? "text-slate-500" : "text-white")}>
@@ -346,7 +480,7 @@ function LessonPopover({ lesson, status, top, arrowX }: { lesson: Lesson; status
         </span>
         <div className="min-w-0 flex-1">
           <p className={cn("text-[11px] font-black uppercase tracking-wider", locked ? "text-slate-400" : "text-white/75")}>
-            {boss ? "Chefão do módulo" : `Lição ${lesson.code}`}
+            {challenge ? "Desafio de Escala · bônus" : boss ? "Chefão do módulo" : `Lição ${lesson.code}`}
           </p>
           <p className="text-[17px] font-black leading-tight">{lesson.title}</p>
           <p className={cn("mt-0.5 text-sm font-semibold", locked ? "text-slate-400" : "text-white/85")}>{lesson.subtitle}</p>
@@ -354,7 +488,9 @@ function LessonPopover({ lesson, status, top, arrowX }: { lesson: Lesson; status
       </div>
 
       {locked ? (
-        <p className="mt-3 rounded-2xl bg-white px-3 py-2.5 text-center text-sm font-bold text-slate-500">Complete a lição anterior pra desbloquear 🔒</p>
+        <p className="mt-3 rounded-2xl bg-white px-3 py-2.5 text-center text-sm font-bold text-slate-500">
+          {challenge ? `Vença o Chefão do ${moduleName} pra liberar 🔒` : "Complete a lição anterior pra desbloquear 🔒"}
+        </p>
       ) : (
         <>
           <div className="mt-3 flex gap-2 text-xs font-black text-white">
@@ -375,7 +511,7 @@ function LessonPopover({ lesson, status, top, arrowX }: { lesson: Lesson; status
             onClick={() => router.push(`/licao/${lesson.id}`)}
             className={cn(
               "mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-slate-200 bg-white text-[15px] font-black uppercase tracking-wide transition-[transform,border-width] duration-75 active:translate-y-1 active:border-b-0",
-              boss ? "text-accent" : "text-primary",
+              challenge ? "text-slate-800" : boss ? "text-accent" : "text-primary",
             )}
           >
             {status === "completed" ? (
@@ -384,7 +520,7 @@ function LessonPopover({ lesson, status, top, arrowX }: { lesson: Lesson; status
               </>
             ) : (
               <>
-                <Play size={18} strokeWidth={3} className="fill-current" /> {boss ? "Enfrentar" : "Começar"}
+                <Play size={18} strokeWidth={3} className="fill-current" /> {challenge ? "Encarar o desafio" : boss ? "Enfrentar" : "Começar"}
               </>
             )}
           </button>

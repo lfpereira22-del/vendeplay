@@ -21,6 +21,8 @@ export interface UserProgress {
     level?: string;
     goal?: string;
     dailyMinutes?: number;
+    /** Escolheu pular o módulo de base mesmo tendo marcado "começando do zero". */
+    skipStarter?: boolean;
   };
   xp: number;
   /** XP por dia (YYYY-MM-DD) — usado na meta diária. */

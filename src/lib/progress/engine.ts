@@ -4,7 +4,7 @@
  * reaproveitar num backend (ex.: Edge Function do Supabase).
  */
 import { appConfig } from "@/config/app.config";
-import { allLessons, getCard } from "@/lib/content/track";
+import { allLessons, getCard, track } from "@/lib/content/track";
 import type { UserProgress } from "./types";
 
 const MAX_HEARTS = appConfig.game.maxHearts;
@@ -123,14 +123,61 @@ export function completeLesson(
 
 export type LessonStatus = "completed" | "current" | "locked" | "premium";
 
+/** Módulo 0 obrigatório? Só para o nível iniciante e enquanto a pessoa não tiver avançado além dele. */
+export function starterRequired(p: UserProgress): boolean {
+  if (p.onboarding.skipStarter) return false;
+  const level = p.onboarding.level;
+  const required = track.modules.some((m) => m.starter && level && m.starter.requiredForLevels.includes(level));
+  if (!required) return false;
+  // Quem já jogou lições além do básico (ex.: testou antes do Módulo 0 existir) não volta pra trás
+  return !allLessons.some((r) => !r.module.starter && r.lesson.kind !== "challenge" && p.completedLessons[r.lesson.id]);
+}
+
+/** Desafios de Escala liberados desde o início (nível avançado)? */
+export function isAdvanced(p: UserProgress): boolean {
+  const level = p.onboarding.level;
+  return !!level && (track.onboarding.advancedLevels ?? []).includes(level);
+}
+
+/** Sequência obrigatória da trilha: sem desafios e, se não for obrigatório, sem o módulo de base. */
+function requiredChain(p: UserProgress) {
+  const withStarter = starterRequired(p);
+  return allLessons.filter((r) => r.lesson.kind !== "challenge" && (!r.module.starter || withStarter));
+}
+
 export function lessonStatus(p: UserProgress, lessonId: string): LessonStatus {
   const ref = allLessons.find((r) => r.lesson.id === lessonId);
   if (!ref) return "locked";
   if (ref.module.premium && !p.pro.active) return "premium";
   if (p.completedLessons[lessonId]) return "completed";
-  const prev = allLessons[ref.index - 1];
-  if (!prev || p.completedLessons[prev.lesson.id]) return "current";
-  return "locked";
+
+  const { lesson, module } = ref;
+  // Desafio: abre para o avançado ou depois de vencer todo o resto do módulo
+  if (lesson.kind === "challenge") {
+    const rest = module.lessons.filter((l) => l.kind !== "challenge");
+    return isAdvanced(p) || rest.every((l) => p.completedLessons[l.id]) ? "current" : "locked";
+  }
+  const chain = requiredChain(p);
+  const pos = chain.findIndex((r) => r.lesson.id === lessonId);
+  if (pos === -1) {
+    // Módulo de base opcional: segue a ordem só dentro dele
+    const inModule = module.lessons.filter((l) => l.kind !== "challenge");
+    const prev = inModule[inModule.findIndex((l) => l.id === lessonId) - 1];
+    return !prev || p.completedLessons[prev.id] ? "current" : "locked";
+  }
+  const prev = chain[pos - 1];
+  return !prev || p.completedLessons[prev.lesson.id] ? "current" : "locked";
+}
+
+/** A próxima lição da sequência obrigatória (a que ganha o "Começar" na trilha). */
+export function nextLesson(p: UserProgress) {
+  return requiredChain(p).find((r) => !p.completedLessons[r.lesson.id] && lessonStatus(p, r.lesson.id) === "current");
+}
+
+/** Primeira lição logo depois do cadastro, conforme o nível escolhido. */
+export function firstLessonFor(level?: string): string {
+  const starter = track.modules.find((m) => m.starter && level && m.starter.requiredForLevels.includes(level));
+  return starter?.lessons[0]?.id ?? track.onboarding.firstLessonId;
 }
 
 export function todayXp(p: UserProgress, now = new Date()): number {

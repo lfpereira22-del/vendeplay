@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CircleCheck, CircleX, Zap } from "lucide-react";
+import { CircleCheck, CircleX, Rocket, Zap } from "lucide-react";
 import { useMemo } from "react";
 import { appConfig } from "@/config/app.config";
 import { cn } from "@/lib/tones";
@@ -46,7 +46,7 @@ export function FeedbackSheet({ result, onContinue, showXp = true }: { result: A
                     initial={{ scale: 0, y: 8 }}
                     animate={{ scale: [0, 1.25, 1], y: 0 }}
                     transition={{ delay: 0.2, duration: 0.45 }}
-                    className="flex items-center gap-1 rounded-full bg-xp px-2.5 py-1 text-xs font-black text-amber-950"
+                    className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-xp px-2.5 py-1 text-xs font-black text-amber-950"
                   >
                     <Zap size={12} className="fill-current" /> +{appConfig.game.xpPerCorrect} XP
                   </motion.span>
@@ -60,6 +60,22 @@ export function FeedbackSheet({ result, onContinue, showXp = true }: { result: A
               <p className={cn("mt-1.5 text-[15px] font-semibold leading-snug", ok ? "text-success-dark/90" : "text-danger-dark/90")}>{body}</p>
             </div>
           </div>
+          {result.tip && (
+            <motion.div
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.25 }}
+              className="mt-3 flex gap-2.5 rounded-2xl border border-xp/40 bg-white px-3 py-2.5"
+            >
+              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-xp-soft text-xp-dark">
+                <Rocket size={16} strokeWidth={2.6} aria-hidden />
+              </span>
+              <p className="text-sm font-semibold leading-snug text-slate-700">
+                <span className="block text-[11px] font-black uppercase tracking-wider text-xp-dark">Para escalar</span>
+                {result.tip}
+              </p>
+            </motion.div>
+          )}
           <Button full variant={ok ? "success" : "danger"} className="mt-5" onClick={onContinue} autoFocus>
             Continuar
           </Button>

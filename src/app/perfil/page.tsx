@@ -1,6 +1,7 @@
 "use client";
 
-import { BookOpenCheck, CloudCheck, CloudOff, Crown, Flame, Lock, MessageCircleHeart, RefreshCw, RotateCcw, Smartphone, Target, Trophy, Zap } from "lucide-react";
+import { BookOpenCheck, ChevronRight, CloudCheck, CloudOff, Crown, Flame, Lock, MessageCircleHeart, RefreshCw, RotateCcw, Smartphone, Target, Trophy, Zap } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { appConfig } from "@/config/app.config";
 import { allLessons, track } from "@/lib/content/track";
@@ -16,6 +17,7 @@ import { useProgress } from "@/components/providers/ProgressProvider";
 import { ArtImage } from "@/components/ui/ArtImage";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
+import { CreatorAvatar } from "@/components/ui/CreatorAvatar";
 import { MentorAvatar } from "@/components/ui/MentorAvatar";
 
 export default function ProfilePage() {
@@ -113,7 +115,7 @@ function Profile() {
                   )}
                   <div className="min-w-0">
                     <p className={cn("font-black leading-tight", m.earned ? "text-ink" : "text-slate-500")}>{m.name}</p>
-                    <p className="text-xs font-semibold text-muted">{m.earned ? m.description : `Vença o ${m.lesson.kind === "boss" ? "Chefão" : `lição ${m.lesson.code}`}: ${m.lesson.title}`}</p>
+                    <p className="text-xs font-semibold text-muted">{m.earned ? m.description : `${m.lesson.kind === "boss" ? "Vença o Chefão" : m.lesson.kind === "challenge" ? "Vença o Desafio de Escala" : `Conclua a lição ${m.lesson.code}`}: ${m.lesson.title}`}</p>
                   </div>
                 </div>
               );
@@ -169,6 +171,18 @@ function Profile() {
           <span className="block text-sm font-semibold text-muted">Você tá no beta! Conta o que achou</span>
         </span>
       </button>
+
+      <Link
+        href="/sobre"
+        className="mt-3 flex w-full items-center gap-3 rounded-3xl border-2 border-b-[6px] border-line bg-white p-4 text-left transition-[transform,border-width] duration-75 active:translate-y-1 active:border-b-2"
+      >
+        <CreatorAvatar size={48} className="!ring-2" />
+        <span className="flex-1">
+          <span className="block font-black text-ink">Quem criou o {appConfig.name}</span>
+          <span className="block text-sm font-semibold text-muted">{appConfig.creator.headline}</span>
+        </span>
+        <ChevronRight size={20} strokeWidth={3} className="text-slate-400" />
+      </Link>
 
       <Button variant="ghost" full className="mt-6 !text-danger" onClick={() => setConfirm(true)}>
         <RotateCcw size={18} /> Recomeçar do zero

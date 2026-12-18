@@ -2,8 +2,7 @@
 
 import { ChevronRight, PartyPopper, Target } from "lucide-react";
 import Link from "next/link";
-import { allLessons } from "@/lib/content/track";
-import { dailyGoalXp, lessonStatus, todayXp } from "@/lib/progress/engine";
+import { dailyGoalXp, nextLesson, todayXp } from "@/lib/progress/engine";
 import { useProgress } from "@/components/providers/ProgressProvider";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 
@@ -13,7 +12,7 @@ export function DailyGoalCard() {
   const goal = dailyGoalXp(progress);
   const today = todayXp(progress);
   const hit = today >= goal;
-  const next = allLessons.find((r) => lessonStatus(progress, r.lesson.id) === "current");
+  const next = nextLesson(progress);
 
   return (
     <div className="mx-4 mt-4 rounded-3xl border border-line bg-white p-4 shadow-[0_2px_0_var(--vp-line)]">

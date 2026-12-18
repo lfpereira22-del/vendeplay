@@ -19,6 +19,8 @@ interface ProgressContextValue {
     completeLesson: (args: { lessonId: string; xp: number; accuracy: number; passed: boolean }) => void;
     completeReview: (xp: number) => void;
     joinProWaitlist: () => void;
+    /** Iniciante que já sabe o básico: libera o Módulo 1 sem fazer o Módulo 0. */
+    skipStarter: () => void;
     reset: () => Promise<void>;
   };
 }
@@ -88,6 +90,8 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
         track("pro_waitlist");
         update((p) => ({ ...p, pro: { ...p.pro, waitlist: true } }));
       },
+
+      skipStarter: () => update((p) => ({ ...p, onboarding: { ...p.onboarding, skipStarter: true } })),
 
       reset: async () => {
         await repo.current?.reset();

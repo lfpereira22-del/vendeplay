@@ -240,3 +240,83 @@ New series: small round app icons. Same 3D clay style as the attached image. Eac
 
 **Se o objeto vier grande demais** (encostando nas bordas), responda:
 `Make the object smaller, keep it inside the middle 60% of the frame.`
+
+---
+
+## Lote G · Módulo 0, Desafios de Escala e você
+
+Tudo aqui é opcional: enquanto a imagem não chega, o app mostra o ícone.
+Mesma conversa do Nano Banana dos lotes anteriores.
+
+### G1 · `modulo-0-capa` — cartão do Módulo 0 (fundo roxo)
+```
+3D clay render icon-style illustration of a small green sprout growing out of an open cardboard box, a tiny indigo smartphone leaning on the box, a few golden coins, centered, generous empty space, solid flat indigo background (#4F46E5) so it blends into a purple card. No text. Square 1:1.
+```
+
+**Ilhas do Módulo 0.** Antes do G2, mande de novo a mensagem do Lote F
+(“New series: small round app icons…”) se a conversa for nova.
+
+### G2 · `trilha-0-1` — O que é E-commerce?
+```
+3D clay render icon: an indigo globe with a small orange shopping cart rolling on top of it. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### G3 · `trilha-0-2` — Quem Vende pra Quem
+```
+3D clay render icon: a tiny indigo storefront and a tiny orange house connected by a curved dashed path, with a small cardboard box traveling along the path. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### G4 · `trilha-0-3` — Dicionário do Vendedor
+```
+3D clay render icon: a thick open indigo book with a golden bookmark shaped like a price tag sticking out of the pages. Single centered object inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### G5 · `trilha-0-4` — Como o Dinheiro Chega
+```
+3D clay render icon: an orange credit card and two golden coins sliding into an emerald green wallet. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### G6 · `trilha-0-boss` — Chefão: Mentoria Relâmpago
+```
+3D clay render icon: a cute cheerful smartphone character with small arms, a speech bubble with a heart above it, wearing a golden crown. Single centered character inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light peach background (#FFEDD5). No text, no letters, no numbers. Square 1:1.
+```
+
+### G7 · `trilha-1-desafio` — Desafio: De 10 para 100 Pedidos (fundo escuro)
+O botão do desafio é escuro, por isso o fundo aqui é escuro.
+```
+3D clay render icon: a glowing orange flame on top of a stack of three cardboard boxes, a small golden upward arrow beside it. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat dark slate background (#1E293B). No text, no letters, no numbers. Square 1:1.
+```
+
+### G8 · `trilha-2-desafio` — Desafio: Operação de Gente Grande (fundo escuro)
+```
+3D clay render icon: a small indigo rocket launching from a warehouse shelf full of tiny cardboard boxes, orange flame trail. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat dark slate background (#1E293B). No text, no letters, no numbers. Square 1:1.
+```
+
+### G9 · `medalha-primeiros-passos` — medalha do Módulo 0
+```
+3D clay render of a round golden medal with an emerald green and indigo ribbon, the medal face shows an embossed green sprout, glossy rim, a few sparkles. Soft studio lighting, centered, generous empty space, clean off-white background (#F8FAFC). No text, no letters, no numbers. Square 1:1.
+```
+
+### G10 · `medalha-escala-1` — Desafio de Escala do Módulo 1
+```
+3D clay render of a round golden medal with a dark slate and orange ribbon, the medal face shows an embossed orange flame over a small upward arrow, glossy rim, a few sparkles. Soft studio lighting, centered, generous empty space, clean off-white background (#F8FAFC). No text, no letters, no numbers. Square 1:1.
+```
+
+### G11 · `medalha-escala-2` — Desafio de Escala do Módulo 2
+```
+3D clay render of a star-shaped golden medal with a dark slate and indigo ribbon, the medal face shows an embossed small rocket taking off, glossy rim, a few sparkles. Soft studio lighting, centered, generous empty space, clean off-white background (#F8FAFC). No text, no letters, no numbers. Square 1:1.
+```
+
+### G12 · `cliente-bia` — Bia, a amiga do Chefão do Módulo 0
+Antes, anexe o avatar do **Léo** como referência (igual ao Lote B).
+```
+3D animated character portrait, same style as the reference: young Brazilian woman around 27, curly light brown hair in a loose bun, warm smile, excited expression, holding a handmade woven tote bag, wearing an emerald green blouse. Head and shoulders, centered, soft studio lighting, clean light gray background (#F1F5F9). No text, no logos. Square 1:1.
+```
+
+### G13 · `criador` — sua foto no estilo do app
+Anexe **uma foto sua de rosto** (boa luz, olhando pra câmera) **e** o avatar do
+Léo, e cole:
+```
+Create a 3D animated character portrait of the person in the first attached photo, keeping their real face shape, hairstyle, skin tone and facial features recognizable. Use the exact style, framing and lighting of the second attached image (the reference character). Friendly confident smile, wearing a simple indigo polo shirt. Head and shoulders, centered, soft studio lighting, clean light gray background (#F1F5F9). No text, no logos. Square 1:1.
+```
+Prefere foto real? Mande uma foto quadrada de rosto que eu recorto e deixo leve.

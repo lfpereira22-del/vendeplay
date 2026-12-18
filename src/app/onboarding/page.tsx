@@ -8,6 +8,7 @@ import { appConfig } from "@/config/app.config";
 import type { IconKey } from "@/lib/icons";
 import { track } from "@/lib/content/track";
 import { CARD_IMAGE_SIZES, webpSrcSet } from "@/lib/images";
+import { firstLessonFor } from "@/lib/progress/engine";
 import { cn } from "@/lib/tones";
 import { AppFooter } from "@/components/layout/AppFooter";
 import { Splash } from "@/components/layout/Splash";
@@ -61,7 +62,7 @@ export default function OnboardingPage() {
     if (!value) return;
     if (!last) return setStep((s) => s + 1);
     actions.finishOnboarding({ level: answers.level!, goal: answers.goal!, dailyMinutes: Number(answers.minutes) });
-    router.push(`/licao/${track.onboarding.firstLessonId}`);
+    router.push(`/licao/${firstLessonFor(answers.level)}`);
   };
 
   return (

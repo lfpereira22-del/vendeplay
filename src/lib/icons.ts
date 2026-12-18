@@ -5,6 +5,11 @@
  */
 import {
   AlertTriangle,
+  BookOpen,
+  Building2,
+  CreditCard,
+  Globe,
+  Users,
   Award,
   BadgePercent,
   Banknote,
@@ -132,6 +137,11 @@ export const ICONS = {
   truck: Truck,
   wallet: Wallet,
   zap: Zap,
+  book: BookOpen,
+  building: Building2,
+  card: CreditCard,
+  globe: Globe,
+  users: Users,
 } satisfies Record<string, LucideIcon>;
 
 export type IconKey = keyof typeof ICONS;

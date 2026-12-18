@@ -20,6 +20,7 @@ import { getIcon } from "@/lib/icons";
 import { CARD_IMAGE_SIZES, SQUARE_WIDTHS, webpSrcSet } from "@/lib/images";
 import { TONE, cn } from "@/lib/tones";
 import { IconBadge } from "@/components/ui/IconBadge";
+import { RichText } from "@/components/ui/RichText";
 import { useImageState } from "@/components/ui/ArtImage";
 import { ProductPhoto } from "./ProductArt";
 
@@ -366,7 +367,7 @@ export function ChecklistCard({ v }: { v: ChecklistVisual }) {
             <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-success text-white">
               <Check size={12} strokeWidth={3.5} />
             </span>
-            {it}
+            <RichText text={it} strongClass="font-extrabold text-ink" />
           </li>
         ))}
       </ul>
