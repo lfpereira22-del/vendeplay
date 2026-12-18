@@ -1,9 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Flame, RotateCcw, ShieldAlert, Target, Trophy, Zap } from "lucide-react";
 import { RATINGS, sendFeedback } from "@/lib/feedback";
+import { playSfx } from "@/lib/sound";
 import { getIcon, type IconKey } from "@/lib/icons";
 import { SQUARE_WIDTHS } from "@/lib/images";
 import { cn } from "@/lib/tones";
@@ -137,6 +138,12 @@ export function CompletionScreen({
   feedbackContext?: string;
 }) {
   const { passed } = data;
+  // Fanfarra (ou o "quase") quando a tela abre; brilho junto com a medalha
+  useEffect(() => {
+    playSfx(passed ? "complete" : "fail", 0.15);
+    if (passed && data.medal) playSfx("medal", 1.15);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const stats = [
     { label: "XP ganho", value: data.xp, suffix: "", prefix: "+", icon: Zap, cls: "bg-xp-dark border-xp-dark", text: "text-xp-dark" },
     { label: "Precisão", value: Math.round(data.accuracy * 100), suffix: "%", prefix: "", icon: Target, cls: "bg-success-dark border-success-dark", text: "text-success-dark" },

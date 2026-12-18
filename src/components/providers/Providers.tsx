@@ -6,6 +6,7 @@ import { FeedbackProvider } from "@/components/feedback/FeedbackProvider";
 import { PaywallProvider } from "@/components/paywall/PaywallProvider";
 import { flush, track } from "@/lib/analytics";
 import { ProgressProvider } from "./ProgressProvider";
+import { SoundProvider } from "./SoundProvider";
 
 function ServiceWorker() {
   useEffect(() => {
@@ -46,6 +47,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
           <FeedbackProvider>
             <ServiceWorker />
             <AppOpen />
+            <SoundProvider />
             {children}
           </FeedbackProvider>
         </PaywallProvider>

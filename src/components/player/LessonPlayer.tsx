@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { appConfig } from "@/config/app.config";
 import { track } from "@/lib/analytics";
+import { playSfx } from "@/lib/sound";
 import type { BossConfig, Card, Lesson } from "@/lib/content/types";
 import { gradedCount } from "@/lib/content/track";
 import { CARD_IMAGE_SIZES, HERO_WIDTHS, SQUARE_WIDTHS } from "@/lib/images";
@@ -161,6 +162,7 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
     try {
       navigator.vibrate?.(r.correct ? 18 : [35, 50, 35]);
     } catch {}
+    playSfx(r.correct ? "correct" : "wrong");
     const tip = "explanation" in item.card ? item.card.explanation.tip : undefined;
     setResult(tip && !r.stay ? { ...r, tip } : r);
     setAnsweredInCard((n) => n + 1);
@@ -189,6 +191,7 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
     }
     if (mode === "lesson" && !isPro && hearts <= 0) {
       track("out_of_hearts", { lessonId: lesson?.id, props: { card_index: idx, cards: items.length } });
+      playSfx("fail");
       setOutOfHearts(true);
       return;
     }

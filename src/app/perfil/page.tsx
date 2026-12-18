@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpenCheck, ChevronRight, CloudCheck, CloudOff, Crown, Flame, Lock, MessageCircleHeart, RefreshCw, RotateCcw, Smartphone, Target, Trophy, Zap } from "lucide-react";
+import { BookOpenCheck, ChevronRight, CloudCheck, CloudOff, Crown, Flame, Lock, MessageCircleHeart, RefreshCw, RotateCcw, Smartphone, Target, Trophy, Volume2, Music2, Zap } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { appConfig } from "@/config/app.config";
@@ -14,6 +14,7 @@ import { RequireOnboarding } from "@/components/layout/RequireOnboarding";
 import { TopBar } from "@/components/layout/TopBar";
 import { usePaywall } from "@/components/paywall/PaywallProvider";
 import { useProgress } from "@/components/providers/ProgressProvider";
+import { useSound } from "@/components/providers/SoundProvider";
 import { ArtImage } from "@/components/ui/ArtImage";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
@@ -146,6 +147,9 @@ function Profile() {
         })}
       </div>
 
+      <h3 className="mb-3 mt-7 px-1 text-xs font-black uppercase tracking-wider text-muted">Som</h3>
+      <SoundCard />
+
       <button
         onClick={() => openPaywall()}
         className="mt-7 flex w-full items-center gap-3 rounded-3xl border-b-[6px] border-[#4C1D95] bg-gradient-to-br from-primary to-[#9333EA] p-4 text-left text-white transition-[transform,border-width] duration-75 active:translate-y-1 active:border-b-2"
@@ -205,6 +209,32 @@ function Profile() {
       </BottomSheet>
       <AppFooter className="mt-10" feedback={false} />
     </main>
+  );
+}
+
+function SoundCard() {
+  const { music, sfx, toggleMusic, toggleSfx } = useSound();
+  const rows = [
+    { icon: Music2, title: "Música de fundo", text: "Lo-fi tranquilo pra estudar", on: music, toggle: toggleMusic },
+    { icon: Volume2, title: "Efeitos sonoros", text: "Acertos, erros e conquistas", on: sfx, toggle: toggleSfx },
+  ];
+  return (
+    <div className="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-white">
+      {rows.map((r) => (
+        <button key={r.title} type="button" role="switch" aria-checked={r.on} onClick={r.toggle} className="flex w-full items-center gap-3 p-4 text-left transition hover:bg-slate-50">
+          <span className={cn("flex h-10 w-10 items-center justify-center rounded-xl transition", r.on ? "bg-primary-soft text-primary" : "bg-slate-100 text-slate-400")}>
+            <r.icon size={20} strokeWidth={2.6} />
+          </span>
+          <span className="flex-1">
+            <span className="block font-extrabold text-ink">{r.title}</span>
+            <span className="block text-sm font-semibold text-muted">{r.text}</span>
+          </span>
+          <span className={cn("relative h-7 w-12 shrink-0 rounded-full transition-colors", r.on ? "bg-success" : "bg-slate-300")}>
+            <span className={cn("absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-[left]", r.on ? "left-6" : "left-1")} />
+          </span>
+        </button>
+      ))}
+    </div>
   );
 }
 
