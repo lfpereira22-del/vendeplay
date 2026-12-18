@@ -1,6 +1,7 @@
 import type { Track } from "@/lib/content/types";
 import { desafioModulo1, desafioModulo2 } from "./ecommerce/desafios";
 import { modulo0 } from "./ecommerce/modulo-0";
+import { modulo3 } from "./ecommerce/modulo-3";
 
 /**
  * TRILHA: E-commerce & Vendas Online
@@ -1506,5 +1507,8 @@ export const trackEcommerce: Track = {
         desafioModulo2,
       ],
     },
+
+    /* Módulo 3 (Loja Profissional): reputação, recompra, logística e números → ./ecommerce/modulo-3.ts */
+    modulo3,
   ],
 };

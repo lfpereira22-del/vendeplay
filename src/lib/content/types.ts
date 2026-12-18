@@ -96,6 +96,20 @@ export interface LabelVisual {
   caption?: string;
 }
 
+/** Avaliação de cliente no marketplace (estrelas + texto + resposta do vendedor). */
+export interface ReviewVisual {
+  kind: "review";
+  /** 1 a 5 */
+  stars: number;
+  author: string;
+  date?: string;
+  /** Linha pequena acima do texto (ex.: "Comprou: Garrafa Térmica"). */
+  product?: string;
+  text: string;
+  /** Resposta pública do vendedor, abaixo da avaliação. */
+  reply?: string;
+}
+
 export interface ImageVisual {
   kind: "image";
   src: string;
@@ -114,6 +128,7 @@ export type Visual =
   | ChecklistVisual
   | StatVisual
   | LabelVisual
+  | ReviewVisual
   | ImageVisual;
 
 /* ----------------------------- CARDS ----------------------------- */

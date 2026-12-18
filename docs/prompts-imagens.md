@@ -320,3 +320,109 @@ Léo, e cole:
 Create a 3D animated character portrait of the person in the first attached photo, keeping their real face shape, hairstyle, skin tone and facial features recognizable. Use the exact style, framing and lighting of the second attached image (the reference character). Friendly confident smile, wearing a simple indigo polo shirt. Head and shoulders, centered, soft studio lighting, clean light gray background (#F1F5F9). No text, no logos. Square 1:1.
 ```
 Prefere foto real? Mande uma foto quadrada de rosto que eu recorto e deixo leve.
+
+---
+
+## Lote H · Módulo 3 (Loja Profissional)
+
+Tudo opcional: enquanto a imagem não chega, o app mostra o ícone.
+Mesma conversa do Nano Banana dos lotes anteriores. Se a conversa for nova,
+mande primeiro a mensagem do passo 1 (com a imagem `pill-kits` anexada).
+
+### H1 · `modulo-3-capa` — cartão do Módulo 3 (fundo roxo)
+```
+3D clay render icon-style illustration of a small modern storefront building with an orange awning, a golden five-pointed star floating above it and a tiny delivery truck parked beside it, centered, generous empty space, solid flat indigo background (#4F46E5) so it blends into a purple card. No text. Square 1:1.
+```
+
+**Ilhas do Módulo 3.** Antes do H2, mande de novo a mensagem do Lote F
+(“New series: small round app icons…”) se a conversa for nova.
+
+### H2 · `trilha-3-1` — Reputação 5 Estrelas
+```
+3D clay render icon: a round thermometer gauge going from orange to emerald green, with the needle on green, and a golden star on top. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### H3 · `trilha-3-2` — Cliente que Volta
+```
+3D clay render icon: a small gift box with an orange ribbon and a red heart, with a curved indigo arrow looping back around it like a return sign. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### H4 · `trilha-3-3` — Logística Profissional
+```
+3D clay render icon: a small indigo delivery truck next to a neat stack of cardboard boxes on a wooden pallet, a tiny clock floating above. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### H5 · `trilha-3-4` — Vários Canais, Um Estoque
+```
+3D clay render icon: three small colorful shop windows (indigo, orange, emerald) connected by lines to one single cardboard box in the center. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### H6 · `trilha-3-5` — Números de Dono
+```
+3D clay render icon: a small calculator, a rising bar chart with an emerald green top bar, and a golden coin. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### H7 · `trilha-3-boss` — Chefão: Fechamento do Mês
+```
+3D clay render icon: a cute cheerful calendar character with small arms holding a magnifying glass, wearing a golden crown. Single centered character inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light peach background (#FFEDD5). No text, no letters, no numbers. Square 1:1.
+```
+
+### H8 · `trilha-3-desafio` — Desafio: Operação de 1.000 Pedidos/Mês (fundo escuro)
+```
+3D clay render icon: a small warehouse with a conveyor belt carrying many tiny cardboard boxes, a glowing orange flame above the roof. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat dark slate background (#1E293B). No text, no letters, no numbers. Square 1:1.
+```
+
+### H9 · `medalha-loja-profissional` — medalha do Módulo 3
+```
+3D clay render of a round golden medal with an indigo and emerald green ribbon, the medal face shows an embossed small storefront building with a star above it, glossy rim, a few sparkles. Soft studio lighting, centered, generous empty space, clean off-white background (#F8FAFC). No text, no letters, no numbers. Square 1:1.
+```
+
+### H10 · `medalha-escala-3` — Desafio de Escala do Módulo 3
+```
+3D clay render of a shield-shaped golden medal with a dark slate and orange ribbon, the medal face shows an embossed crown over a small warehouse, glossy rim, a few sparkles. Soft studio lighting, centered, generous empty space, clean off-white background (#F8FAFC). No text, no letters, no numbers. Square 1:1.
+```
+
+**Ilustrações das falas (16:9).** Antes do H11, anexe de novo a imagem
+`pill-kits` e escreva `Back to the wide illustrations, same style as the attached image.`
+
+### H11 · `pill-reputacao` — Reputação 5 Estrelas
+```
+3D clay render illustration: a large smartphone showing a seller profile card with five golden stars and an emerald green gauge, a small indigo shield with a checkmark beside it, a few sparkles. Soft studio lighting, clean off-white background (#F8FAFC), generous empty space. No text, no letters, no numbers. Wide 16:9.
+```
+
+### H12 · `pill-recompra` — Cliente que Volta
+```
+3D clay render illustration: an opened cardboard delivery box with crinkle paper, a small handwritten-style thank you card with a heart and an orange discount coupon peeking out, a friendly hand reaching in. Soft studio lighting, clean off-white background (#F8FAFC), generous empty space. No text, no letters, no numbers. Wide 16:9.
+```
+
+### H13 · `pill-logistica` — Logística (fala do criador)
+```
+3D clay render illustration: a tidy packing station with a roll of tape, a label printer, neatly stacked cardboard boxes and a small indigo delivery truck waiting by an open door, a wall clock. Soft studio lighting, clean off-white background (#F8FAFC), generous empty space. No text, no letters, no numbers. Wide 16:9.
+```
+
+### H14 · `pill-multicanal` — Vários Canais, Um Estoque
+```
+3D clay render illustration: three small online shop windows floating side by side (indigo, orange and emerald awnings), each connected by glowing lines to one central warehouse shelf with cardboard boxes. Soft studio lighting, clean off-white background (#F8FAFC), generous empty space. No text, no letters, no numbers. Wide 16:9.
+```
+
+### H15 · `pill-numeros-dono` — Números de Dono
+```
+3D clay render illustration: a desk with an open laptop showing a simple bar chart, a calculator, a small piggy bank and a short stack of golden coins, a coffee mug. Soft studio lighting, clean off-white background (#F8FAFC), generous empty space. No text, no letters, no numbers. Wide 16:9.
+```
+
+### H16 · `boss-fechamento` — abertura do Chefão (Fechamento do Mês)
+```
+3D clay render illustration: a big wall calendar with the last day circled in orange, in front of it a desk with a laptop showing a chart, a stack of invoices, a cardboard box and a smartphone with a one-star alert bubble. Dramatic but friendly lighting, clean off-white background (#F8FAFC). No text, no letters, no numbers. Wide 16:9.
+```
+
+**Rostos do Chefão.** Antes do H17, anexe o avatar do **Léo** como referência (igual ao Lote B).
+
+### H17 · `contadora-carla` — Carla, a contadora
+```
+3D animated character portrait, same style as the reference: Brazilian woman around 42, straight dark hair in a neat shoulder-length cut, thin indigo-framed glasses, calm confident smile, wearing a white blouse with a light gray blazer, holding a tablet. Head and shoulders, centered, soft studio lighting, clean light gray background (#F1F5F9). No text, no logos. Square 1:1.
+```
+
+### H18 · `cliente-marta` — Marta, a cliente da 1 estrela
+```
+3D animated character portrait, same style as the reference: Brazilian woman around 55, short wavy gray hair, slightly annoyed but polite expression, holding a ceramic mug with a small crack, wearing an orange cardigan. Head and shoulders, centered, soft studio lighting, clean light gray background (#F1F5F9). No text, no logos. Square 1:1.
+```

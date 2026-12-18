@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Search, Star, Truck, X } from "lucide-react";
+import { Check, CornerDownRight, Search, Star, Truck, X } from "lucide-react";
 import { useState } from "react";
 import type {
   AdVisual,
@@ -11,6 +11,7 @@ import type {
   CompareVisual,
   ImageVisual,
   LabelVisual,
+  ReviewVisual,
   SearchVisual,
   StatVisual,
   Visual,
@@ -355,6 +356,36 @@ export function ChatMockup({ v, compact }: { v: ChatVisual } & VisualProps) {
   );
 }
 
+/* --------------------------- Avaliação --------------------------- */
+
+export function ReviewMockup({ v, compact }: { v: ReviewVisual } & VisualProps) {
+  const size = compact ? 12 : 15;
+  return (
+    <div className={cn("rounded-2xl border border-line bg-white text-left", compact ? "p-2.5" : "p-3.5")}>
+      <div className="flex items-center justify-between gap-2">
+        <span className="flex gap-0.5" role="img" aria-label={`${v.stars} de 5 estrelas`}>
+          {[1, 2, 3, 4, 5].map((i) => (
+            <Star key={i} size={size} strokeWidth={2.2} className={i <= v.stars ? "fill-xp text-xp" : "fill-slate-200 text-slate-200"} />
+          ))}
+        </span>
+        {v.date && <span className={cn("font-semibold text-slate-400", compact ? "text-[9px]" : "text-[11px]")}>{v.date}</span>}
+      </div>
+      <p className={cn("mt-1 font-extrabold text-ink", compact ? "text-[11px]" : "text-[13px]")}>{v.author}</p>
+      {v.product && <p className={cn("font-semibold text-muted", compact ? "text-[9px]" : "text-[11px]")}>{v.product}</p>}
+      <p className={cn("mt-1 leading-snug text-slate-700", compact ? "text-[11px]" : "text-[13px]")}>“{v.text}”</p>
+      {v.reply && (
+        <div className={cn("mt-2 flex gap-1.5 rounded-xl bg-primary-soft", compact ? "p-2" : "p-2.5")}>
+          <CornerDownRight size={compact ? 12 : 14} strokeWidth={2.6} className="mt-0.5 shrink-0 text-primary" />
+          <div>
+            <p className={cn("font-black uppercase tracking-wider text-primary", compact ? "text-[8px]" : "text-[10px]")}>Resposta do vendedor</p>
+            <p className={cn("leading-snug text-slate-700", compact ? "text-[11px]" : "text-[13px]")}>{v.reply}</p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 /* --------------------------- Outros --------------------------- */
 
 export function ChecklistCard({ v }: { v: ChecklistVisual }) {
@@ -427,6 +458,8 @@ export function VisualRenderer({ visual, compact, allowImage }: { visual: Visual
       return <StatCard v={visual} />;
     case "label":
       return <LabelMockup v={visual} compact={compact} />;
+    case "review":
+      return <ReviewMockup v={visual} compact={compact} />;
     case "image":
       return <ImageSlot v={visual} />;
   }

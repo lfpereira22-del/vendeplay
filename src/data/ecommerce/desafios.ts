@@ -54,7 +54,8 @@ export const desafioModulo1: Lesson = {
       mode: { kind: "slider", min: 70, max: 130, step: 1, start: 85 },
       explanation: {
         correct: "Precisão de vendedor grande! Entre R$ 95 e R$ 99 você paga frete, anúncio e taxas e ainda fica com 15% ou mais.",
-        wrong: "Abaixo de R$ 95 o frete grátis e o anúncio engolem a margem. Acima de R$ 99,90 você fica mais caro que o líder. A faixa boa é de R$ 95 a R$ 99.",
+        wrong:
+          "Abaixo de R$ 95 o frete grátis e o anúncio engolem a margem. Acima de R$ 99,90 você fica mais caro que o líder. A faixa boa é de R$ 95 a R$ 99.",
         tip: "Frete grátis é custo por pedido. Um kit com 2 unidades paga o frete uma vez só e a margem sobe. Teste o kit antes de baixar o preço.",
       },
     },
@@ -168,8 +169,7 @@ export const desafioModulo2: Lesson = {
       id: "c-2d-2",
       type: "multiple_choice",
       icon: "boxes",
-      question:
-        "Seu produto campeão vende 10 unidades por dia, você tem 90 em estoque e o fornecedor leva 15 dias pra entregar. O que fazer hoje?",
+      question: "Seu produto campeão vende 10 unidades por dia, você tem 90 em estoque e o fornecedor leva 15 dias pra entregar. O que fazer hoje?",
       options: [
         { id: "a", text: "Esperar acabar pra pedir mais, assim não sobra estoque" },
         { id: "b", text: "Fazer o pedido de reposição hoje e, se precisar, segurar um pouco as vendas pra não zerar" },
@@ -200,7 +200,8 @@ export const desafioModulo2: Lesson = {
         ],
       },
       explanation: {
-        correct: "Jogada de mestre! O kit sai a R$ 26,63 por caneca, mais barato que a avulsa, e ainda deixa 17% de margem porque a taxa fixa é paga uma vez só.",
+        correct:
+          "Jogada de mestre! O kit sai a R$ 26,63 por caneca, mais barato que a avulsa, e ainda deixa 17% de margem porque a taxa fixa é paga uma vez só.",
         wrong: "A avulsa deixa menos de 10% e o kit com 25% off dá prejuízo. O kit de 3 a R$ 79,90 equilibra: preço menor por unidade e 17% de margem.",
         tip: "Em campanha, brigue pelo preço por unidade, não pelo preço do anúncio. Kits deixam você aparecer barato sem queimar margem.",
       },
@@ -209,7 +210,8 @@ export const desafioModulo2: Lesson = {
       id: "c-2d-4",
       type: "multiple_choice",
       icon: "handshake",
-      question: "Você vai fazer um pedido de R$ 20 mil no fornecedor e o marketplace te paga uns 30 dias depois da venda. Qual condição protege mais seu caixa?",
+      question:
+        "Você vai fazer um pedido de R$ 20 mil no fornecedor e o marketplace te paga uns 30 dias depois da venda. Qual condição protege mais seu caixa?",
       options: [
         { id: "a", text: "Pagar tudo à vista pra ganhar 3% de desconto, mesmo zerando o caixa" },
         { id: "b", text: "Pagar uma parte na entrega e parcelar o resto em 30 e 60 dias" },
@@ -218,7 +220,8 @@ export const desafioModulo2: Lesson = {
       correctId: "b",
       explanation: {
         correct: "Caixa protegido! Com o resto em 30 e 60 dias, as próprias vendas pagam o estoque.",
-        wrong: "Zerar o caixa por 3% de desconto te deixa sem fôlego pra repor ou pra um imprevisto. Parcelar alinhado ao repasse deixa as vendas pagarem o estoque.",
+        wrong:
+          "Zerar o caixa por 3% de desconto te deixa sem fôlego pra repor ou pra um imprevisto. Parcelar alinhado ao repasse deixa as vendas pagarem o estoque.",
         tip: "O prazo pra pagar o fornecedor deve ser igual ou maior que o prazo em que o marketplace te paga. Assim você cresce sem precisar de empréstimo.",
       },
     },
@@ -255,6 +258,140 @@ export const desafioModulo2: Lesson = {
         correct: "Expansão de gente grande! Regras, preço certo, estoque integrado, lançamento enxuto e decisão com números.",
         wrong: "Primeiro entenda as regras e as taxas, depois calcule o preço, integre o estoque, lance com os campeões e só expanda depois de medir.",
         tip: "Cada canal tem a sua taxa: nunca copie o mesmo preço em todos. Use um sistema que integra o estoque (ERP ou hub) antes de abrir o segundo canal.",
+      },
+    },
+  ],
+};
+
+export const desafioModulo3: Lesson = {
+  id: "3-desafio",
+  code: "Desafio",
+  title: "Operação de 1.000 Pedidos/Mês",
+  subtitle: "Equipe, canais, Full, MEI e ERP na ponta do lápis",
+  icon: "flame",
+  art: "/images/trilha-3-desafio.webp",
+  kind: "challenge",
+  xpReward: 180,
+  estimatedMinutes: 6,
+  reward: {
+    medal: {
+      id: "d3-escala-nivel-3",
+      name: "Escala Nível 3",
+      image: "/images/medalha-escala-3.webp",
+      description: "Venceu o Desafio de Escala do Módulo 3",
+      icon: "crown",
+    },
+  },
+  summary: "Mil pedidos por mês pedem gente, processo e ferramenta, e cada decisão é tomada olhando o lucro total, não só a porcentagem.",
+  cards: [
+    {
+      id: "c-3d-1",
+      type: "chat_pill",
+      icon: "flame",
+      badge: "Desafio de Escala",
+      title: "Mil pedidos por mês: agora é empresa",
+      message:
+        "Nesse volume, você não dá conta de tudo sozinho. As decisões são de **equipe, canal, estoque no Full, enquadramento e ferramenta**. Cada resposta traz uma dica pra escalar sem perder o controle.",
+      highlight: "**Prêmio:** +180 XP + Medalha “Escala Nível 3”",
+      cta: "Bora!",
+    },
+    {
+      id: "c-3d-2",
+      type: "multiple_choice",
+      icon: "clock",
+      question:
+        "São uns 1.000 pedidos por mês, perto de 45 por dia útil. Se cada pedido leva 6 minutos pra separar e embalar, quanto tempo vai por dia só na expedição?",
+      options: [
+        { id: "a", text: "Umas 2 horas" },
+        { id: "b", text: "4 horas e meia" },
+        { id: "c", text: "7 horas" },
+        { id: "d", text: "1 hora" },
+      ],
+      correctId: "b",
+      explanation: {
+        correct: "Isso! 45 × 6 min = 270 minutos, 4h30 por dia embalando. É meio expediente que não sobra pra comprar, anunciar e negociar.",
+        wrong: "45 pedidos × 6 minutos = 270 minutos, ou seja, 4h30 por dia. Meio expediente do dono preso na bancada.",
+        tip: "É a hora do primeiro auxiliar de expedição. Divida o custo mensal dele pelos pedidos (ex.: R$ 3 mil ÷ 1.000 = R$ 3 por pedido), coloque isso no preço e escreva o passo a passo da embalagem antes de contratar.",
+      },
+    },
+    {
+      id: "c-3d-3",
+      type: "multiple_choice",
+      icon: "chart",
+      question: "Seu ERP mostra o mês por canal. Qual canal deu mais lucro no total?",
+      visual: {
+        kind: "compare",
+        items: [
+          { label: "Mercado Livre", formula: "400 pedidos × R$ 14,90", value: "16%", tone: "neutral", icon: "store" },
+          { label: "Shopee", formula: "200 pedidos × R$ 24,60", value: "29%", tone: "neutral", icon: "bag" },
+          { label: "Loja própria", formula: "400 pedidos × R$ 12,80", value: "15%", tone: "neutral", icon: "globe" },
+        ],
+        footer: "Pedidos × lucro por pedido · margem de cada canal",
+      },
+      options: [
+        { id: "a", text: "Shopee, que tem a maior margem" },
+        { id: "b", text: "Mercado Livre" },
+        { id: "c", text: "Loja própria" },
+      ],
+      correctId: "b",
+      explanation: {
+        correct: "Olho de gestor! ML: R$ 5.960. Loja própria: R$ 5.120. Shopee: R$ 4.920. A maior margem não deu o maior lucro.",
+        wrong: "Margem alta não é lucro alto. Multiplique: ML R$ 5.960, loja própria R$ 5.120 e Shopee R$ 4.920. O ML ganhou no volume.",
+        tip: "Decida pelo lucro total de cada canal, e não só pela porcentagem. O canal com margem maior (aqui, a Shopee) é o melhor lugar pra testar mais volume.",
+      },
+    },
+    {
+      id: "c-3d-4",
+      type: "multiple_choice",
+      icon: "boxes",
+      question: "Black Friday: no último novembro o campeão vendeu 300 unidades, e você espera crescer 50%. Você tem 1.500 em estoque. Quanto mandar pro Full?",
+      options: [
+        { id: "a", text: "Todas as 1.500, assim nunca falta" },
+        { id: "b", text: "Umas 450 mais uma margem de segurança, e o resto fica no seu depósito pra repor" },
+        { id: "c", text: "Nenhuma, vai que encalha" },
+      ],
+      correctId: "b",
+      explanation: {
+        correct: "Planejamento de gente grande! A previsão é de 450 (300 + 50%). Com uma folga, você vende rápido sem pagar armazenagem de estoque parado.",
+        wrong: "300 + 50% = 450 unidades previstas. Mandar tudo paga armazenagem por meses; não mandar nada perde a entrega rápida no dia que mais vende.",
+        tip: "Use o histórico pra prever, mande a previsão mais uma folga e acompanhe as vendas todo dia. Reponha antes de zerar, porque o envio pro Full também leva dias.",
+      },
+    },
+    {
+      id: "c-3d-5",
+      type: "order_steps",
+      icon: "building",
+      instruction: "Seu faturamento vai passar do teto do MEI. Monte o plano da mudança:",
+      steps: [
+        { id: "e1", text: "Acompanhar o faturamento acumulado todo mês", icon: "chart" },
+        { id: "e2", text: "Conversar com o contador antes de estourar o teto", icon: "users" },
+        { id: "e3", text: "Mudar o enquadramento de MEI pra ME no Simples Nacional", icon: "fileCheck" },
+        { id: "e4", text: "Atualizar a nota fiscal e o cadastro nos marketplaces", icon: "store" },
+        { id: "e5", text: "Recalcular os preços com o novo imposto", icon: "calculator" },
+      ],
+      explanation: {
+        correct: "Transição redonda! Com antecedência, a mudança sai sem multa e sem surpresa no preço.",
+        wrong: "Primeiro acompanhe e converse com o contador, depois mude o enquadramento, atualize os cadastros e, por fim, ajuste os preços ao novo imposto.",
+        tip: "No Simples o imposto passa a ser uma porcentagem do faturamento, e não mais um valor fixo por mês. Simule os preços com a nova alíquota antes da mudança, pra margem não sumir de um mês pro outro.",
+      },
+    },
+    {
+      id: "c-3d-6",
+      type: "multiple_choice",
+      icon: "layers",
+      question:
+        "Sem ERP, 2% dos 1.000 pedidos viram cancelamento por venda sem estoque, e cada um custa uns R$ 25. Você ainda gasta 20 horas por mês atualizando estoque na mão, e sua hora vale R$ 15. Um ERP custa R$ 400 por mês. Ele se paga?",
+      options: [
+        { id: "a", text: "Não, é só mais um custo fixo" },
+        { id: "b", text: "Sim: evita uns R$ 800 de prejuízo por mês e custa R$ 400" },
+        { id: "c", text: "Só a partir de 10 mil pedidos por mês" },
+      ],
+      correctId: "b",
+      explanation: {
+        correct:
+          "Na ponta do lápis! 20 cancelamentos × R$ 25 = R$ 500, mais 20 h × R$ 15 = R$ 300. São R$ 800 evitados pra R$ 400 de custo, sem contar a reputação.",
+        wrong: "Faça a conta: 2% de 1.000 = 20 cancelamentos × R$ 25 = R$ 500, mais 20 h × R$ 15 = R$ 300. R$ 800 de prejuízo evitado por R$ 400.",
+        tip: "Ferramenta boa se paga em erro evitado e tempo liberado. Antes de assinar, liste o que ela elimina, ponha preço em cada item e teste no período grátis com os seus produtos campeões.",
       },
     },
   ],
