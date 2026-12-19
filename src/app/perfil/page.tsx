@@ -1,6 +1,23 @@
 "use client";
 
-import { BookOpenCheck, ChevronRight, CloudCheck, CloudOff, Crown, Flame, Lock, MessageCircleHeart, RefreshCw, RotateCcw, Smartphone, Target, Trophy, Volume2, Music2, Zap } from "lucide-react";
+import {
+  BookOpenCheck,
+  ChevronRight,
+  CloudCheck,
+  CloudOff,
+  Crown,
+  Flame,
+  Lock,
+  MessageCircleHeart,
+  RefreshCw,
+  RotateCcw,
+  Smartphone,
+  Target,
+  Trophy,
+  Volume2,
+  Music2,
+  Zap,
+} from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { appConfig } from "@/config/app.config";
@@ -43,7 +60,9 @@ function Profile() {
   const accuracy = progress.stats.answered ? Math.round((progress.stats.correct / progress.stats.answered) * 100) : 0;
   const level = track.onboarding.levels.find((l) => l.id === progress.onboarding.level);
   const goal = track.onboarding.goals.find((g) => g.id === progress.onboarding.goal);
-  const medals = allLessons.flatMap((r) => (r.lesson.reward ? [{ ...r.lesson.reward.medal, lesson: r.lesson, earned: !!progress.completedLessons[r.lesson.id] }] : []));
+  const medals = allLessons.flatMap((r) =>
+    r.lesson.reward ? [{ ...r.lesson.reward.medal, lesson: r.lesson, earned: !!progress.completedLessons[r.lesson.id] }] : [],
+  );
 
   const stats = [
     { icon: Zap, label: "XP total", value: progress.xp, cls: "text-xp bg-xp-soft" },
@@ -55,7 +74,9 @@ function Profile() {
   return (
     <main className="px-4 pb-32 pt-4">
       <div className="flex items-center gap-4 rounded-3xl border border-line bg-white p-4">
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent text-2xl font-black text-white">V</span>
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent text-2xl font-black text-white">
+          V
+        </span>
         <div className="min-w-0">
           <p className="text-lg font-black text-ink">Vendedor(a) em ascensão</p>
           <p className="text-sm font-semibold text-muted">
@@ -95,7 +116,10 @@ function Profile() {
             {medals.map((m) => {
               const Icon = getIcon(m.icon);
               return (
-                <div key={m.id} className={cn("flex items-center gap-3 rounded-3xl border p-3.5", m.earned ? "border-xp/40 bg-xp-soft" : "border-line bg-white")}>
+                <div
+                  key={m.id}
+                  className={cn("flex items-center gap-3 rounded-3xl border p-3.5", m.earned ? "border-xp/40 bg-xp-soft" : "border-line bg-white")}
+                >
                   {m.earned ? (
                     <ArtImage
                       src={m.image}
@@ -116,7 +140,11 @@ function Profile() {
                   )}
                   <div className="min-w-0">
                     <p className={cn("font-black leading-tight", m.earned ? "text-ink" : "text-slate-500")}>{m.name}</p>
-                    <p className="text-xs font-semibold text-muted">{m.earned ? m.description : `${m.lesson.kind === "boss" ? "Vença o Chefão" : m.lesson.kind === "challenge" ? "Vença o Desafio de Escala" : `Conclua a lição ${m.lesson.code}`}: ${m.lesson.title}`}</p>
+                    <p className="text-xs font-semibold text-muted">
+                      {m.earned
+                        ? m.description
+                        : `${m.lesson.kind === "boss" ? "Vença o Chefão" : m.lesson.kind === "challenge" ? "Vença o Desafio de Escala" : `Conclua a lição ${m.lesson.code}`}: ${m.lesson.title}`}
+                    </p>
                   </div>
                 </div>
               );
@@ -176,17 +204,19 @@ function Profile() {
         </span>
       </button>
 
-      <Link
-        href="/sobre"
-        className="mt-3 flex w-full items-center gap-3 rounded-3xl border-2 border-b-[6px] border-line bg-white p-4 text-left transition-[transform,border-width] duration-75 active:translate-y-1 active:border-b-2"
-      >
-        <CreatorAvatar size={48} className="!ring-2" />
-        <span className="flex-1">
-          <span className="block font-black text-ink">Quem criou o {appConfig.name}</span>
-          <span className="block text-sm font-semibold text-muted">{appConfig.creator.headline}</span>
-        </span>
-        <ChevronRight size={20} strokeWidth={3} className="text-slate-400" />
-      </Link>
+      {appConfig.creator.visible && (
+        <Link
+          href="/sobre"
+          className="mt-3 flex w-full items-center gap-3 rounded-3xl border-2 border-b-[6px] border-line bg-white p-4 text-left transition-[transform,border-width] duration-75 active:translate-y-1 active:border-b-2"
+        >
+          <CreatorAvatar size={48} className="!ring-2" />
+          <span className="flex-1">
+            <span className="block font-black text-ink">Quem criou o {appConfig.name}</span>
+            <span className="block text-sm font-semibold text-muted">{appConfig.creator.headline}</span>
+          </span>
+          <ChevronRight size={20} strokeWidth={3} className="text-slate-400" />
+        </Link>
+      )}
 
       <Button variant="ghost" full className="mt-6 !text-danger" onClick={() => setConfirm(true)}>
         <RotateCcw size={18} /> Recomeçar do zero
@@ -221,8 +251,20 @@ function SoundCard() {
   return (
     <div className="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-white">
       {rows.map((r) => (
-        <button key={r.title} type="button" role="switch" aria-checked={r.on} onClick={r.toggle} className="flex w-full items-center gap-3 p-4 text-left transition hover:bg-slate-50">
-          <span className={cn("flex h-10 w-10 items-center justify-center rounded-xl transition", r.on ? "bg-primary-soft text-primary" : "bg-slate-100 text-slate-400")}>
+        <button
+          key={r.title}
+          type="button"
+          role="switch"
+          aria-checked={r.on}
+          onClick={r.toggle}
+          className="flex w-full items-center gap-3 p-4 text-left transition hover:bg-slate-50"
+        >
+          <span
+            className={cn(
+              "flex h-10 w-10 items-center justify-center rounded-xl transition",
+              r.on ? "bg-primary-soft text-primary" : "bg-slate-100 text-slate-400",
+            )}
+          >
             <r.icon size={20} strokeWidth={2.6} />
           </span>
           <span className="flex-1">

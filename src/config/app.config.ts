@@ -21,6 +21,12 @@ export const appConfig = {
    * e a mensagem de boas-vindas do Módulo 0. Foto opcional (sem ela, iniciais).
    */
   creator: {
+    /**
+     * false = criador oculto (sem rodapé "por…", sem cartão no Perfil,
+     * /sobre vira 404 e as falas do criador passam para o mentor).
+     * Volta para true quando o Pro for lançado.
+     */
+    visible: false,
     name: "L.F. Pereira",
     initials: "LF",
     role: "Criador do VendePlay",

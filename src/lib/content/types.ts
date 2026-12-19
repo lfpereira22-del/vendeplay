@@ -150,6 +150,8 @@ export interface ChatPillCard extends BaseCard {
   type: "chat_pill";
   /** Quem fala: o mentor (padrão) ou o criador do app (appConfig.creator). */
   speaker?: "mentor" | "creator";
+  /** Versão dita pelo mentor, usada enquanto o criador estiver oculto (appConfig.creator.visible = false). */
+  mentorFallback?: { badge?: string; title?: string; message: string; highlight?: string };
   /** Selo curto acima da fala (ex.: "Papo Reto"). */
   badge?: string;
   /** Frase de impacto em negrito no topo do balão. */

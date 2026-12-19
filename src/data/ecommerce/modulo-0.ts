@@ -39,6 +39,10 @@ export const modulo0: Module = {
           message:
             "Eu criei o VendePlay depois de **22 anos vivendo o e-commerce**. Aqui a gente começa do zero mesmo: em poucos minutos você vai entender as palavras que todo vendedor usa. Sem pressa e sem vergonha de não saber.",
           highlight: "**Combinado:** errar aqui é de graça. Errar com dinheiro de verdade é que sai caro.",
+          mentorFallback: {
+            message:
+              "Aqui a gente começa do zero mesmo: em poucos minutos você vai entender as palavras que todo vendedor usa. Sem pressa e sem vergonha de não saber.",
+          },
           cta: "Bora começar!",
         },
         {

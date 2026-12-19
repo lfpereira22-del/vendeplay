@@ -16,7 +16,10 @@ import { VisualRenderer } from "@/components/visuals/Visuals";
 import { ActivityLayout, type ActivityProps } from "./shared";
 
 /** "/images/x.webp" → srcset com a versão leve "/images/x-800.webp" (se existir). */
-export function ChatPill({ card, onContinue }: ActivityProps<ChatPillCard>) {
+export function ChatPill({ card: raw, onContinue }: ActivityProps<ChatPillCard>) {
+  // Criador oculto: a fala passa para o mentor, com o texto alternativo do card
+  const hideCreator = raw.speaker === "creator" && !appConfig.creator.visible;
+  const card: ChatPillCard = hideCreator ? { ...raw, speaker: "mentor", ...raw.mentorFallback } : raw;
   const Icon = getIcon(card.icon ?? "message");
   const creator = card.speaker === "creator";
   const [imgState, setImgState] = useState<"loading" | "ok" | "fail">("loading");
@@ -116,7 +119,12 @@ export function ChatPill({ card, onContinue }: ActivityProps<ChatPillCard>) {
       )}
 
       {card.visual && (
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45, type: "spring", stiffness: 260, damping: 24 }} className="mt-4">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.45, type: "spring", stiffness: 260, damping: 24 }}
+          className="mt-4"
+        >
           <VisualRenderer visual={card.visual} />
         </motion.div>
       )}

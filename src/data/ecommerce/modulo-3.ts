@@ -264,6 +264,11 @@ export const modulo3: Module = {
           message:
             "Trabalho com **logística para e-commerce** todo dia, e te garanto: o cliente esquece o preço que pagou, mas não esquece o **atraso** nem a **caixa amassada**. Prazo prometido é prazo cumprido.",
           highlight: "Logística boa não aparece. Logística ruim vira **reclamação, devolução e nota baixa**.",
+          mentorFallback: {
+            badge: "Papo Reto",
+            message:
+              "Na logística, o cliente esquece o preço que pagou, mas não esquece o **atraso** nem a **caixa amassada**. Prazo prometido é prazo cumprido.",
+          },
           image: "/images/pill-logistica.webp",
           cta: "Bora!",
         },

@@ -24,10 +24,16 @@ export function AppFooter({ className, feedback = true }: { className?: string; 
       <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-xs font-bold text-slate-500">
         <span className="rounded-md bg-accent-soft px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-accent-dark">Beta</span>
         <span>
-          {appConfig.name} · {stage} · por{" "}
-          <Link href="/sobre" className="text-primary underline decoration-primary/30 underline-offset-2 hover:decoration-primary">
-            {author}
-          </Link>
+          {appConfig.name} · {stage}
+          {appConfig.creator.visible && (
+            <>
+              {" "}
+              · por{" "}
+              <Link href="/sobre" className="text-primary underline decoration-primary/30 underline-offset-2 hover:decoration-primary">
+                {author}
+              </Link>
+            </>
+          )}
         </span>
       </div>
     </div>
