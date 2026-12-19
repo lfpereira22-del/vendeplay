@@ -25,6 +25,19 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 
 ---
 
+## Em desenvolvimento (próxima versão)
+
+- **Calculadora de Preço** (`/calculadora`, aba "Calcular" no menu de baixo): a pessoa informa
+  custo do produto, embalagem, outros custos e imposto (MEI, Simples 4%, 6% ou outro), escolhe
+  os canais (Mercado Livre Clássico e Premium, Shopee, TikTok Shop, Amazon, Magalu, loja própria,
+  WhatsApp/Instagram) e vê o preço ideal para a margem que quer, ou o lucro de um preço
+  que quer testar. Mostra para onde vai o dinheiro de cada venda e avisa quando um preço
+  logo abaixo de um degrau de taxa dá mais lucro. As taxas de cada canal são editáveis
+  (faixas de preço, frete grátis, pagamento, anúncio) e ficam salvas no aparelho.
+- Taxas de referência em `src/lib/tools/pricing-channels.ts` (dezembro de 2026). Revisar
+  quando os canais mudarem as regras.
+- Painel: novo número "Usaram a calculadora" (evento `tool_use`).
+
 ## Beta 1.0 · 19/12/2026
 
 Primeira versão fechada do beta, publicada em https://vendeplay.vercel.app.

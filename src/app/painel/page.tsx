@@ -44,6 +44,8 @@ interface Dashboard {
     pro_waitlist: number;
     out_of_hearts: number;
     installed?: number;
+    tool_users?: number;
+    tool_uses?: number;
     install_shown?: number;
     install_accepted?: number;
   };
@@ -330,6 +332,11 @@ function DashboardView({ data }: { data: Dashboard }) {
             label="Instalaram o app"
             value={o.installed ?? 0}
             sub={`${o.users ? `${pct(ratio(o.installed ?? 0, o.users))} dos testadores · ` : ""}${o.install_shown ?? 0} viram o convite`}
+          />
+          <Tile
+            label="Usaram a calculadora"
+            value={o.tool_users ?? 0}
+            sub={`${o.users ? `${pct(ratio(o.tool_users ?? 0, o.users))} dos testadores · ` : ""}${o.tool_uses ?? 0} usos`}
           />
         </div>
       </Section>

@@ -22,7 +22,8 @@ export type EventName =
   | "paywall_open"
   | "pro_waitlist"
   | "install_prompt"
-  | "app_installed";
+  | "app_installed"
+  | "tool_use";
 
 type Props = Record<string, string | number | boolean | null | undefined>;
 
