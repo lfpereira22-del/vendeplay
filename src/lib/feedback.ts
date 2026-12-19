@@ -51,6 +51,7 @@ export async function sendFeedback(input: FeedbackInput): Promise<void> {
     contact,
     app_info: {
       stage: appConfig.release.stage,
+      version: appConfig.release.version,
       path: window.location.pathname,
       standalone: window.matchMedia?.("(display-mode: standalone)").matches ?? false,
       width: window.innerWidth,

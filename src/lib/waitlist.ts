@@ -76,6 +76,7 @@ export async function sendWaitlist(input: WaitlistInput): Promise<void> {
       ...row,
       app_info: {
         stage: appConfig.release.stage,
+        version: appConfig.release.version,
         path: window.location.pathname,
         standalone: window.matchMedia?.("(display-mode: standalone)").matches ?? false,
       },

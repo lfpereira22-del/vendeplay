@@ -1,0 +1,58 @@
+# Histórico de versões do VendePlay
+
+Cada versão tem uma etiqueta no GitHub (`beta-1.0`, `beta-1.1`...) que guarda o código
+e o conteúdo exatamente como estavam. O número aparece no rodapé do app e vai junto
+nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada mudança.
+
+## Como numerar
+
+- **Beta 1.1, 1.2...**: ajustes de conteúdo nas aulas que já existem (textos, perguntas,
+  respostas, números, imagens).
+- **Beta 2.0**: um pacote grande, como um módulo novo ou o lançamento do Pro.
+- A cada versão: subir `release.version` em `src/config/app.config.ts`, anotar aqui o que
+  mudou e criar a etiqueta no GitHub.
+
+## Cuidados ao mexer no conteúdo das aulas
+
+- **Não mude os `id` das aulas** (`1-1`, `2-boss`, `3-desafio`...): o progresso de quem já
+  jogou está guardado por esse id. Trocar o id faz a aula aparecer como não feita.
+- **Não mude os `id` dos cartões** (`c-1-1-2`...) das perguntas: a fila de revisão de cada
+  pessoa aponta para eles. Para uma pergunta totalmente nova, use um id novo; a antiga
+  some da revisão sozinha.
+- Pode mudar à vontade: títulos, textos, alternativas, explicações, números das contas,
+  ordem dos cartões, imagens e XP.
+- Nas perguntas, o `correctId` precisa continuar apontando para a alternativa certa.
+
+---
+
+## Beta 1.0 · 19/12/2026
+
+Primeira versão fechada do beta, publicada em https://vendeplay.vercel.app.
+
+**Conteúdo**
+
+| Módulo | Aulas | Atividades | Medalhas |
+| --- | --- | --- | --- |
+| 0 · Primeiros Passos | 0.1 a 0.4 + Chefão "Mentoria Relâmpago" | 27 | Primeiros Passos |
+| 1 · Do Zero à Primeira Venda Lucrativa | 1.1 a 1.5 + Chefão "Operação Pedido #001" + Desafio "De 10 para 100 Pedidos" | 36 | Primeira Venda no Azul · Escala Nível 1 |
+| 2 · Escalando suas Vendas | 2.1 a 2.5 + Chefão "Sobrevivendo à Black Friday" + Desafio "Operação de Gente Grande" | 36 | Sobrevivente da Black Friday · Escala Nível 2 |
+| 3 · Loja Profissional | 3.1 a 3.5 + Chefão "Fechamento do Mês" + Desafio "Operação de 1.000 Pedidos/Mês" | 37 | Loja Profissional · Escala Nível 3 |
+
+Total: 25 aulas, 136 atividades (56 perguntas, 30 falas do mentor, 17 de ordenar,
+12 conversas com cliente, 11 desafios de margem, 10 batalhas visuais), cerca de 1h50 de jogo.
+Todos os módulos estão liberados (nenhum é Pro).
+
+**App**
+
+- Trilha adaptada ao nível do cadastro (do zero, algumas vendas, já vende todo mês).
+- XP, ofensiva, meta diária, 5 vidas por dia, revisão dos erros, Chefões com barra de
+  reputação e Desafios de Escala.
+- Progresso salvo no aparelho e na nuvem (Supabase, usuário anônimo).
+- Música lo-fi e efeitos sonoros, com botões para ligar e desligar.
+- Convite para instalar na tela inicial (Android com 1 toque, iPhone com passo a passo
+  e o progresso levado junto) e botão de instalar no topo.
+- Lista de espera do Pro (nome, WhatsApp, e-mail e comentário).
+- Painel do beta em /painel: uso, aulas, perguntas mais erradas, feedbacks, instalações
+  e lista de espera.
+- Logo 3D e ilustrações de todas as aulas (lotes A a H).
+- Informações do criador ocultas até o lançamento do Pro (`creator.visible`).

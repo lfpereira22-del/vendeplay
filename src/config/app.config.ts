@@ -12,8 +12,12 @@ export const appConfig = {
   /** Endereço público: usado na prévia de link (WhatsApp, redes). */
   url: "https://vendeplay.vercel.app",
   tagline: "Aprenda a vender online, 5 minutos por dia",
-  /** Rodapé: fase do app e assinatura. */
-  release: { stage: "Versão beta", author: "L.F.Pereira22" },
+  /**
+   * Rodapé: fase do app, número da versão e assinatura.
+   * `version` sobe a cada pacote de mudanças (ver CHANGELOG.md) e vai junto
+   * nas métricas e nos feedbacks, para comparar antes e depois.
+   */
+  release: { stage: "Versão Beta", version: "1.0", author: "L.F.Pereira22" },
   track: trackEcommerce,
 
   /**

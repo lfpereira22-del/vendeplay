@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { FeedbackProvider } from "@/components/feedback/FeedbackProvider";
 import { InstallProvider } from "@/components/install/InstallProvider";
 import { PaywallProvider } from "@/components/paywall/PaywallProvider";
+import { appConfig } from "@/config/app.config";
 import { flush, track } from "@/lib/analytics";
 import { ProgressProvider } from "./ProgressProvider";
 import { SoundProvider } from "./SoundProvider";
@@ -30,6 +31,7 @@ function AppOpen() {
     track("app_open", {
       props: {
         path: window.location.pathname,
+        version: appConfig.release.version,
         standalone: window.matchMedia?.("(display-mode: standalone)").matches ?? false,
         width: window.innerWidth,
       },
