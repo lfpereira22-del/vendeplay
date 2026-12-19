@@ -4,7 +4,7 @@
  * reaproveitar num backend (ex.: Edge Function do Supabase).
  */
 import { appConfig } from "@/config/app.config";
-import { allLessons, getCard, track } from "@/lib/content/track";
+import { allLessons, getCard, phaseLessons, phases, track } from "@/lib/content/track";
 import type { UserProgress } from "./types";
 
 const MAX_HEARTS = appConfig.game.maxHearts;
@@ -96,11 +96,7 @@ export function addXp(p: UserProgress, amount: number, now = new Date()): UserPr
   };
 }
 
-export function completeLesson(
-  p: UserProgress,
-  args: { lessonId: string; xp: number; accuracy: number; passed: boolean },
-  now = new Date(),
-): UserProgress {
+export function completeLesson(p: UserProgress, args: { lessonId: string; xp: number; accuracy: number; passed: boolean }, now = new Date()): UserProgress {
   let next = addXp(p, args.xp, now);
   if (args.passed) {
     const prev = next.completedLessons[args.lessonId];
@@ -166,7 +162,27 @@ export function lessonStatus(p: UserProgress, lessonId: string): LessonStatus {
     return !prev || p.completedLessons[prev.id] ? "current" : "locked";
   }
   const prev = chain[pos - 1];
-  return !prev || p.completedLessons[prev.lesson.id] ? "current" : "locked";
+  if (!prev || p.completedLessons[prev.lesson.id]) return "current";
+  // Quem já passou daqui (aula nova entrou antes de uma que a pessoa já fez) não fica travado.
+  // Quem é novo segue a ordem nova normalmente.
+  return chain.slice(pos + 1).some((r) => p.completedLessons[r.lesson.id]) ? "current" : "locked";
+}
+
+/** Marca o capítulo de abertura da fase como lido. */
+export function seeChapter(p: UserProgress, phaseId: string, now = new Date()): UserProgress {
+  if (p.chapters?.[phaseId]) return p;
+  return { ...p, chapters: { ...p.chapters, [phaseId]: now.toISOString() } };
+}
+
+/**
+ * Antes da primeira aula de uma fase, mostra o capítulo de abertura.
+ * Não mostra para quem já leu nem para quem já fez alguma aula da fase.
+ */
+export function shouldShowChapter(p: UserProgress, phaseId: string): boolean {
+  if (p.chapters?.[phaseId]) return false;
+  const phase = phases.find((ph) => ph.id === phaseId);
+  if (!phase || !phase.moduleIds.length) return false;
+  return !phaseLessons(phase).some((r) => p.completedLessons[r.lesson.id]);
 }
 
 /** A próxima lição da sequência obrigatória (a que ganha o "Começar" na trilha). */

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Download, Flame, Heart, Infinity as InfinityIcon, Music2, Zap } from "lucide-react";
+import { Crown, Download, Flame, Heart, Infinity as InfinityIcon, Music2, Zap } from "lucide-react";
 import { dayKey } from "@/lib/progress/engine";
 import { cn } from "@/lib/tones";
 import { useInstall } from "@/components/install/InstallProvider";
@@ -30,7 +30,7 @@ function Stat({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className={cn("flex h-9 items-center gap-1 rounded-xl px-2 text-[15px] font-black transition hover:bg-slate-100 active:scale-95", className)}
+      className={cn("flex h-9 items-center gap-1 rounded-xl px-2 text-[15px] font-black transition hover:bg-slate-100 active:scale-95 max-[379px]:px-1", className)}
     >
       <motion.span key={bumpKey} initial={{ scale: 1 }} animate={{ scale: [1, 1.4, 1] }} transition={{ duration: 0.5 }} className="flex">
         {icon}
@@ -113,12 +113,23 @@ export function TopBar({ title }: { title?: string }) {
         {title ? (
           <h1 className="text-xl font-black text-ink">{title}</h1>
         ) : (
-          // Com o botão de instalar, em tela estreita fica só o ícone da marca
-          <Logo size={30} textClassName={canInstall ? "max-[419px]:hidden" : undefined} />
+          // Com o botão de instalar ou a coroa do Pro, em tela estreita fica só o ícone da marca
+          <Logo size={30} textClassName={canInstall || !pro ? "max-[419px]:hidden" : undefined} />
         )}
         <div className="flex items-center gap-0.5">
           {canInstall && <InstallButton />}
-          <MusicToggle />
+          {!pro && (
+            <button
+              type="button"
+              onClick={() => openPaywall()}
+              aria-label={`Conhecer o Pro`}
+              title="VendePlay Pro"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xp transition hover:bg-xp-soft active:scale-95"
+            >
+              <Crown size={22} strokeWidth={2.4} className="fill-xp/30" />
+            </button>
+          )}
+          <MusicToggle className="max-[339px]:hidden" />
           <Stat
             label={`Ofensiva de ${progress.streak.count} ${progress.streak.count === 1 ? "dia" : "dias"}`}
             className={activeToday ? "text-accent" : "text-slate-400"}

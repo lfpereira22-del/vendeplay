@@ -26,11 +26,12 @@ export const appConfig = {
    */
   creator: {
     /**
-     * false = criador oculto (sem rodapé "por…", sem cartão no Perfil,
-     * /sobre vira 404 e as falas do criador passam para o mentor).
-     * Volta para true quando o Pro for lançado.
+     * Modo Criador. Desligado = criador oculto (sem rodapé "por…", sem cartão
+     * no Perfil, /sobre vira 404 e as falas do criador passam para o mentor).
+     * Para ligar no lançamento do Pro: na Vercel, crie a variável
+     * NEXT_PUBLIC_ENABLE_CREATOR_MODE = true e publique de novo.
      */
-    visible: false,
+    visible: process.env.NEXT_PUBLIC_ENABLE_CREATOR_MODE === "true",
     name: "L.F. Pereira",
     initials: "LF",
     role: "Criador do VendePlay",

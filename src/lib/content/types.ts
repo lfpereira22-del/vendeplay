@@ -131,6 +131,27 @@ export type Visual =
   | ReviewVisual
   | ImageVisual;
 
+/* ----------------------------- SELOS ----------------------------- */
+
+/**
+ * Os 4 selos visuais da trilha:
+ * - `shortcut` Pulo do Gato: atalho que economiza tempo ou aumenta a margem.
+ * - `warning` Olho no Prejuízo: armadilha que faz o vendedor perder dinheiro.
+ * - `translate` Traduzindo: termo técnico em palavras simples (abre o Dicionário).
+ * - `takeaway` Guarde Isso: a regra de ouro da aula, em 1 frase.
+ */
+export type CalloutType = "shortcut" | "warning" | "translate" | "takeaway";
+
+export interface Callout {
+  type: CalloutType;
+  /** Sem título, usa o nome padrão do selo. */
+  title?: string;
+  /** Use **negrito** para destacar. */
+  body: string;
+  /** Só no `translate`: id do termo no Dicionário do Vendedor. */
+  glossaryTermId?: string;
+}
+
 /* ----------------------------- CARDS ----------------------------- */
 
 export interface Explanation {
@@ -138,6 +159,8 @@ export interface Explanation {
   wrong: string;
   /** Dica extra mostrada no feedback, com ou sem acerto (ex.: "Para escalar"). */
   tip?: string;
+  /** Selo mostrado no feedback, com ou sem acerto. */
+  callout?: Callout;
 }
 
 interface BaseCard {
@@ -158,8 +181,10 @@ export interface ChatPillCard extends BaseCard {
   title?: string;
   /** Fala do mentor (até ~3 linhas). Use **negrito** para destacar. */
   message: string;
-  /** Caixa de destaque ("regra de ouro") abaixo da fala. */
+  /** Caixa de destaque antiga (amarela). Prefira `callout`. */
   highlight?: string;
+  /** Selo abaixo da fala (Pulo do Gato, Olho no Prejuízo, Traduzindo, Guarde Isso). */
+  callout?: Callout;
   /** Imagem opcional em /public/images. Enquanto não existir, mostra o `visual`. */
   image?: string;
   visual?: Visual;
@@ -235,9 +260,7 @@ export interface MarginChallengeCard extends BaseCard {
   /** 0 = basta sair no lucro. */
   targetMarginPct: number;
   competitorPrice?: number;
-  mode:
-    | { kind: "slider"; min: number; max: number; step: number; start: number }
-    | { kind: "choice"; options: PriceOption[] };
+  mode: { kind: "slider"; min: number; max: number; step: number; start: number } | { kind: "choice"; options: PriceOption[] };
   explanation: Explanation;
 }
 
@@ -272,13 +295,42 @@ export interface BossChatCard extends BaseCard {
   rounds: BossRound[];
 }
 
-export type Card =
-  | ChatPillCard
-  | MultipleChoiceCard
-  | VisualBattleCard
-  | OrderStepsCard
-  | MarginChallengeCard
-  | BossChatCard;
+/** Raio-X / Caça ao Erro: um pedaço do artefato que pode ser tocado. */
+export interface XRayZone {
+  id: string;
+  /** Nome curto da parte (ex.: "Título", "Foto principal"). */
+  label: string;
+  /** O que aparece escrito nessa parte (ex.: o título do anúncio). */
+  value?: string;
+  icon?: IconKey;
+  isError: boolean;
+  /** 1 frase: por que isso derruba vendas/lucro (erro) ou por que está certo (acerto). */
+  feedback: string;
+}
+
+/**
+ * Raio-X: a pessoa analisa um anúncio, extrato, envio ou painel simulado
+ * e precisa tocar nos erros escondidos. Tocar num item certo custa 1 vida
+ * (no máximo 1 por cartão) ou 10 pontos de reputação no Chefão.
+ */
+export interface XRayCard extends BaseCard {
+  type: "xray";
+  scenario: "listing" | "statement" | "shipping" | "dashboard";
+  /** Instrução (ex.: "Ache os 3 erros que estão travando as vendas"). */
+  prompt: string;
+  /** Título do artefato simulado (ex.: "Anúncio da Garrafa Térmica"). */
+  headerTitle: string;
+  /** Subtítulo pequeno do artefato (ex.: "Mercado Livre · Clássico"). */
+  headerNote?: string;
+  /** Quantos erros precisa achar. Padrão: todos os `isError`. */
+  requiredErrors?: number;
+  /** 5 ou 6 zonas, das quais normalmente 3 são erros. */
+  zones: XRayZone[];
+  /** `correct`: achou sem marcar item certo; `wrong`: marcou algum item certo no caminho. */
+  explanation: Explanation;
+}
+
+export type Card = ChatPillCard | XRayCard | MultipleChoiceCard | VisualBattleCard | OrderStepsCard | MarginChallengeCard | BossChatCard;
 
 export type CardType = Card["type"];
 
@@ -342,6 +394,32 @@ export interface Module {
   lessons: Lesson[];
 }
 
+/**
+ * Fase: agrupa módulos e abre com um Capítulo (texto curto de leitura,
+ * ilustração 16:9, 3 ganhos práticos e o botão "Iniciar Fase").
+ */
+export interface Phase {
+  id: string;
+  /** 0 a 4: aparece como "Fase N". */
+  order: number;
+  title: string;
+  subtitle: string;
+  icon: IconKey;
+  chapter: {
+    headline: string;
+    /** 16:9 em /public/images, com variantes -800 e -1200. Sem arquivo, mostra um fundo ilustrado. */
+    heroImage?: string;
+    /** Até 4 parágrafos curtos (cabe em 1 tela do celular). */
+    paragraphs: string[];
+    /** 3 frases do que a pessoa vai dominar. */
+    keyOutcomes: string[];
+    callout?: Callout;
+  };
+  /** Vazio = fase ainda em produção ("Em breve"). */
+  moduleIds: string[];
+  access: "free" | "partial" | "pro";
+}
+
 export interface OnboardingOption {
   id: string;
   label: string;
@@ -364,5 +442,7 @@ export interface Track {
     /** Níveis que já começam com os Desafios de Escala liberados. */
     advancedLevels?: string[];
   };
+  /** Fases na ordem da trilha. Módulos fora de qualquer fase aparecem no fim. */
+  phases?: Phase[];
   modules: Module[];
 }

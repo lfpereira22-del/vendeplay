@@ -33,5 +33,7 @@ export interface UserProgress {
   /** Fila de revisão: cards errados ainda não corrigidos. */
   mistakes: MistakeEntry[];
   pro: { active: boolean; waitlist: boolean };
+  /** Capítulos de abertura já lidos: id da fase → quando (ISO). Opcional: progresso antigo não tem. */
+  chapters?: Record<string, string>;
   stats: { answered: number; correct: number };
 }

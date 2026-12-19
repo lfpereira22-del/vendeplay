@@ -14,6 +14,7 @@ import { MentorAvatar } from "@/components/ui/MentorAvatar";
 import { RichText } from "@/components/ui/RichText";
 import { VisualRenderer } from "@/components/visuals/Visuals";
 import { ActivityLayout, type ActivityProps } from "./shared";
+import { CalloutBox } from "@/components/ui/CalloutBox";
 
 /** "/images/x.webp" → srcset com a versão leve "/images/x-800.webp" (se existir). */
 export function ChatPill({ card: raw, onContinue }: ActivityProps<ChatPillCard>) {
@@ -97,7 +98,9 @@ export function ChatPill({ card: raw, onContinue }: ActivityProps<ChatPillCard>)
         </p>
       </motion.div>
 
-      {card.highlight && (
+      {card.callout && <CalloutBox callout={card.callout} className="mt-3" delay={0.3} />}
+
+      {!card.callout && card.highlight && (
         <motion.div
           initial={{ opacity: 0, y: 14, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}

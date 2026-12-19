@@ -181,10 +181,31 @@ function Profile() {
       <h3 className="mb-3 mt-7 px-1 text-xs font-black uppercase tracking-wider text-muted">Som</h3>
       <SoundCard />
 
+      <Link
+        href="/revisar"
+        className="mt-7 flex w-full items-center gap-3 rounded-3xl border-2 border-b-[6px] border-line bg-white p-4 text-left transition-[transform,border-width] duration-75 active:translate-y-1 active:border-b-2"
+      >
+        <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-danger-soft text-danger">
+          <RotateCcw size={24} strokeWidth={2.6} />
+          {progress.mistakes.length > 0 && (
+            <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-white bg-danger px-1 text-[10px] font-black text-white">
+              {progress.mistakes.length}
+            </span>
+          )}
+        </span>
+        <span className="flex-1">
+          <span className="block font-black text-ink">Revisar meus erros</span>
+          <span className="block text-sm font-semibold text-muted">
+            {progress.mistakes.length > 0 ? "Cada acerto na revisão devolve 1 vida" : "Nenhum erro na fila. Mandou bem!"}
+          </span>
+        </span>
+        <ChevronRight size={20} strokeWidth={3} className="text-muted" />
+      </Link>
+
       {install.available && (
         <button
           onClick={() => install.openInstall("perfil")}
-          className="mt-7 flex w-full items-center gap-3 rounded-3xl border-2 border-b-[6px] border-primary/30 bg-primary-soft p-4 text-left transition-[transform,border-width] duration-75 active:translate-y-1 active:border-b-2"
+          className="mt-3 flex w-full items-center gap-3 rounded-3xl border-2 border-b-[6px] border-primary/30 bg-primary-soft p-4 text-left transition-[transform,border-width] duration-75 active:translate-y-1 active:border-b-2"
         >
           <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-white">
             <Download size={24} strokeWidth={2.6} />
@@ -200,7 +221,7 @@ function Profile() {
       <button
         onClick={() => openPaywall()}
         className={cn(
-          install.available ? "mt-3" : "mt-7",
+          "mt-3",
           "flex w-full items-center gap-3 rounded-3xl border-b-[6px] border-[#4C1D95] bg-gradient-to-br from-primary to-[#9333EA] p-4 text-left text-white transition-[transform,border-width] duration-75 active:translate-y-1 active:border-b-2",
         )}
       >
@@ -209,7 +230,7 @@ function Profile() {
         </span>
         <span className="flex-1">
           <span className="block font-black">{progress.pro.waitlist ? "Você está na lista VIP do Pro" : `Conheça o ${appConfig.name} Pro`}</span>
-          <span className="block text-sm font-semibold text-white/80">Todos os módulos + vidas ilimitadas</span>
+          <span className="block text-sm font-semibold text-white/80">Fases avançadas + vidas ilimitadas</span>
         </span>
       </button>
 

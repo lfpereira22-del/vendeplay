@@ -23,7 +23,8 @@ export type EventName =
   | "pro_waitlist"
   | "install_prompt"
   | "app_installed"
-  | "tool_use";
+  | "tool_use"
+  | "chapter_open";
 
 type Props = Record<string, string | number | boolean | null | undefined>;
 

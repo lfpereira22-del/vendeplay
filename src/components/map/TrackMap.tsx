@@ -1,13 +1,14 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, ChevronDown, Clock, Crown, Flame, Lock, Play, RotateCcw, Sparkles, Star, Trophy, Zap } from "lucide-react";
+import { BookOpen, Check, ChevronDown, ChevronRight, Clock, Crown, Flame, Hourglass, Lock, Play, RotateCcw, Sparkles, Star, Trophy, Zap } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import type { Lesson, Module } from "@/lib/content/types";
-import { track } from "@/lib/content/track";
+import Link from "next/link";
+import type { Lesson, Module, Phase } from "@/lib/content/types";
+import { modulesWithoutPhase, phaseLessons, phaseOfLesson, phases, track } from "@/lib/content/track";
 import { getIcon } from "@/lib/icons";
-import { isAdvanced, lessonStatus, nextLesson, starterRequired, type LessonStatus } from "@/lib/progress/engine";
+import { isAdvanced, lessonStatus, nextLesson, shouldShowChapter, starterRequired, type LessonStatus } from "@/lib/progress/engine";
 import { cn } from "@/lib/tones";
 import { usePaywall } from "@/components/paywall/PaywallProvider";
 import { useProgress } from "@/components/providers/ProgressProvider";
@@ -31,7 +32,10 @@ const NODE_STYLE: Record<LessonStatus, string> = {
 export function TrackMap() {
   return (
     <div className="space-y-6">
-      {track.modules.map((m) => (
+      {phases.map((ph) => (
+        <PhaseBlock key={ph.id} phase={ph} />
+      ))}
+      {modulesWithoutPhase.map((m) => (
         <ModuleSection key={m.id} module={m} />
       ))}
       <div className="flex flex-col items-center gap-2 pb-6 pt-2 text-center">
@@ -41,6 +45,80 @@ export function TrackMap() {
         <p className="text-sm font-extrabold text-muted">Mais módulos chegando em breve 🚀</p>
       </div>
     </div>
+  );
+}
+
+function PhaseBlock({ phase }: { phase: Phase }) {
+  const modules = phase.moduleIds.map((id) => track.modules.find((m) => m.id === id)).filter((m): m is Module => !!m);
+  return (
+    <div className="space-y-6">
+      <PhaseHeader phase={phase} soon={modules.length === 0} />
+      {modules.map((m) => (
+        <ModuleSection key={m.id} module={m} />
+      ))}
+    </div>
+  );
+}
+
+/** Cabeçalho da fase na trilha: leva ao Capítulo de Abertura (sempre revisitável). */
+function PhaseHeader({ phase, soon }: { phase: Phase; soon: boolean }) {
+  const { progress } = useProgress();
+  const Icon = getIcon(phase.icon);
+  const lessons = phaseLessons(phase).filter((r) => r.lesson.kind !== "challenge");
+  const done = progress ? lessons.filter((r) => progress.completedLessons[r.lesson.id]).length : 0;
+  const unread = !!progress && !soon && shouldShowChapter(progress, phase.id);
+
+  return (
+    <Link
+      href={`/fase/${phase.id}`}
+      className={cn(
+        "mx-4 flex items-center gap-3 rounded-3xl border-2 border-b-4 p-3 transition-[transform,border-width] duration-75 active:translate-y-0.5 active:border-b-2",
+        soon ? "border-dashed border-line bg-white/60" : "border-primary/20 bg-primary-soft",
+      )}
+      aria-label={`Fase ${phase.order}: ${phase.title}. Abrir o capítulo`}
+    >
+      <span
+        className={cn(
+          "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl",
+          soon ? "bg-slate-100 text-slate-400" : "bg-primary text-white shadow-[0_3px_0_var(--vp-primary-dark)]",
+        )}
+      >
+        <Icon size={24} strokeWidth={2.4} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className={cn("flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider", soon ? "text-slate-400" : "text-primary")}>
+          Fase {phase.order}
+          {soon ? (
+            <span className="flex items-center gap-0.5 rounded-full bg-slate-100 px-1.5 py-px text-[10px] text-slate-500">
+              <Hourglass size={10} strokeWidth={3} /> Em breve
+            </span>
+          ) : (
+            lessons.length > 0 && (
+              <span className={cn("normal-case tracking-normal", done === lessons.length ? "text-success" : "text-muted")}>
+                · {done}/{lessons.length}
+              </span>
+            )
+          )}
+        </span>
+        <span className={cn("block text-[17px] font-black leading-tight", soon ? "text-slate-500" : "text-ink")}>{phase.title}</span>
+        <span className="mt-0.5 block text-xs font-semibold leading-snug text-muted">{phase.subtitle}</span>
+      </span>
+      <span
+        className={cn(
+          "relative flex shrink-0 flex-col items-center gap-0.5 rounded-2xl px-2 py-1.5 text-[10px] font-black uppercase",
+          soon ? "text-slate-400" : "bg-white text-primary",
+        )}
+      >
+        {soon ? <ChevronRight size={20} strokeWidth={3} /> : <BookOpen size={20} strokeWidth={2.6} />}
+        {!soon && "Capítulo"}
+        {unread && (
+          <span aria-hidden className="absolute -right-1 -top-1 flex h-3 w-3">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+            <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-white bg-accent" />
+          </span>
+        )}
+      </span>
+    </Link>
   );
 }
 
@@ -431,8 +509,15 @@ function LessonNode({ lesson, status, highlight, onClick }: { lesson: Lesson; st
 
 function LessonPopover({ lesson, status, moduleName, top, arrowX }: { lesson: Lesson; status: LessonStatus; moduleName: string; top: number; arrowX: number }) {
   const router = useRouter();
+  const { progress } = useProgress();
   const Icon = getIcon(lesson.icon);
   const locked = status === "locked";
+  /** Primeira aula de uma fase nova: abre antes o Capítulo de Abertura. */
+  const go = () => {
+    const ph = phaseOfLesson(lesson.id);
+    const chapterFirst = status !== "completed" && !!ph && !!progress && shouldShowChapter(progress, ph.id);
+    router.push(chapterFirst ? `/fase/${ph!.id}` : `/licao/${lesson.id}`);
+  };
   const boss = lesson.kind === "boss";
   const challenge = lesson.kind === "challenge";
   const art = useImageState(lesson.art) === "ok" ? lesson.art : undefined;
@@ -508,7 +593,7 @@ function LessonPopover({ lesson, status, moduleName, top, arrowX }: { lesson: Le
           </div>
           <button
             type="button"
-            onClick={() => router.push(`/licao/${lesson.id}`)}
+            onClick={go}
             className={cn(
               "mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-slate-200 bg-white text-[15px] font-black uppercase tracking-wide transition-[transform,border-width] duration-75 active:translate-y-1 active:border-b-0",
               challenge ? "text-slate-800" : boss ? "text-accent" : "text-primary",

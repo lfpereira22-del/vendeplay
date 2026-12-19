@@ -15,6 +15,8 @@ export interface ActivityResult {
   answerLabel?: string;
   /** Dica extra do card (Explanation.tip), mostrada num quadro à parte. */
   tip?: string;
+  /** Selo do card (Explanation.callout), mostrado no feedback. */
+  callout?: import("@/lib/content/types").Callout;
   /** true = continua no mesmo card (rodadas do Chefão). */
   stay?: boolean;
   /** Preenchido na última rodada do Chefão. */
@@ -121,7 +123,12 @@ export function Prompt({ children, kicker }: { children: React.ReactNode; kicker
 
 export function Kicker({ icon, label, className }: { icon: React.ReactNode; label: string; className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-primary", className)}>
+    <span
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-primary",
+        className,
+      )}
+    >
       {icon}
       {label}
     </span>

@@ -38,6 +38,26 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
   quando os canais mudarem as regras.
 - Painel: novo número "Usaram a calculadora" (evento `tool_use`).
 
+### Beta 2.0 · Sprint 1 (base)
+
+- **Fases**: a trilha agora tem 5 fases (`src/data/ecommerce/fases.ts`), cada uma com um
+  **Capítulo de Abertura** em `/fase/[id]`. O capítulo abre sozinho antes da primeira aula
+  de uma fase e pode ser relido pelo cabeçalho da fase no mapa.
+  Transição até a Sprint 3: Fase 0 = Módulo 0, Fase 1 = Módulo 1, Fase 4 = Módulos 2 e 3;
+  Fases 2 e 3 aparecem como "Em breve".
+- **4 selos** (`CalloutBox`): Pulo do Gato, Olho no Prejuízo, Traduzindo e Guarde Isso.
+  Campo `callout` nos cartões de fala e nas explicações. Primeiros usos nas aulas 1.1, 1.2,
+  1.3 e 1.4.
+- **Raio-X** (cartão `xray`): achar os erros escondidos num anúncio, extrato, envio ou painel.
+  Piloto no fim da aula 1.3 (cartão `c-1-3-6`).
+- **Menu**: Trilha · Calculadora · Perfil (o Dicionário entra na Sprint 2). A revisão virou
+  um cartão na Trilha e um atalho no Perfil; o Pro virou a coroa do topo.
+- **Progresso**: quem já fez uma aula mais à frente não fica travado quando entram aulas
+  novas antes dela. Quem é novo segue a ordem nova.
+- **Modo Criador**: agora liga pela variável `NEXT_PUBLIC_ENABLE_CREATOR_MODE=true` na Vercel.
+- `npm run check:content`: confere ids, Raio-X e fases, e lista as pendências da Sprint 3
+  (47 quizzes com 3 opções e 8 desafios de margem sem slider).
+
 ## Beta 1.0 · 19/12/2026
 
 Primeira versão fechada do beta, publicada em https://vendeplay.vercel.app.

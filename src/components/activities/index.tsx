@@ -8,6 +8,7 @@ import { MultipleChoice } from "./MultipleChoice";
 import { OrderSteps } from "./OrderSteps";
 import type { ActivityProps } from "./shared";
 import { VisualBattle } from "./VisualBattle";
+import { XRay } from "./XRay";
 
 export type { ActivityResult } from "./shared";
 
@@ -30,5 +31,7 @@ export function ActivityRenderer(props: Omit<ActivityProps<Card>, "card"> & { ca
       return <MarginChallenge card={card} {...rest} />;
     case "boss_chat":
       return <BossChat card={card} {...rest} />;
+    case "xray":
+      return <XRay card={card} {...rest} />;
   }
 }

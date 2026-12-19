@@ -7,6 +7,7 @@ import { appConfig } from "@/config/app.config";
 import { cn } from "@/lib/tones";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
+import { CalloutBox } from "@/components/ui/CalloutBox";
 import type { ActivityResult } from "@/components/activities";
 
 const RIGHT = ["Mandou bem!", "Isso aí!", "Show de bola!", "Na mosca!", "Arrasou!"];
@@ -26,7 +27,12 @@ export function FeedbackSheet({ result, onContinue, showXp = true }: { result: A
   const ok = result?.correct;
 
   return (
-    <BottomSheet open={!!result} backdrop={false} dismissible={false} className={ok ? "bg-[color-mix(in_srgb,var(--vp-success)_14%,white)]" : "bg-[color-mix(in_srgb,var(--vp-danger)_12%,white)]"}>
+    <BottomSheet
+      open={!!result}
+      backdrop={false}
+      dismissible={false}
+      className={ok ? "bg-[color-mix(in_srgb,var(--vp-success)_14%,white)]" : "bg-[color-mix(in_srgb,var(--vp-danger)_12%,white)]"}
+    >
       {result && (
         <div className="px-5 pt-5">
           <div className="flex items-start gap-3">
@@ -76,6 +82,7 @@ export function FeedbackSheet({ result, onContinue, showXp = true }: { result: A
               </p>
             </motion.div>
           )}
+          {result.callout && <CalloutBox callout={result.callout} className="mt-3" delay={0.3} />}
           <Button full variant={ok ? "success" : "danger"} className="mt-5" onClick={onContinue} autoFocus>
             Continuar
           </Button>

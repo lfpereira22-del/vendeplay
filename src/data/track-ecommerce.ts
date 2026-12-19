@@ -1,5 +1,6 @@
 import type { Track } from "@/lib/content/types";
 import { desafioModulo1, desafioModulo2 } from "./ecommerce/desafios";
+import { fasesEcommerce } from "./ecommerce/fases";
 import { modulo0 } from "./ecommerce/modulo-0";
 import { modulo3 } from "./ecommerce/modulo-3";
 
@@ -36,6 +37,7 @@ export const trackEcommerce: Track = {
     ],
   },
 
+  phases: fasesEcommerce,
   modules: [
     /* Módulo 0 (Primeiros Passos): obrigatório para quem começa do zero → ./ecommerce/modulo-0.ts */
     modulo0,
@@ -73,7 +75,7 @@ export const trackEcommerce: Track = {
               title: "Comprou por 50, vendeu por 100... lucrou 50%?",
               message:
                 "Calma lá! Essa é a armadilha número 1 de quem começa. Nos marketplaces, a comissão e o imposto são cobrados sobre o **preço de venda** (os R$ 100), não sobre o que você pagou no fornecedor.",
-              highlight: "**Regra de ouro:** margem olha para o preço final, nunca só para o custo.",
+              callout: { type: "takeaway", body: "Margem olha para o **preço final**, nunca só para o custo." },
               image: "/images/pill-preco-dobrado.webp",
               visual: {
                 kind: "breakdown",
@@ -119,7 +121,8 @@ export const trackEcommerce: Track = {
                 { id: "s4", text: "Checar se o preço final faz sentido frente à concorrência", icon: "store" },
               ],
               explanation: {
-                correct: "Perfeito! Primeiro você olha seus números, depois olha o mercado. Quem copia o preço do vizinho sem fazer conta acaba pagando para trabalhar.",
+                correct:
+                  "Perfeito! Primeiro você olha seus números, depois olha o mercado. Quem copia o preço do vizinho sem fazer conta acaba pagando para trabalhar.",
                 wrong: "Opa, inverteu um passo! Sempre comece pelos seus custos e taxas antes de olhar o concorrente.",
               },
             },
@@ -179,7 +182,7 @@ export const trackEcommerce: Track = {
               title: "Não existe só a comissão percentual",
               message:
                 "Quando o dinheiro cai na conta menor do que você esperava, quase sempre o culpado está em um desses 4 itens: **taxa fixa** por unidade, **subsídio de frete grátis**, **antecipação de recebíveis** ou **embalagem esquecida**.",
-              highlight: "Em produtos baratos (abaixo de R$ 79), a taxa fixa pesa muito mais que a comissão!",
+              callout: { type: "warning", body: "Em produtos baratos (abaixo de R$ 79), a **taxa fixa** pesa muito mais que a comissão!" },
               image: "/images/pill-taxas-ocultas.webp",
               visual: {
                 kind: "checklist",
@@ -211,16 +214,33 @@ export const trackEcommerce: Track = {
               a: {
                 label: "Produto A",
                 reveal: "Consome 30% da venda só na taxa fixa",
-                visual: { kind: "ad", imageSrc: "/images/produto-caneca.webp", product: "mug", photo: "clean", title: "Caneca de Cerâmica 300ml", price: 20, note: "Taxa fixa: R$ 6,00" },
+                visual: {
+                  kind: "ad",
+                  imageSrc: "/images/produto-caneca.webp",
+                  product: "mug",
+                  photo: "clean",
+                  title: "Caneca de Cerâmica 300ml",
+                  price: 20,
+                  note: "Taxa fixa: R$ 6,00",
+                },
               },
               b: {
                 label: "Produto B",
                 reveal: "Consome apenas 4% da venda",
-                visual: { kind: "ad", imageSrc: "/images/produto-smartwatch.webp", product: "watch", photo: "clean", title: "Relógio Smartwatch Esportivo", price: 150, note: "Taxa fixa: R$ 6,00" },
+                visual: {
+                  kind: "ad",
+                  imageSrc: "/images/produto-smartwatch.webp",
+                  product: "watch",
+                  photo: "clean",
+                  title: "Relógio Smartwatch Esportivo",
+                  price: 150,
+                  note: "Taxa fixa: R$ 6,00",
+                },
               },
               correct: "a",
               explanation: {
-                correct: "Acertou em cheio! Em itens baratos, a taxa fixa devora uma fatia gigante do preço. Por isso, vender kits é obrigatório em ticket baixo.",
+                correct:
+                  "Acertou em cheio! Em itens baratos, a taxa fixa devora uma fatia gigante do preço. Por isso, vender kits é obrigatório em ticket baixo.",
                 wrong: "Olhe a proporção: R$ 6 em uma venda de R$ 20 equivale a 30% do preço! Em R$ 150, são só 4%.",
               },
             },
@@ -286,7 +306,7 @@ export const trackEcommerce: Track = {
               title: "Na internet, o cliente compra com os olhos",
               message:
                 "Você tem menos de 2 segundos para chamar atenção na tela do celular. Uma foto de capa com **fundo branco puro**, sem poluição visual, faz o algoritmo entregar seu anúncio para muito mais gente.",
-              highlight: "Foto de capa = produto limpo ocupando 85% do quadro. Selos e benefícios ficam da 2ª foto em diante!",
+              callout: { type: "shortcut", body: "Foto de capa = produto limpo ocupando **85% do quadro**. Selos e benefícios ficam da 2ª foto em diante!" },
               image: "/images/pill-anuncio-capa.webp",
               visual: {
                 kind: "ad",
@@ -308,17 +328,35 @@ export const trackEcommerce: Track = {
               a: {
                 label: "Fundo branco",
                 reveal: "Padrão profissional de marketplace",
-                visual: { kind: "ad", imageSrc: "/images/exemplo-fone-capa.webp", product: "headphone", photo: "clean", title: "Fone de Ouvido Bluetooth Sem Fio", price: 129.9, rating: 4.8 },
+                visual: {
+                  kind: "ad",
+                  imageSrc: "/images/exemplo-fone-capa.webp",
+                  product: "headphone",
+                  photo: "clean",
+                  title: "Fone de Ouvido Bluetooth Sem Fio",
+                  price: 129.9,
+                  rating: 4.8,
+                },
               },
               b: {
                 label: "Selo OFERTA",
                 reveal: "Visual poluído e penalizado na busca",
-                visual: { kind: "ad", imageSrc: "/images/produto-fone-poluido.webp", product: "headphone", photo: "cluttered", badge: "OFERTA", title: "Fone de Ouvido Bluetooth Sem Fio", price: 129.9, rating: 4.8 },
+                visual: {
+                  kind: "ad",
+                  imageSrc: "/images/produto-fone-poluido.webp",
+                  product: "headphone",
+                  photo: "cluttered",
+                  badge: "OFERTA",
+                  title: "Fone de Ouvido Bluetooth Sem Fio",
+                  price: 129.9,
+                  rating: 4.8,
+                },
               },
               correct: "a",
               explanation: {
                 correct: "Isso aí! Foto limpa transmite confiança imediata e evita que o marketplace derrube a exposição do seu anúncio.",
-                wrong: "Selo “OFERTA” e fundo bagunçado parecem chamar atenção, mas na prática o algoritmo penaliza e o cliente desconfia. Vá de fundo branco puro!",
+                wrong:
+                  "Selo “OFERTA” e fundo bagunçado parecem chamar atenção, mas na prática o algoritmo penaliza e o cliente desconfia. Vá de fundo branco puro!",
               },
             },
             {
@@ -334,7 +372,8 @@ export const trackEcommerce: Track = {
                 { id: "t4", text: "Uso Profissional" },
               ],
               explanation: {
-                correct: "Excelente! Produto primeiro, depois especificação técnica (voltagem/tamanho) e por fim os diferenciais. É exatamente assim que as pessoas buscam.",
+                correct:
+                  "Excelente! Produto primeiro, depois especificação técnica (voltagem/tamanho) e por fim os diferenciais. É exatamente assim que as pessoas buscam.",
                 wrong: "Dica: comece sempre pelo nome exato do produto, seguido da especificação principal (12V Bivolt) e depois os acessórios.",
               },
             },
@@ -366,8 +405,74 @@ export const trackEcommerce: Track = {
               ],
               correctId: "b",
               explanation: {
-                correct: "Boa! Ninguém digita “promoção imperdível” na busca. Cada caractere do título vale ouro — use só palavras que o comprador realmente pesquisa.",
+                correct:
+                  "Boa! Ninguém digita “promoção imperdível” na busca. Cada caractere do título vale ouro — use só palavras que o comprador realmente pesquisa.",
                 wrong: "Evite “Promoção” ou “Envio Já” no título: elas desperdiçam espaço precioso que deveria ter características buscáveis do produto.",
+              },
+            },
+            {
+              id: "c-1-3-6",
+              type: "xray",
+              icon: "search",
+              scenario: "listing",
+              prompt: "Esse anúncio quase não vende. Ache os 3 erros que estão travando as vendas:",
+              headerTitle: "Parafusadeira Sem Fio 12V",
+              headerNote: "Prévia do anúncio",
+              zones: [
+                {
+                  id: "capa",
+                  label: "Foto de capa",
+                  value: "Parafusadeira com selo vermelho “OFERTA” e fundo colorido",
+                  icon: "image",
+                  isError: true,
+                  feedback: "Selo e fundo poluído derrubam a exposição. A capa pede **fundo branco** e o produto ocupando quase toda a foto.",
+                },
+                {
+                  id: "titulo",
+                  label: "Título",
+                  value: "PROMOÇÃO IMPERDÍVEL Parafusadeira Barata Envio Já",
+                  icon: "type",
+                  isError: true,
+                  feedback: "Ninguém busca “promoção imperdível”. Comece pelo produto: **Parafusadeira Sem Fio 12V Bivolt com Maleta**.",
+                },
+                {
+                  id: "preco",
+                  label: "Preço",
+                  value: "R$ 189,90 · em até 6x sem juros",
+                  icon: "tag",
+                  isError: false,
+                  feedback: "Preço claro e com parcelamento ajuda o cliente a decidir.",
+                },
+                {
+                  id: "fotos",
+                  label: "Fotos 2 a 5",
+                  value: "Maleta aberta, os 15 bits, medidas e a parafusadeira em uso",
+                  icon: "camera",
+                  isError: false,
+                  feedback: "Da 2ª foto em diante é o lugar certo de mostrar acessórios, medidas e o produto em uso.",
+                },
+                {
+                  id: "ficha",
+                  label: "Ficha técnica",
+                  value: "Marca: —   Voltagem: —   Peso: —",
+                  icon: "fileCheck",
+                  isError: true,
+                  feedback: "Ficha vazia = anúncio **invisível** para quem filtra por “Bivolt” ou pela marca.",
+                },
+                {
+                  id: "frete",
+                  label: "Entrega",
+                  value: "Frete grátis · chega amanhã",
+                  icon: "truck",
+                  isError: false,
+                  feedback: "Frete grátis e prazo curto aumentam as vendas. Nada a corrigir aqui.",
+                },
+              ],
+              explanation: {
+                correct: "Raio-X perfeito! Capa limpa, título com as palavras que o cliente busca e ficha completa fazem o anúncio aparecer e vender.",
+                wrong:
+                  "Você achou os 3 erros, mas marcou pontos que estavam certos. Preço claro, fotos de detalhe a partir da 2ª e frete grátis ajudam a vender.",
+                callout: { type: "takeaway", body: "Anúncio que vende sozinho = **capa limpa + título buscável + ficha técnica 100%**." },
               },
             },
           ],
@@ -394,7 +499,12 @@ export const trackEcommerce: Track = {
               title: "Sua embalagem é o primeiro aperto de mão",
               message:
                 "No caminho até o cliente, o pacote passa por esteiras, vans e empilhamento. Embalar bem evita devolução por quebra — e escolher a caixa do tamanho certo evita pagar frete extra por **peso cubado**.",
-              highlight: "**Peso cubado** = quando a caixa é grande demais para um item leve, você paga pelo espaço que ela ocupa no caminhão.",
+              callout: {
+                type: "translate",
+                title: "Traduzindo: peso cubado",
+                body: "Quando a caixa é grande demais para um item leve, você paga pelo **espaço que ela ocupa** no caminhão, não pelo peso.",
+                glossaryTermId: "peso-cubado",
+              },
               image: "/images/pill-embalagem.webp",
               visual: {
                 kind: "box",
@@ -419,7 +529,8 @@ export const trackEcommerce: Track = {
               correctId: "b",
               explanation: {
                 correct: "Certíssimo! Caixa sobrando é prejuízo duplo: risco de avaria no transporte e cobrança extra por peso cubado.",
-                wrong: "Atenção: transportadoras cobram pelo maior valor entre o peso real e o peso cubado (tamanho da caixa), além do risco de o item quebrar solto lá dentro.",
+                wrong:
+                  "Atenção: transportadoras cobram pelo maior valor entre o peso real e o peso cubado (tamanho da caixa), além do risco de o item quebrar solto lá dentro.",
               },
             },
             {
@@ -555,7 +666,8 @@ export const trackEcommerce: Track = {
               ],
               correctId: "b",
               explanation: {
-                correct: "Mandou muito bem! Resolver com agilidade no chat evita mediação, protege sua reputação e muitas vezes transforma um problema em avaliação 5 estrelas.",
+                correct:
+                  "Mandou muito bem! Resolver com agilidade no chat evita mediação, protege sua reputação e muitas vezes transforma um problema em avaliação 5 estrelas.",
                 wrong: "Discutir ou demorar empurra o cliente para abrir reclamação formal, o que derruba a reputação da sua conta.",
               },
             },
@@ -646,7 +758,13 @@ export const trackEcommerce: Track = {
                 "Chegou a hora de juntar tudo que você aprendeu! Nas próximas rodadas você vai enfrentar situações reais de **preço**, **envio** e **atendimento**. Mantenha sua loja no azul para conquistar a medalha do Módulo 1.",
               highlight: "**Prêmio ao vencer:** +150 XP + Medalha “Primeira Venda no Azul”",
               image: "/images/boss-operacao-001.webp",
-              visual: { kind: "stat", icon: "shield", tone: "success", value: "70%", label: "de reputação pra vencer. Você começa com 50%: cada acerto vale +15, cada erro −15." },
+              visual: {
+                kind: "stat",
+                icon: "shield",
+                tone: "success",
+                value: "70%",
+                label: "de reputação pra vencer. Você começa com 50%: cada acerto vale +15, cada erro −15.",
+              },
               cta: "Bora!",
             },
             {
@@ -667,7 +785,8 @@ export const trackEcommerce: Track = {
               },
               explanation: {
                 correct: "Jogada de mestre! No avulso você pagaria para trabalhar; no kit com 2 você entrou na campanha e garantiu lucro limpo.",
-                wrong: "Cuidado! A R$ 68, tirando R$ 45 de custo, R$ 17,68 de taxas percentuais e R$ 6 fixos, você toma prejuízo de R$ 0,68 por venda. O kit salva a margem!",
+                wrong:
+                  "Cuidado! A R$ 68, tirando R$ 45 de custo, R$ 17,68 de taxas percentuais e R$ 6 fixos, você toma prejuízo de R$ 0,68 por venda. O kit salva a margem!",
               },
             },
             {
@@ -966,12 +1085,32 @@ export const trackEcommerce: Track = {
               a: {
                 label: "Fone Bluetooth",
                 reveal: "Curva A: gira rápido e não pode faltar",
-                visual: { kind: "ad", imageSrc: "/images/exemplo-fone-capa.webp", product: "headphone", photo: "clean", title: "Fone de Ouvido Bluetooth", price: 129.9, rating: 4.8, sold: "+800 vendidos", note: "Estoque: 5 dias" },
+                visual: {
+                  kind: "ad",
+                  imageSrc: "/images/exemplo-fone-capa.webp",
+                  product: "headphone",
+                  photo: "clean",
+                  title: "Fone de Ouvido Bluetooth",
+                  price: 129.9,
+                  rating: 4.8,
+                  sold: "+800 vendidos",
+                  note: "Estoque: 5 dias",
+                },
               },
               b: {
                 label: "Caneca de Natal",
                 reveal: "Curva C: dinheiro parado na prateleira",
-                visual: { kind: "ad", imageSrc: "/images/produto-caneca-natal.webp", product: "mug", photo: "clean", title: "Caneca Decorada de Natal", price: 39.9, rating: 4.5, sold: "+12 vendidos", note: "Estoque: 90 dias" },
+                visual: {
+                  kind: "ad",
+                  imageSrc: "/images/produto-caneca-natal.webp",
+                  product: "mug",
+                  photo: "clean",
+                  title: "Caneca Decorada de Natal",
+                  price: 39.9,
+                  rating: 4.5,
+                  sold: "+12 vendidos",
+                  note: "Estoque: 90 dias",
+                },
               },
               correct: "a",
               explanation: {
@@ -1098,12 +1237,29 @@ export const trackEcommerce: Track = {
               a: {
                 label: "Foto do kit",
                 reveal: "Cliente vê na hora tudo que vai receber",
-                visual: { kind: "ad", imageSrc: "/images/produto-garrafa-kit3.webp", product: "bottle", photo: "clean", quantity: 3, title: "Kit 3 Garrafas Térmicas Inox 500ml", price: 119.9, oldPrice: 149.7, badge: "KIT" },
+                visual: {
+                  kind: "ad",
+                  imageSrc: "/images/produto-garrafa-kit3.webp",
+                  product: "bottle",
+                  photo: "clean",
+                  quantity: 3,
+                  title: "Kit 3 Garrafas Térmicas Inox 500ml",
+                  price: 119.9,
+                  oldPrice: 149.7,
+                  badge: "KIT",
+                },
               },
               b: {
                 label: "Foto de 1 item",
                 reveal: "Parece que vem uma garrafa só",
-                visual: { kind: "ad", imageSrc: "/images/produto-garrafa.webp", product: "bottle", photo: "clean", title: "Garrafa Térmica Inox (leve 3)", price: 119.9 },
+                visual: {
+                  kind: "ad",
+                  imageSrc: "/images/produto-garrafa.webp",
+                  product: "bottle",
+                  photo: "clean",
+                  title: "Garrafa Térmica Inox (leve 3)",
+                  price: 119.9,
+                },
               },
               correct: "a",
               explanation: {
@@ -1303,8 +1459,7 @@ export const trackEcommerce: Track = {
               id: "c-2-5-3",
               type: "margin_challenge",
               icon: "sliders",
-              question:
-                "Com o desconto, a garrafa passou a custar R$ 27. Ache um preço com pelo menos 20% de margem sem passar o rival.",
+              question: "Com o desconto, a garrafa passou a custar R$ 27. Ache um preço com pelo menos 20% de margem sem passar o rival.",
               product: { name: "Garrafa Térmica", art: "bottle" },
               params: { productCost: 27, commissionPct: 20, fixedFee: 6, taxPct: 6, shipping: 0 },
               targetMarginPct: 20,
@@ -1396,7 +1551,13 @@ export const trackEcommerce: Track = {
                 "É o dia que mais vende no ano, e o que mais quebra loja despreparada. Você vai decidir **preço**, **estoque**, **anúncio** e **atendimento** com tudo acontecendo ao mesmo tempo.",
               highlight: "**Prêmio ao vencer:** +150 XP + Medalha “Sobrevivente da Black Friday”",
               image: "/images/boss-black-friday.webp",
-              visual: { kind: "stat", icon: "shield", tone: "success", value: "70%", label: "de reputação pra vencer. Você começa com 50%: cada acerto vale +15, cada erro −15." },
+              visual: {
+                kind: "stat",
+                icon: "shield",
+                tone: "success",
+                value: "70%",
+                label: "de reputação pra vencer. Você começa com 50%: cada acerto vale +15, cada erro −15.",
+              },
               cta: "Bora!",
             },
             {
@@ -1459,8 +1620,7 @@ export const trackEcommerce: Track = {
               id: "c-2-boss-4",
               type: "multiple_choice",
               icon: "megaphone",
-              question:
-                "Anúncio no limite: seu ACOS máximo é 20%, mas a campanha da Black Friday está em 35% e gastando rápido. O que você faz?",
+              question: "Anúncio no limite: seu ACOS máximo é 20%, mas a campanha da Black Friday está em 35% e gastando rápido. O que você faz?",
               options: [
                 { id: "a", text: "Dobra o orçamento, afinal é Black Friday" },
                 { id: "b", text: "Pausa os termos que não convertem e concentra a verba no anúncio campeão" },

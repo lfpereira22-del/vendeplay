@@ -1,6 +1,7 @@
 "use client";
 
 import { DailyGoalCard } from "@/components/home/DailyGoalCard";
+import { ReviewCard } from "@/components/home/ReviewCard";
 import { AppFooter } from "@/components/layout/AppFooter";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { RequireOnboarding } from "@/components/layout/RequireOnboarding";
@@ -13,6 +14,7 @@ export default function HomePage() {
       <TopBar />
       <main className="pb-32">
         <DailyGoalCard />
+        <ReviewCard />
         <div className="mt-6">
           <TrackMap />
         </div>

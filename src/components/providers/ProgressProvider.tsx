@@ -21,6 +21,8 @@ interface ProgressContextValue {
     joinProWaitlist: () => void;
     /** Iniciante que já sabe o básico: libera o Módulo 1 sem fazer o Módulo 0. */
     skipStarter: () => void;
+    /** Marca o capítulo de abertura da fase como lido. */
+    seeChapter: (phaseId: string) => void;
     reset: () => Promise<void>;
   };
 }
@@ -39,8 +41,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     const unsubscribe = r.subscribe?.({
       onStatus: (s) => alive && setSyncStatus(s),
       // Versão mais nova vinda de outro aparelho: só substitui se for mesmo mais recente
-      onRemoteProgress: (remote) =>
-        alive && setProgress((cur) => (!cur || progressStamp(remote) > progressStamp(cur) ? engine.normalize(remote) : cur)),
+      onRemoteProgress: (remote) => alive && setProgress((cur) => (!cur || progressStamp(remote) > progressStamp(cur) ? engine.normalize(remote) : cur)),
     });
     r.load()
       .catch(() => null)
@@ -92,6 +93,8 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       },
 
       skipStarter: () => update((p) => ({ ...p, onboarding: { ...p.onboarding, skipStarter: true } })),
+
+      seeChapter: (phaseId) => update((p) => engine.seeChapter(p, phaseId)),
 
       reset: async () => {
         await repo.current?.reset();

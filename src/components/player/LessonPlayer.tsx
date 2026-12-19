@@ -106,7 +106,10 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
         setDone({
           title: "Revisão feita!",
           subtitle: "Erro revisado é erro que não volta",
-          summary: accuracy === 1 ? "Gabaritou a revisão! Cada acerto aqui ainda te devolveu uma vida. 💪" : "Os que ainda escaparam continuam na sua fila. Repetição é o segredo!",
+          summary:
+            accuracy === 1
+              ? "Gabaritou a revisão! Cada acerto aqui ainda te devolveu uma vida. 💪"
+              : "Os que ainda escaparam continuam na sua fila. Repetição é o segredo!",
           xp,
           accuracy,
           streak,
@@ -126,7 +129,8 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
         props: { ...stats, xp, passed, reputation: bossCfg ? rep : undefined, first_time: !progress.completedLessons[lesson.id] },
       });
       setDone({
-        title: lesson.kind === "boss" ? (passed ? "Chefão derrotado!" : "Quase, chefe!") : lesson.kind === "challenge" ? "Desafio concluído!" : "Lição concluída!",
+        title:
+          lesson.kind === "boss" ? (passed ? "Chefão derrotado!" : "Quase, chefe!") : lesson.kind === "challenge" ? "Desafio concluído!" : "Lição concluída!",
         subtitle: `${lesson.code} · ${lesson.title}`,
         summary: passed
           ? lesson.summary
@@ -163,8 +167,8 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
       navigator.vibrate?.(r.correct ? 18 : [35, 50, 35]);
     } catch {}
     playSfx(r.correct ? "correct" : "wrong");
-    const tip = "explanation" in item.card ? item.card.explanation.tip : undefined;
-    setResult(tip && !r.stay ? { ...r, tip } : r);
+    const exp = "explanation" in item.card ? item.card.explanation : undefined;
+    setResult(exp && !r.stay ? { ...r, tip: exp.tip, callout: exp.callout } : r);
     setAnsweredInCard((n) => n + 1);
     setScore((s) => ({ correct: s.correct + (r.correct ? 1 : 0), total: s.total + 1 }));
     if (!r.correct) setCardMissed(true);
