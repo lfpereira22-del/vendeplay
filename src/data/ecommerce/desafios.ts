@@ -85,8 +85,9 @@ export const desafioModulo1: Lesson = {
       question: "Sua margem antes do anúncio é de 20%. Você tem 3 campanhas: A com ACOS de 8%, B com 15% e C com 26%. Como escalar o investimento?",
       options: [
         { id: "a", text: "Dobrar o orçamento das três por igual" },
-        { id: "b", text: "Aumentar a A aos poucos, ajustar a B e pausar ou corrigir a C, que passa da margem" },
+        { id: "d", text: "Pausar a A: ela gasta pouco, então deve estar vendendo pouco" },
         { id: "c", text: "Desligar todas e ficar só no orgânico" },
+        { id: "b", text: "Aumentar a A aos poucos, ajustar a B e pausar ou corrigir a C, que passa da margem" },
       ],
       correctId: "b",
       explanation: {
@@ -119,9 +120,10 @@ export const desafioModulo1: Lesson = {
       icon: "wallet",
       question: "Suas vendas dobraram, mas o marketplace só libera o dinheiro uns 30 dias depois da entrega. O que costuma travar primeiro?",
       options: [
+        { id: "b", text: "O estoque do fornecedor, que não dá conta" },
         { id: "a", text: "O caixa: você paga o estoque antes de receber as vendas" },
-        { id: "b", text: "Nada, vender mais sempre resolve o caixa" },
-        { id: "c", text: "A reputação, porque vendeu demais" },
+        { id: "c", text: "A comissão, que sobe quando você vende mais" },
+        { id: "d", text: "O limite de anúncios ativos da conta" },
       ],
       correctId: "a",
       explanation: {
@@ -171,8 +173,9 @@ export const desafioModulo2: Lesson = {
       icon: "boxes",
       question: "Seu produto campeão vende 10 unidades por dia, você tem 90 em estoque e o fornecedor leva 15 dias pra entregar. O que fazer hoje?",
       options: [
-        { id: "a", text: "Esperar acabar pra pedir mais, assim não sobra estoque" },
+        { id: "d", text: "Pedir a reposição daqui a uma semana, quando o estoque estiver na metade" },
         { id: "b", text: "Fazer o pedido de reposição hoje e, se precisar, segurar um pouco as vendas pra não zerar" },
+        { id: "a", text: "Esperar acabar pra pedir mais, assim não sobra estoque" },
         { id: "c", text: "Dobrar o anúncio desse produto" },
       ],
       correctId: "b",
@@ -187,22 +190,27 @@ export const desafioModulo2: Lesson = {
       type: "margin_challenge",
       icon: "gift",
       question:
-        "Campanha de fim de ano: o marketplace quer preço agressivo. A caneca custa R$ 12; comissão 14%, imposto 6%, anúncio 10% (ACOS) e R$ 6 de taxa fixa por pedido. Meta: 15% de margem. Qual oferta entra na campanha sem quebrar?",
+        "Campanha de fim de ano: o marketplace só aceita até R$ 27,90 por caneca. A caneca custa R$ 12; comissão 14%, imposto 6%, anúncio 10% (ACOS) e R$ 6 de taxa fixa por pedido. Meta: 15% de margem. Monte a oferta que entra na campanha sem quebrar:",
       product: { name: "Caneca de Cerâmica", art: "mug", image: "/images/produto-caneca.webp", kitImage: "/images/produto-caneca-kit3.webp" },
       params: { productCost: 12, commissionPct: 14, fixedFee: 6, taxPct: 6, shipping: 0, adsPct: 10 },
       targetMarginPct: 15,
+      competitorPrice: 27.9,
+      competitorLabel: "Teto da campanha",
       mode: {
-        kind: "choice",
-        options: [
-          { price: 29.9, label: "1 caneca", units: 1 },
-          { price: 79.9, label: "Kit com 3", units: 3 },
-          { price: 59.9, label: "Kit com 3 e 25% off", units: 3 },
+        kind: "slider",
+        min: 18,
+        max: 35,
+        step: 0.5,
+        start: 24,
+        offers: [
+          { label: "1 caneca", units: 1 },
+          { label: "Kit com 3", units: 3 },
         ],
       },
       explanation: {
-        correct:
-          "Jogada de mestre! O kit sai a R$ 26,63 por caneca, mais barato que a avulsa, e ainda deixa 17% de margem porque a taxa fixa é paga uma vez só.",
-        wrong: "A avulsa deixa menos de 10% e o kit com 25% off dá prejuízo. O kit de 3 a R$ 79,90 equilibra: preço menor por unidade e 17% de margem.",
+        correct: "Jogada de mestre! No kit com 3 a taxa fixa é paga uma vez só: você aparece com preço de campanha por unidade e ainda guarda 15% ou mais.",
+        wrong:
+          "Avulsa, a caneca deixa menos de 6% no teto da campanha. No kit com 3, entre uns R$ 25,50 e R$ 27,90 por unidade (R$ 76,50 a R$ 83,70 o kit), a margem passa de 15%.",
         tip: "Em campanha, brigue pelo preço por unidade, não pelo preço do anúncio. Kits deixam você aparecer barato sem queimar margem.",
       },
     },
@@ -213,8 +221,9 @@ export const desafioModulo2: Lesson = {
       question:
         "Você vai fazer um pedido de R$ 20 mil no fornecedor e o marketplace te paga uns 30 dias depois da venda. Qual condição protege mais seu caixa?",
       options: [
-        { id: "a", text: "Pagar tudo à vista pra ganhar 3% de desconto, mesmo zerando o caixa" },
         { id: "b", text: "Pagar uma parte na entrega e parcelar o resto em 30 e 60 dias" },
+        { id: "a", text: "Pagar tudo à vista pra ganhar 3% de desconto, mesmo zerando o caixa" },
+        { id: "d", text: "Pagar tudo em 30 dias, mesmo com o fornecedor cobrando 8% a mais" },
         { id: "c", text: "Comprar o dobro pra garantir o ano inteiro" },
       ],
       correctId: "b",
@@ -232,8 +241,9 @@ export const desafioModulo2: Lesson = {
       question: "Com 300 pedidos por mês, as perguntas no chat triplicaram e a nota da loja começou a cair. Qual é a melhor jogada?",
       options: [
         { id: "a", text: "Responder só no fim do dia, quando der tempo" },
-        { id: "b", text: "Listar as 10 dúvidas mais comuns, criar respostas prontas e colocar essas respostas nas fotos e na descrição" },
         { id: "c", text: "Desativar as perguntas do anúncio" },
+        { id: "d", text: "Contratar mais gente para responder, sem mudar nada no anúncio" },
+        { id: "b", text: "Listar as 10 dúvidas mais comuns, criar respostas prontas e colocar essas respostas nas fotos e na descrição" },
       ],
       correctId: "b",
       explanation: {
@@ -330,8 +340,9 @@ export const desafioModulo3: Lesson = {
       },
       options: [
         { id: "a", text: "Shopee, que tem a maior margem" },
+        { id: "c", text: "Loja própria, que não paga comissão" },
         { id: "b", text: "Mercado Livre" },
-        { id: "c", text: "Loja própria" },
+        { id: "d", text: "Os três empataram: a margem compensa o volume" },
       ],
       correctId: "b",
       explanation: {
@@ -346,8 +357,9 @@ export const desafioModulo3: Lesson = {
       icon: "boxes",
       question: "Black Friday: no último novembro o campeão vendeu 300 unidades, e você espera crescer 50%. Você tem 1.500 em estoque. Quanto mandar pro Full?",
       options: [
-        { id: "a", text: "Todas as 1.500, assim nunca falta" },
+        { id: "d", text: "300, o mesmo do ano passado, pra não arriscar" },
         { id: "b", text: "Umas 450 mais uma margem de segurança, e o resto fica no seu depósito pra repor" },
+        { id: "a", text: "Todas as 1.500, assim nunca falta" },
         { id: "c", text: "Nenhuma, vai que encalha" },
       ],
       correctId: "b",
@@ -383,6 +395,7 @@ export const desafioModulo3: Lesson = {
         "Sem ERP, 2% dos 1.000 pedidos viram cancelamento por venda sem estoque, e cada um custa uns R$ 25. Você ainda gasta 20 horas por mês atualizando estoque na mão, e sua hora vale R$ 15. Um ERP custa R$ 400 por mês. Ele se paga?",
       options: [
         { id: "a", text: "Não, é só mais um custo fixo" },
+        { id: "d", text: "Não: as 20 horas economizadas valem R$ 300, menos que os R$ 400" },
         { id: "b", text: "Sim: evita uns R$ 800 de prejuízo por mês e custa R$ 400" },
         { id: "c", text: "Só a partir de 10 mil pedidos por mês" },
       ],

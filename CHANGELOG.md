@@ -78,6 +78,22 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
   dicionário" e "Leram um capítulo".
 - `check:content` também confere os termos do Dicionário citados nas aulas.
 
+### Beta 2.0 · Sprint 3A (padronização do conteúdo)
+
+- **Quizzes com 4 alternativas**: as 37 perguntas que tinham 3 opções ganharam uma 4ª
+  alternativa plausível, e os distratores óbvios demais ("desistir de vender", "ficar bravo")
+  foram trocados por erros que um vendedor de verdade cometeria. A resposta certa agora
+  varia entre A, B, C e D. Ids das perguntas e das opções antigas mantidos.
+- **Desafio de margem só com slider**: os 8 desafios de escolha viraram slider livre, com
+  Preço, Taxas, Lucro e Margem em tempo real. Os de kit ganharam **"Monte sua oferta"**
+  (avulso × kit) com o slider no preço por unidade. Novo campo `competitorLabel` para tetos
+  que não são concorrente ("Teto da campanha", "Preço cheio"). O modo `choice` foi removido.
+- **Um arquivo por módulo**: `modulo-1.ts` e `modulo-2.ts` saíram de `track-ecommerce.ts`,
+  que agora só monta a trilha.
+- **`check:content` virou trava**: roda antes de todo build (`prebuild`). Quiz sem 4 opções,
+  mais de 2 cartões de leitura seguidos e desafio de margem sem resposta possível no slider
+  (ou que já começa na resposta certa) impedem a publicação.
+
 ## Beta 1.0 · 19/12/2026
 
 Primeira versão fechada do beta, publicada em https://vendeplay.vercel.app.

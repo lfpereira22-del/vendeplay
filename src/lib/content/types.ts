@@ -265,12 +265,11 @@ export interface PricingParams {
   adsPct?: number;
 }
 
-export interface PriceOption {
-  price: number;
-  /** Ex.: "Kit com 3". Sem label, o botão mostra só o preço. */
-  label?: string;
-  /** Unidades vendidas nesse preço (kits). Custo = productCost × units. Padrão 1. */
-  units?: number;
+export interface PriceOffer {
+  /** Ex.: "1 unidade", "Kit com 3". */
+  label: string;
+  /** Unidades vendidas no pedido. Custo = productCost × units; taxa fixa, frete e embalagem uma vez só. */
+  units: number;
 }
 
 export interface MarginChallengeCard extends BaseCard {
@@ -287,8 +286,23 @@ export interface MarginChallengeCard extends BaseCard {
   params: PricingParams;
   /** 0 = basta sair no lucro. */
   targetMarginPct: number;
+  /**
+   * Teto de preço POR UNIDADE (concorrente, campanha, preço cheio...). Acima dele a resposta não vale.
+   * Com kits, compara o preço de cada unidade do kit.
+   */
   competitorPrice?: number;
-  mode: { kind: "slider"; min: number; max: number; step: number; start: number } | { kind: "choice"; options: PriceOption[] };
+  /** Nome do teto no chip e no veredito. Padrão: "Rival". Ex.: "Teto da campanha", "Preço cheio". */
+  competitorLabel?: string;
+  /** Beta 2.0: sempre slider livre. Valores em preço POR UNIDADE. */
+  mode: {
+    kind: "slider";
+    min: number;
+    max: number;
+    step: number;
+    start: number;
+    /** Ofertas para escolher antes de deslizar (ex.: avulso × kit com 3). Sem isso, é 1 unidade. */
+    offers?: PriceOffer[];
+  };
   explanation: Explanation;
 }
 

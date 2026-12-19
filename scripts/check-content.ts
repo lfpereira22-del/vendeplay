@@ -2,19 +2,27 @@
  * Verificação do conteúdo da trilha (rode com: npm run check:content).
  *
  * ERROS (impedem publicar): ids repetidos, Raio-X mal montado, fase
- * apontando para módulo que não existe, selo do Dicionário com termo inexistente.
- * PENDÊNCIAS da Beta 2.0 (só avisam): quiz sem 4 opções, desafio de margem
- * sem slider, mais de 2 cartões de leitura seguidos. Na Sprint 3 elas viram erro.
- *
- * Use --strict para tratar as pendências como erro.
+ * apontando para módulo que não existe, selo do Dicionário com termo inexistente,
+ * quiz sem 4 opções, mais de 2 cartões de leitura seguidos e desafio de margem
+ * sem resposta possível no slider (ou que já começa na resposta certa).
  */
 import { appConfig } from "@/config/app.config";
-import type { Card } from "@/lib/content/types";
+import type { Card, MarginChallengeCard } from "@/lib/content/types";
+import { judgePrice, simulatePrice } from "@/lib/game/pricing";
 
-const strict = process.argv.includes("--strict");
 const track = appConfig.track;
 const errors: string[] = [];
-const pending: Record<string, string[]> = { quiz4: [], slider: [], reading: [] };
+
+/** Preços (por unidade) do slider que dão "ok", por oferta. */
+function sliderOk(c: MarginChallengeCard, units: number): number[] {
+  const { min, max, step } = c.mode;
+  const ok: number[] = [];
+  for (let u = min; u <= max + 1e-9; u = +(u + step).toFixed(2)) {
+    if (c.competitorPrice && u > c.competitorPrice + 1e-9) continue;
+    if (judgePrice(simulatePrice(+(u * units).toFixed(2), c.params, units), c.targetMarginPct) === "ok") ok.push(u);
+  }
+  return ok;
+}
 
 const lessonIds = new Set<string>();
 const cardIds = new Set<string>();
@@ -32,13 +40,20 @@ for (const m of track.modules) {
       cardIds.add(c.id);
 
       readingRun = c.type === "chat_pill" ? readingRun + 1 : 0;
-      if (readingRun === 3) pending.reading.push(`${l.code} ${l.title} (a partir de ${c.id})`);
+      if (readingRun === 3) errors.push(`${l.code} ${l.title}: mais de 2 cartões de leitura seguidos (a partir de ${c.id})`);
 
       if (c.type === "multiple_choice") {
-        if (c.options.length !== 4) pending.quiz4.push(`${c.id} (${c.options.length} opções) · aula ${l.code}`);
+        if (c.options.length !== 4) errors.push(`${c.id}: quiz precisa de 4 opções (tem ${c.options.length}) · aula ${l.code}`);
+        if (new Set(c.options.map((o) => o.id)).size !== c.options.length) errors.push(`${c.id}: opções com id repetido`);
         if (!c.options.some((o) => o.id === c.correctId)) errors.push(`${c.id}: correctId "${c.correctId}" não existe nas opções`);
       }
-      if (c.type === "margin_challenge" && c.mode.kind !== "slider") pending.slider.push(`${c.id} · aula ${l.code}`);
+      if (c.type === "margin_challenge") {
+        const { min, max, start } = c.mode;
+        const offers = c.mode.offers ?? [{ label: "", units: 1 }];
+        if (start < min || start > max) errors.push(`${c.id}: o slider começa fora da faixa (${start} fora de ${min}–${max})`);
+        if (!offers.some((o) => sliderOk(c, o.units).length)) errors.push(`${c.id}: nenhum preço do slider bate a meta`);
+        if (sliderOk(c, offers[0].units).includes(start)) errors.push(`${c.id}: o slider já começa na resposta certa`);
+      }
 
       if (c.type === "xray") {
         const errs = c.zones.filter((z) => z.isError).length;
@@ -83,25 +98,13 @@ for (const [term, lessons] of Object.entries(track.glossary?.seenIn ?? {})) {
   for (const id of lessons) if (!lessonIds.has(id)) errors.push(`Dicionário (seenIn): aula "${id}" não existe (termo ${term})`);
 }
 
-const pendingLabels: Record<string, string> = {
-  quiz4: "Quiz sem 4 opções",
-  slider: "Desafio de margem sem slider livre",
-  reading: "Mais de 2 cartões de leitura seguidos",
-};
-
 console.log(
   `Trilha: ${track.modules.length} módulos, ${lessonIds.size} aulas, ${cards} cartões, ${(track.phases ?? []).length} fases, ${termIds.size} termos no Dicionário.`,
 );
-for (const [k, list] of Object.entries(pending)) {
-  if (!list.length) continue;
-  console.log(`\n${strict ? "ERRO" : "Pendência"} · ${pendingLabels[k]}: ${list.length}`);
-  list.forEach((x) => console.log(`  - ${x}`));
-}
 if (errors.length) {
   console.log(`\nERROS: ${errors.length}`);
   errors.forEach((e) => console.log(`  - ${e}`));
 }
-const pendingCount = Object.values(pending).reduce((a, l) => a + l.length, 0);
-const failed = errors.length > 0 || (strict && pendingCount > 0);
-console.log(failed ? "\nFalhou." : `\nOK${pendingCount ? ` (${pendingCount} pendências para a Sprint 3)` : ""}.`);
+const failed = errors.length > 0;
+console.log(failed ? "\nFalhou." : "\nOK.");
 process.exit(failed ? 1 : 0);

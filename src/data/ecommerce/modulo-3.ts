@@ -55,9 +55,10 @@ export const modulo3: Module = {
           icon: "alert",
           question: "Qual destas situações mais derruba a reputação da sua loja?",
           options: [
-            { id: "a", text: "Cancelar uma venda porque o produto acabou no estoque" },
             { id: "b", text: "Responder uma pergunta 2 horas depois" },
             { id: "c", text: "Vender um pouco mais caro que o concorrente" },
+            { id: "a", text: "Cancelar uma venda porque o produto acabou no estoque" },
+            { id: "d", text: "Ter poucas avaliações nos primeiros meses" },
           ],
           correctId: "a",
           explanation: {
@@ -123,8 +124,9 @@ export const modulo3: Module = {
           icon: "thumbsUp",
           question: "Qual o jeito certo de conseguir mais avaliações 5 estrelas?",
           options: [
-            { id: "a", text: "Dar desconto pra quem avaliar com 5 estrelas" },
+            { id: "d", text: "Mandar mensagem pedindo 5 estrelas assim que o pagamento é aprovado" },
             { id: "b", text: "Entregar rápido, caprichar na embalagem e lembrar o cliente de avaliar quando o pedido chega" },
+            { id: "a", text: "Dar desconto pra quem avaliar com 5 estrelas" },
             { id: "c", text: "Pedir pra amigos comprarem e avaliarem" },
           ],
           correctId: "b",
@@ -204,22 +206,18 @@ export const modulo3: Module = {
           type: "margin_challenge",
           icon: "badgePercent",
           question:
-            "A Ana voltou! A garrafa sai a R$ 89,90: custo R$ 28 + R$ 2 de embalagem, comissão 16%, imposto 6% e R$ 18 de frete grátis. Na recompra ela veio pelo cupom, sem anúncio. Qual cupom mantém 15% de margem?",
+            "A Ana voltou! A garrafa sai a R$ 89,90: custo R$ 28 + R$ 2 de embalagem, comissão 16%, imposto 6% e R$ 18 de frete grátis. Na recompra ela veio pelo cupom, sem anúncio. Arraste até o preço com cupom que ainda mantém 15% de margem:",
           product: { name: "Garrafa Térmica Inox", art: "bottle", image: "/images/produto-garrafa.webp" },
           params: { productCost: 28, commissionPct: 16, fixedFee: 0, taxPct: 6, shipping: 18, packaging: 2 },
           targetMarginPct: 15,
-          mode: {
-            kind: "choice",
-            options: [
-              { price: 80.91, label: "Cupom de 10%" },
-              { price: 71.92, label: "Cupom de 20%" },
-              { price: 67.43, label: "Cupom de 25%" },
-            ],
-          },
+          competitorPrice: 89.9,
+          competitorLabel: "Preço cheio",
+          mode: { kind: "slider", min: 60, max: 95, step: 0.5, start: 67.5 },
           explanation: {
             correct:
-              "Visão de dono! Com 10% de cupom sobram R$ 15,11 (18,7%). E olha que curioso: é mais que os 14,6% da primeira venda a preço cheio, que pagou 10% de anúncio.",
-            wrong: "Com 20% ou 25% de cupom a margem cai abaixo de 15%. O cupom de 10% cabe folgado, porque na recompra você não paga anúncio.",
+              "Visão de dono! Até uns R$ 76,50 (cupom de cerca de 15%) você mantém 15% de margem, porque na recompra não paga anúncio. Na primeira venda, com 10% de anúncio, a margem a preço cheio era só 14,6%.",
+            wrong:
+              "Desconto demais: abaixo de uns R$ 76,50 a margem cai para menos de 15%. Como na recompra não tem anúncio, dá para dar cupom de até uns 15% com folga.",
           },
         },
         {
@@ -278,9 +276,10 @@ export const modulo3: Module = {
           icon: "boxes",
           question: "Qual produto faz mais sentido mandar pro fulfillment do marketplace (o Full, em que ele guarda e envia por você)?",
           options: [
-            { id: "a", text: "O campeão, que vende todo dia" },
             { id: "b", text: "Um produto que vende 2 unidades por mês" },
+            { id: "a", text: "O campeão, que vende todo dia" },
             { id: "c", text: "Um item grande e pesado que quase não sai" },
+            { id: "d", text: "Um lançamento que você ainda não sabe se vai vender" },
           ],
           correctId: "a",
           explanation: {
@@ -295,6 +294,7 @@ export const modulo3: Module = {
           question: "A coleta passa às 14h e os pedidos aprovados até 13h precisam sair nela. Qual rotina evita atraso?",
           options: [
             { id: "a", text: "Embalar tudo de uma vez às 13h50" },
+            { id: "d", text: "Mandar na coleta só o que estiver pronto e postar o resto amanhã" },
             { id: "b", text: "Separar e embalar em lotes durante a manhã, com tudo pronto até 13h30" },
             { id: "c", text: "Embalar quando der tempo, o prazo é de vários dias" },
           ],
@@ -310,8 +310,9 @@ export const modulo3: Module = {
           icon: "globe",
           question: "Na sua loja própria, o frete grátis pro Norte custa o triplo do frete pro Sudeste e está comendo a margem. Qual a saída mais inteligente?",
           options: [
-            { id: "a", text: "Frete grátis pra todo o Brasil em qualquer pedido" },
             { id: "b", text: "Frete grátis a partir de um valor mínimo, e só onde ele cabe na margem" },
+            { id: "a", text: "Frete grátis pra todo o Brasil em qualquer pedido" },
+            { id: "d", text: "Parar de entregar na região Norte" },
             { id: "c", text: "Cobrar frete caro de todo mundo pra compensar" },
           ],
           correctId: "b",
@@ -371,9 +372,10 @@ export const modulo3: Module = {
           icon: "alert",
           question: "Sobrou 1 unidade e ela vendeu no Mercado Livre e na Shopee no mesmo minuto. Sem ERP, o que acontece?",
           options: [
-            { id: "a", text: "Um dos pedidos vira cancelamento e derruba a sua reputação" },
             { id: "b", text: "O marketplace resolve sozinho" },
+            { id: "d", text: "O segundo pedido fica esperando até você repor o estoque" },
             { id: "c", text: "Os dois clientes recebem normalmente" },
+            { id: "a", text: "Um dos pedidos vira cancelamento e derruba a sua reputação" },
           ],
           correctId: "a",
           explanation: {
@@ -387,9 +389,10 @@ export const modulo3: Module = {
           icon: "barcode",
           question: "Por que usar o mesmo SKU para o mesmo produto em todos os canais?",
           options: [
+            { id: "c", text: "Não importa, cada canal pode ter um código diferente" },
             { id: "a", text: "Pro ERP saber que é o mesmo item e baixar o estoque certo" },
             { id: "b", text: "Porque o marketplace exige SKU igual ao do concorrente" },
-            { id: "c", text: "Não importa, cada canal pode ter um código diferente" },
+            { id: "d", text: "Pra aparecer mais alto na busca dos marketplaces" },
           ],
           correctId: "a",
           explanation: {
@@ -420,8 +423,9 @@ export const modulo3: Module = {
           question: "O preço do mesmo produto precisa ser igual em todos os canais?",
           options: [
             { id: "a", text: "Sim, sempre o mesmo preço em todo lugar" },
-            { id: "b", text: "Não necessariamente: cada canal tem taxas diferentes, e o preço acompanha o custo de cada um" },
             { id: "c", text: "Não: o mais barato possível em todos, pra vender mais" },
+            { id: "d", text: "Não: na loja própria sempre mais barato, porque lá não tem custo nenhum" },
+            { id: "b", text: "Não necessariamente: cada canal tem taxas diferentes, e o preço acompanha o custo de cada um" },
           ],
           correctId: "b",
           explanation: {
@@ -493,8 +497,9 @@ export const modulo3: Module = {
           icon: "wallet",
           question: "Qual o jeito certo de tirar o seu salário da loja?",
           options: [
-            { id: "a", text: "Pegar da conta da loja sempre que precisar" },
+            { id: "d", text: "Pagar as contas de casa direto no cartão da loja" },
             { id: "b", text: "Combinar um pró-labore fixo por mês e transferir da conta da empresa pra sua" },
+            { id: "a", text: "Pegar da conta da loja sempre que precisar" },
             { id: "c", text: "Não tirar nada, tudo volta pra loja" },
           ],
           correctId: "b",
@@ -509,9 +514,10 @@ export const modulo3: Module = {
           icon: "banknote",
           question: "O marketplace oferece antecipar R$ 10 mil de repasses por R$ 300. Quando isso faz sentido?",
           options: [
-            { id: "a", text: "Para repor o estoque do campeão, que está acabando e gira rápido" },
             { id: "b", text: "Todo mês, pra sempre ter dinheiro na conta" },
             { id: "c", text: "Para pagar contas pessoais" },
+            { id: "a", text: "Para repor o estoque do campeão, que está acabando e gira rápido" },
+            { id: "d", text: "Para pagar o anúncio de um produto que ainda não vendeu nada" },
           ],
           correctId: "a",
           explanation: {
@@ -622,14 +628,16 @@ export const modulo3: Module = {
           icon: "building",
           question: "A Carla avisa: no ritmo atual, seu faturamento passa do teto do MEI antes do fim do ano. O que fazer?",
           options: [
-            { id: "a", text: "Segurar as vendas pra não passar do teto" },
-            { id: "b", text: "Abrir um segundo MEI no nome de um parente" },
             { id: "c", text: "Planejar com ela a mudança pra ME no Simples Nacional e recalcular os preços com o novo imposto" },
+            { id: "a", text: "Segurar as vendas pra não passar do teto" },
+            { id: "d", text: "Continuar como MEI e acertar a diferença só no fim do ano" },
+            { id: "b", text: "Abrir um segundo MEI no nome de um parente" },
           ],
           correctId: "c",
           explanation: {
             correct: "Decisão de empresa! Crescer é bom: com planejamento, você muda de enquadramento sem multa e já ajusta o preço ao novo imposto.",
-            wrong: "Frear as vendas trava o crescimento, e MEI no nome de outra pessoa é irregular. O caminho é planejar a mudança pra ME com a contadora.",
+            wrong:
+              "Frear as vendas trava o crescimento, MEI no nome de outra pessoa é irregular e passar do teto sem planejar vira imposto atrasado com multa. O caminho é planejar a mudança pra ME com a contadora.",
           },
         },
         {
@@ -707,8 +715,9 @@ export const modulo3: Module = {
           question: "Fechamento feito: sobraram R$ 3 mil de lucro no caixa este mês. Qual a melhor divisão?",
           options: [
             { id: "a", text: "Tudo em anúncio pra vender mais no mês que vem" },
-            { id: "b", text: "Tudo pra sua conta pessoal, você merece" },
+            { id: "d", text: "Tudo na reserva, sem mexer em nada por 6 meses" },
             { id: "c", text: "Pró-labore combinado, uma parte pra reserva e o resto no estoque do campeão" },
+            { id: "b", text: "Tudo pra sua conta pessoal, você merece" },
           ],
           correctId: "c",
           explanation: {
