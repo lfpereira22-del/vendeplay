@@ -5,11 +5,9 @@ import { PHASE_0 } from "./v2/fase-0";
 /**
  * As 5 fases da jornada (Beta 2.0). Cada uma abre com um Capítulo.
  *
- * TRANSIÇÃO: enquanto os módulos novos não chegam (Sprint 3), os módulos
- * atuais ficam nas fases mais próximas do conteúdo deles:
- *   Fase 0 = Módulo 0 · Fase 1 = Módulo 1 · Fase 4 = Módulos 2 e 3.
- * As Fases 2 e 3 aparecem como "Em breve", com o capítulo para ler.
- * Os ids das aulas não mudam: o progresso de quem já jogou continua valendo.
+ * Fase 0 = M0 · Fase 1 = M1 e M2 · Fase 2 = M3 e M4 · Fase 3 = M5, M6 e M7 · Fase 4 = M8 e M9.
+ * As aulas antigas foram redistribuídas nesses módulos (Sprint 3A) sem mudar os ids:
+ * o progresso de quem já jogou continua valendo.
  */
 export const fasesEcommerce: Phase[] = [
   // Capítulo escrito no formato 2.0 (ver ./v2/fase-0.ts)
@@ -21,7 +19,7 @@ export const fasesEcommerce: Phase[] = [
     subtitle: "Antes de vender o primeiro real, aprenda a não perder dinheiro",
     icon: "piggy",
     access: "free",
-    moduleIds: ["m1"],
+    moduleIds: ["m1", "m2"],
     chapter: {
       headline: "Antes de vender o primeiro real, aprenda a não perder dinheiro",
       heroImage: "/images/fase-1.webp",
@@ -48,7 +46,7 @@ export const fasesEcommerce: Phase[] = [
     subtitle: "Na internet o cliente compra o seu anúncio",
     icon: "megaphone",
     access: "partial",
-    moduleIds: [],
+    moduleIds: ["m3", "m4"],
     chapter: {
       headline: "Na internet, o cliente compra o seu anúncio",
       heroImage: "/images/fase-2.webp",
@@ -75,7 +73,7 @@ export const fasesEcommerce: Phase[] = [
     subtitle: "O lucro de verdade se protege na expedição e no pós-venda",
     icon: "shield",
     access: "pro",
-    moduleIds: [],
+    moduleIds: ["m5", "m6", "m7"],
     chapter: {
       headline: "O lucro de verdade se protege na expedição e no pós-venda",
       heroImage: "/images/fase-3.webp",
@@ -102,7 +100,7 @@ export const fasesEcommerce: Phase[] = [
     subtitle: "De vendedor sobrecarregado a dono de uma empresa escalável",
     icon: "rocket",
     access: "pro",
-    moduleIds: ["m2", "m3"],
+    moduleIds: ["m8", "m9"],
     chapter: {
       headline: "De vendedor sobrecarregado a dono de uma empresa escalável",
       heroImage: "/images/fase-4.webp",

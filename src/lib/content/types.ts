@@ -437,6 +437,8 @@ export interface Module {
    * para os outros aparece recolhido como "opcional".
    */
   starter?: { requiredForLevels: string[] };
+  /** Módulo ainda incompleto: aviso no fim do mapa (ex.: "Mais 3 aulas e o Chefão chegam em breve"). */
+  comingSoon?: string;
   lessons: Lesson[];
 }
 

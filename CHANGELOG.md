@@ -93,6 +93,28 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 - **`check:content` virou trava**: roda antes de todo build (`prebuild`). Quiz sem 4 opções,
   mais de 2 cartões de leitura seguidos e desafio de margem sem resposta possível no slider
   (ou que já começa na resposta certa) impedem a publicação.
+- **Trilha reorganizada nos 10 módulos da Beta 2.0** (ids das aulas mantidos; só o código
+  que aparece na tela mudou):
+
+  | Fase | Módulo | Aulas (id antigo → código novo) |
+  |---|---|---|
+  | 0 | M0 Primeiros Passos | sem mudança |
+  | 1 | M1 Produto, Demanda e Fornecedores | 2-5 → 1.1 |
+  | 1 | M2 Precificação Lucrativa e Finanças | 1-1 → 2.1, 1-2 → 2.2, 2-3 → 2.3, 1-boss |
+  | 2 | M3 Anúncios que Vendem Sozinhos | 1-3 → 3.1 |
+  | 2 | M4 Dominando os Canais | 3-4 → 4.1, Desafio Escala 1 (1-desafio) |
+  | 3 | M5 Estoque, Expedição e Logística | 1-4 → 5.1, 3-3 → 5.2 |
+  | 3 | M6 Reputação, Atendimento e Crises | 1-5 → 6.1, 3-1 → 6.2 |
+  | 3 | M7 Devoluções, CDC e Fidelização | 3-2 → 7.1, Desafio Escala 2 (2-desafio) |
+  | 4 | M8 Ads, Curva ABC, Live e Black Friday | 2-1 → 8.1, 2-2 → 8.2, 2-4 → 8.3, 2-boss |
+  | 4 | M9 ERP, Loja Própria, DRE e IA | 3-5 → 9.1, 3-boss, Desafio Escala 3 (3-desafio) |
+
+  - Primeira aula de quem não faz o Módulo 0: `2-5` (Negociando com Fornecedor).
+  - O Chefão `1-boss` virou **Conta no Azul**: as rodadas de expedição e atendimento
+    (`c-boss-3`, `c-boss-4`, assuntos que agora vêm na Fase 3) deram lugar a **fornecedor**
+    (`c-boss-fornecedor`) e **taxa extra de frete grátis** (`c-boss-frete`). Medalha mantida.
+  - Módulos incompletos mostram no mapa o que ainda vai chegar (`comingSoon`).
+  - Exportações dos desafios renomeadas para `desafioEscala1..3`.
 
 ## Beta 1.0 · 19/12/2026
 

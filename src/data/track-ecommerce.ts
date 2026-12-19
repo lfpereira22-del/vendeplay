@@ -5,6 +5,12 @@ import { modulo0 } from "./ecommerce/modulo-0";
 import { modulo1 } from "./ecommerce/modulo-1";
 import { modulo2 } from "./ecommerce/modulo-2";
 import { modulo3 } from "./ecommerce/modulo-3";
+import { modulo4 } from "./ecommerce/modulo-4";
+import { modulo5 } from "./ecommerce/modulo-5";
+import { modulo6 } from "./ecommerce/modulo-6";
+import { modulo7 } from "./ecommerce/modulo-7";
+import { modulo8 } from "./ecommerce/modulo-8";
+import { modulo9 } from "./ecommerce/modulo-9";
 
 /**
  * TRILHA: E-commerce & Vendas Online
@@ -23,7 +29,7 @@ export const trackEcommerce: Track = {
   mentor: { name: "Léo", role: "Seu mentor de vendas", avatar: "/images/mentor/leo.webp" },
 
   onboarding: {
-    firstLessonId: "1-1",
+    firstLessonId: "2-5",
     advancedLevels: ["seller"],
     welcomeImage: "/images/boas-vindas.webp",
     levels: [
@@ -41,17 +47,9 @@ export const trackEcommerce: Track = {
 
   phases: fasesEcommerce,
   glossary: { categories: GLOSSARY_CATEGORIES, terms: GLOSSARY_TERMS, seenIn: GLOSSARY_SEEN_IN },
-  modules: [
-    /* Módulo 0 (Primeiros Passos): obrigatório para quem começa do zero → ./ecommerce/modulo-0.ts */
-    modulo0,
-
-    /* Módulo 1 (Do Zero à Primeira Venda Lucrativa) → ./ecommerce/modulo-1.ts */
-    modulo1,
-
-    /* Módulo 2 (Escalando suas Vendas) → ./ecommerce/modulo-2.ts */
-    modulo2,
-
-    /* Módulo 3 (Loja Profissional): reputação, recompra, logística e números → ./ecommerce/modulo-3.ts */
-    modulo3,
-  ],
+  /**
+   * Módulos na ordem da trilha (Beta 2.0). Cada um em ./ecommerce/modulo-N.ts.
+   * As aulas antigas mudaram de módulo na Sprint 3A, mas os ids continuam os mesmos.
+   */
+  modules: [modulo0, modulo1, modulo2, modulo3, modulo4, modulo5, modulo6, modulo7, modulo8, modulo9],
 };

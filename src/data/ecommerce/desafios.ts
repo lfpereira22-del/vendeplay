@@ -1,15 +1,15 @@
 import type { Lesson } from "@/lib/content/types";
 
 /**
- * DESAFIOS DE ESCALA — bônus no fim de cada módulo
+ * DESAFIOS DE ESCALA — bônus (Escala 1 no Módulo 4, Escala 2 no 7, Escala 3 no 9)
  * ---------------------------------------------------------------
  * Contas mais completas (anúncio, frete, devolução, caixa) e uma dica
  * "Para escalar" em cada resposta (`explanation.tip`). Abrem direto para
- * quem já vende todo mês; para os outros, depois do Chefão do módulo.
+ * quem já vende todo mês; para os outros, depois das outras aulas do módulo.
  * Valores de taxas são EXEMPLOS didáticos.
  */
 
-export const desafioModulo1: Lesson = {
+export const desafioEscala1: Lesson = {
   id: "1-desafio",
   code: "Desafio",
   title: "De 10 para 100 Pedidos",
@@ -24,7 +24,7 @@ export const desafioModulo1: Lesson = {
       id: "d1-escala-nivel-1",
       name: "Escala Nível 1",
       image: "/images/medalha-escala-1.webp",
-      description: "Venceu o Desafio de Escala do Módulo 1",
+      description: "Venceu o Desafio Escala 1: de 10 para 100 pedidos sem quebrar a margem",
       icon: "flame",
     },
   },
@@ -135,7 +135,7 @@ export const desafioModulo1: Lesson = {
   ],
 };
 
-export const desafioModulo2: Lesson = {
+export const desafioEscala2: Lesson = {
   id: "2-desafio",
   code: "Desafio",
   title: "Operação de Gente Grande",
@@ -150,7 +150,7 @@ export const desafioModulo2: Lesson = {
       id: "d2-escala-nivel-2",
       name: "Escala Nível 2",
       image: "/images/medalha-escala-2.webp",
-      description: "Venceu o Desafio de Escala do Módulo 2",
+      description: "Venceu o Desafio Escala 2: a operação de 300 pedidos por mês",
       icon: "rocket",
     },
   },
@@ -273,7 +273,7 @@ export const desafioModulo2: Lesson = {
   ],
 };
 
-export const desafioModulo3: Lesson = {
+export const desafioEscala3: Lesson = {
   id: "3-desafio",
   code: "Desafio",
   title: "Operação de 1.000 Pedidos/Mês",
@@ -288,7 +288,7 @@ export const desafioModulo3: Lesson = {
       id: "d3-escala-nivel-3",
       name: "Escala Nível 3",
       image: "/images/medalha-escala-3.webp",
-      description: "Venceu o Desafio de Escala do Módulo 3",
+      description: "Venceu o Desafio Escala 3: a operação de 1.000 pedidos por mês",
       icon: "crown",
     },
   },

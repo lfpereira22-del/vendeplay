@@ -42,7 +42,7 @@ export function TrackMap() {
         <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-primary shadow-sm ring-1 ring-line">
           <Sparkles size={22} />
         </span>
-        <p className="text-sm font-extrabold text-muted">Mais módulos chegando em breve 🚀</p>
+        <p className="text-sm font-extrabold text-muted">Mais aulas chegando em breve 🚀</p>
       </div>
     </div>
   );
@@ -301,8 +301,8 @@ function ModuleSection({ module }: { module: Module }) {
             })}
           </svg>
 
-          {/* Mentor decorativo */}
-          {!locked && (
+          {/* Mentor decorativo (só cabe ao lado de 3 lições ou mais) */}
+          {!locked && module.lessons.length >= 3 && (
             <motion.div
               className="absolute flex flex-col items-center"
               style={{ left: MAP_W / 2 - 86 - 70, top: 2 * ROW_H + 14 }}
@@ -342,9 +342,12 @@ function ModuleSection({ module }: { module: Module }) {
             );
           })}
 
-          {/* Troféu do fim do módulo */}
+          {/* Troféu do fim do módulo (do lado oposto ao da última lição) */}
           {!locked && (
-            <div className="absolute flex flex-col items-center" style={{ left: MAP_W / 2 + 70, top: lastCore * ROW_H + 40 }}>
+            <div
+              className="absolute flex flex-col items-center"
+              style={{ left: offsetAt(lastCore) > 0 ? MAP_W / 2 + offsetAt(lastCore) - 108 : MAP_W / 2 + 70, top: lastCore * ROW_H + 40 }}
+            >
               <span
                 className={cn(
                   "flex h-12 w-12 items-center justify-center rounded-2xl border-b-4",
@@ -378,6 +381,11 @@ function ModuleSection({ module }: { module: Module }) {
               })()}
           </AnimatePresence>
         </div>
+      )}
+      {showMap && module.comingSoon && (
+        <p className="mx-auto mt-1 flex w-fit items-center gap-1.5 rounded-full border-2 border-dashed border-line bg-white/70 px-3 py-1.5 text-xs font-extrabold text-muted">
+          <Hourglass size={13} strokeWidth={2.8} /> {module.comingSoon}
+        </p>
       )}
     </section>
   );

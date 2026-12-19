@@ -1,5 +1,5 @@
 /* Service worker simples: app shell offline + cache de assets estáticos. */
-const CACHE = "vendeplay-v32";
+const CACHE = "vendeplay-v33";
 const SHELL = ["/", "/revisar", "/perfil", "/onboarding", "/manifest.webmanifest", "/icons/favicon-64.png", "/images/logo-3d-96.webp", "/images/logo-3d-256.webp"];
 
 self.addEventListener("install", (e) => {
