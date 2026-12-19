@@ -30,8 +30,8 @@ export const metadata: Metadata = {
   applicationName: appConfig.name,
   appleWebApp: { capable: true, title: appConfig.name, statusBarStyle: "default" },
   icons: {
-    icon: [{ url: "/icons/icon.svg", type: "image/svg+xml" }],
-    apple: "/icons/icon-192.png",
+    icon: [{ url: "/icons/favicon-64.png", sizes: "64x64", type: "image/png" }],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
   },
 };
 

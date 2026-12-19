@@ -19,6 +19,7 @@ import {
   type Platform,
 } from "@/lib/install";
 import { useProgress } from "@/components/providers/ProgressProvider";
+import { LogoMark } from "@/components/ui/Logo";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
 
@@ -192,17 +193,7 @@ export function InstallProvider({ children }: { children: React.ReactNode }) {
 /* ---------- Partes da janela ---------- */
 
 function AppIcon({ size = 72 }: { size?: number }) {
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src="/icons/icon-192.png"
-      alt=""
-      width={size}
-      height={size}
-      className="rounded-[22%] shadow-[0_10px_24px_rgb(79_70_229/0.35)] ring-1 ring-black/5"
-      style={{ width: size, height: size }}
-    />
-  );
+  return <LogoMark size={size} className="drop-shadow-[0_10px_14px_rgb(79_70_229/0.35)]" />;
 }
 
 function Hero({ compact }: { compact?: boolean }) {
