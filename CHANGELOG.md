@@ -112,7 +112,7 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
   - Primeira aula de quem não faz o Módulo 0: `2-5` (Negociando com Fornecedor).
   - O Chefão `1-boss` virou **Conta no Azul**: as rodadas de expedição e atendimento
     (`c-boss-3`, `c-boss-4`, assuntos que agora vêm na Fase 3) deram lugar a **fornecedor**
-    (`c-boss-fornecedor`) e **taxa extra de frete grátis** (`c-boss-frete`). Medalha mantida.
+    (`c-boss-fornecedor`, com a Distribuidora Real) e **taxa extra de frete grátis** (`c-boss-frete`). Medalha mantida.
   - Módulos incompletos mostram no mapa o que ainda vai chegar (`comingSoon`).
   - Exportações dos desafios renomeadas para `desafioEscala1..3`.
 

@@ -473,7 +473,7 @@ export const modulo2: Module = {
           id: "c-boss-fornecedor",
           type: "boss_chat",
           icon: "briefcase",
-          customer: { name: "Seu Paulo", initials: "SP", role: "Fornecedor · distribuidora de relógios" },
+          customer: { name: "Distribuidora Real", initials: "DR", role: "Fornecedora · atacado de casa e acessórios" },
           rounds: [
             {
               id: "fornecedor",

@@ -68,6 +68,8 @@ for (const m of track.modules) {
   }
 }
 
+if (!lessonIds.has(track.onboarding.firstLessonId)) errors.push(`onboarding.firstLessonId "${track.onboarding.firstLessonId}" não existe`);
+
 for (const p of track.phases ?? []) {
   for (const id of p.moduleIds) if (!track.modules.some((m) => m.id === id)) errors.push(`${p.id}: módulo "${id}" não existe`);
 }

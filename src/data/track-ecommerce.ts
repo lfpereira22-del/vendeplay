@@ -29,7 +29,7 @@ export const trackEcommerce: Track = {
   mentor: { name: "Léo", role: "Seu mentor de vendas", avatar: "/images/mentor/leo.webp" },
 
   onboarding: {
-    firstLessonId: "2-5",
+    firstLessonId: "m1-1",
     advancedLevels: ["seller"],
     welcomeImage: "/images/boas-vindas.webp",
     levels: [
