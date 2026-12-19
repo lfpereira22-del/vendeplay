@@ -3,6 +3,7 @@
 import { MotionConfig } from "framer-motion";
 import { useEffect } from "react";
 import { FeedbackProvider } from "@/components/feedback/FeedbackProvider";
+import { InstallProvider } from "@/components/install/InstallProvider";
 import { PaywallProvider } from "@/components/paywall/PaywallProvider";
 import { flush, track } from "@/lib/analytics";
 import { ProgressProvider } from "./ProgressProvider";
@@ -45,10 +46,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <ProgressProvider>
         <PaywallProvider>
           <FeedbackProvider>
-            <ServiceWorker />
-            <AppOpen />
-            <SoundProvider />
-            {children}
+            <InstallProvider>
+              <ServiceWorker />
+              <AppOpen />
+              <SoundProvider />
+              {children}
+            </InstallProvider>
           </FeedbackProvider>
         </PaywallProvider>
       </ProgressProvider>

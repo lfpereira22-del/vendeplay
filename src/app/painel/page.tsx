@@ -43,6 +43,9 @@ interface Dashboard {
     paywall_opens: number;
     pro_waitlist: number;
     out_of_hearts: number;
+    installed?: number;
+    install_shown?: number;
+    install_accepted?: number;
   };
   daily: { day: string; active: number; new: number; lessons: number }[];
   lessons: LessonStat[];
@@ -322,6 +325,11 @@ function DashboardView({ data }: { data: Dashboard }) {
             label="Lista do Pro"
             value={data.waitlist?.count ?? o.pro_waitlist}
             sub={`${data.waitlist ? `${data.waitlist.new} no período · ` : ""}${o.paywall_opens} abriram a tela do Pro · ${o.out_of_hearts}× sem vidas`}
+          />
+          <Tile
+            label="Instalaram o app"
+            value={o.installed ?? 0}
+            sub={`${o.users ? `${pct(ratio(o.installed ?? 0, o.users))} dos testadores · ` : ""}${o.install_shown ?? 0} viram o convite`}
           />
         </div>
       </Section>

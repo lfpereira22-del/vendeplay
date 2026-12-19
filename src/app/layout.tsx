@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Nunito } from "next/font/google";
 import { appConfig } from "@/config/app.config";
 import { Providers } from "@/components/providers/Providers";
+import { INSTALL_CAPTURE_SCRIPT, transferImportScript } from "@/lib/install";
 import "./globals.css";
 
 const nunito = Nunito({
@@ -49,6 +50,10 @@ const themeVars = Object.fromEntries(
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={nunito.variable} style={themeVars}>
+      <head>
+        {/* Antes do React: guarda o convite de instalação do Chrome e traz o progresso pro app instalado no iPhone */}
+        <script dangerouslySetInnerHTML={{ __html: INSTALL_CAPTURE_SCRIPT + transferImportScript(`${appConfig.track.id}:progress:v1`) }} />
+      </head>
       <body className="app-backdrop">
         <Providers>
           <div className="relative mx-auto min-h-dvh w-full max-w-[430px] bg-bg shadow-[0_0_0_1px_rgb(226_232_240),0_30px_80px_rgb(15_23_42/0.12)]">

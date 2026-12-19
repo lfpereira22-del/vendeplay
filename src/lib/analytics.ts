@@ -20,7 +20,9 @@ export type EventName =
   | "review_start"
   | "review_complete"
   | "paywall_open"
-  | "pro_waitlist";
+  | "pro_waitlist"
+  | "install_prompt"
+  | "app_installed";
 
 type Props = Record<string, string | number | boolean | null | undefined>;
 

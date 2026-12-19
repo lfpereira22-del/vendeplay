@@ -6,6 +6,7 @@ import {
   CloudCheck,
   CloudOff,
   Crown,
+  Download,
   Flame,
   Lock,
   MessageCircleHeart,
@@ -25,6 +26,7 @@ import { allLessons, track } from "@/lib/content/track";
 import { getIcon } from "@/lib/icons";
 import { cn } from "@/lib/tones";
 import { useFeedback } from "@/components/feedback/FeedbackProvider";
+import { useInstall } from "@/components/install/InstallProvider";
 import { AppFooter } from "@/components/layout/AppFooter";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { RequireOnboarding } from "@/components/layout/RequireOnboarding";
@@ -52,6 +54,7 @@ function Profile() {
   const { progress, syncStatus, update, actions } = useProgress();
   const { openPaywall } = usePaywall();
   const { openFeedback } = useFeedback();
+  const install = useInstall();
   const [confirm, setConfirm] = useState(false);
   if (!progress) return null;
 
@@ -178,9 +181,28 @@ function Profile() {
       <h3 className="mb-3 mt-7 px-1 text-xs font-black uppercase tracking-wider text-muted">Som</h3>
       <SoundCard />
 
+      {install.available && (
+        <button
+          onClick={() => install.openInstall("perfil")}
+          className="mt-7 flex w-full items-center gap-3 rounded-3xl border-2 border-b-[6px] border-primary/30 bg-primary-soft p-4 text-left transition-[transform,border-width] duration-75 active:translate-y-1 active:border-b-2"
+        >
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-white">
+            <Download size={24} strokeWidth={2.6} />
+          </span>
+          <span className="flex-1">
+            <span className="block font-black text-ink">Instalar o app no celular</span>
+            <span className="block text-sm font-semibold text-muted">Abre com 1 toque, em tela cheia</span>
+          </span>
+          <ChevronRight size={20} strokeWidth={3} className="text-primary" />
+        </button>
+      )}
+
       <button
         onClick={() => openPaywall()}
-        className="mt-7 flex w-full items-center gap-3 rounded-3xl border-b-[6px] border-[#4C1D95] bg-gradient-to-br from-primary to-[#9333EA] p-4 text-left text-white transition-[transform,border-width] duration-75 active:translate-y-1 active:border-b-2"
+        className={cn(
+          install.available ? "mt-3" : "mt-7",
+          "flex w-full items-center gap-3 rounded-3xl border-b-[6px] border-[#4C1D95] bg-gradient-to-br from-primary to-[#9333EA] p-4 text-left text-white transition-[transform,border-width] duration-75 active:translate-y-1 active:border-b-2",
+        )}
       >
         <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-xp">
           <Crown size={26} />
