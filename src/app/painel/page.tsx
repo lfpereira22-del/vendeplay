@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, KeyRound, LogOut, MessageCircleHeart, RefreshCw } from "lucide-react";
+import { BarChart3, Copy, Crown, Download, KeyRound, LogOut, Mail, MessageCircle, MessageCircleHeart, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { appConfig } from "@/config/app.config";
@@ -55,6 +55,19 @@ interface Dashboard {
     ratings: Record<string, number>;
     latest: { at: string; context: string; rating: number | null; message: string | null; contact: string | null; user: string }[];
   };
+  /** Lista de espera do Pro (formulário). Ausente em versões antigas da função. */
+  waitlist?: { count: number; new: number; entries: WaitlistEntry[] };
+}
+
+interface WaitlistEntry {
+  at: string;
+  name: string;
+  whatsapp: string;
+  email: string;
+  comment: string | null;
+  plan: "yearly" | "monthly" | null;
+  context: string | null;
+  user: string;
 }
 
 const KEY_STORE = "vp:painel-key";
@@ -207,7 +220,11 @@ export default function PainelPage() {
         >
           <RefreshCw size={19} />
         </button>
-        <button onClick={logout} aria-label="Sair do painel" className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100">
+        <button
+          onClick={logout}
+          aria-label="Sair do painel"
+          className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100"
+        >
           <LogOut size={19} />
         </button>
       </header>
@@ -278,7 +295,8 @@ function DashboardView({ data }: { data: Dashboard }) {
     <>
       {empty && (
         <p className="mt-5 rounded-3xl border border-line bg-white p-5 text-center font-semibold text-muted">
-          Ainda sem dados nesse período. Assim que alguém usar o app em <span className="font-black text-ink">{new URL(appConfig.url).hostname}</span>, os números aparecem aqui.
+          Ainda sem dados nesse período. Assim que alguém usar o app em <span className="font-black text-ink">{new URL(appConfig.url).hostname}</span>, os
+          números aparecem aqui.
         </p>
       )}
 
@@ -300,7 +318,11 @@ function DashboardView({ data }: { data: Dashboard }) {
             value={data.feedback.avg_rating ? `${data.feedback.avg_rating.toFixed(1).replace(".", ",")} / 5` : "—"}
             sub={`${data.feedback.count} avaliações`}
           />
-          <Tile label="Lista do Pro" value={o.pro_waitlist} sub={`${o.paywall_opens} abriram a tela do Pro · ${o.out_of_hearts}× sem vidas`} />
+          <Tile
+            label="Lista do Pro"
+            value={data.waitlist?.count ?? o.pro_waitlist}
+            sub={`${data.waitlist ? `${data.waitlist.new} no período · ` : ""}${o.paywall_opens} abriram a tela do Pro · ${o.out_of_hearts}× sem vidas`}
+          />
         </div>
       </Section>
 
@@ -366,8 +388,16 @@ function DashboardView({ data }: { data: Dashboard }) {
 
       <Section title="Quem são os testadores" hint="Respostas do cadastro inicial">
         <div className="space-y-2.5">
-          <Distribution title="Experiência" counts={data.onboarding.level} labels={Object.fromEntries(appConfig.track.onboarding.levels.map((l) => [l.id, l.label]))} />
-          <Distribution title="Objetivo" counts={data.onboarding.goal} labels={Object.fromEntries(appConfig.track.onboarding.goals.map((g) => [g.id, g.label]))} />
+          <Distribution
+            title="Experiência"
+            counts={data.onboarding.level}
+            labels={Object.fromEntries(appConfig.track.onboarding.levels.map((l) => [l.id, l.label]))}
+          />
+          <Distribution
+            title="Objetivo"
+            counts={data.onboarding.goal}
+            labels={Object.fromEntries(appConfig.track.onboarding.goals.map((g) => [g.id, g.label]))}
+          />
           <Distribution
             title="Meta diária"
             counts={data.onboarding.daily_minutes}
@@ -375,6 +405,12 @@ function DashboardView({ data }: { data: Dashboard }) {
           />
         </div>
       </Section>
+
+      {data.waitlist && (
+        <Section title="Lista de espera do Pro" hint="Quem deixou contato pra ser avisado do lançamento · todo o período">
+          <WaitlistList entries={data.waitlist.entries} />
+        </Section>
+      )}
 
       <Section title="Feedback" hint="Notas e comentários dos testadores">
         <FeedbackList feedback={data.feedback} />
@@ -557,6 +593,82 @@ function FeedbackList({ feedback }: { feedback: Dashboard["feedback"] }) {
           })}
         </ul>
       )}
+    </div>
+  );
+}
+
+const PLAN_LABEL = { yearly: "Anual", monthly: "Mensal" } as const;
+
+function fmtPhone(d: string) {
+  if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+  if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+  return d;
+}
+
+function waitlistCsv(entries: WaitlistEntry[]) {
+  const esc = (v: string | null) => `"${(v ?? "").replace(/"/g, '""')}"`;
+  const head = ["Data", "Nome", "WhatsApp", "E-mail", "Plano", "Comentário"].join(";");
+  const full = (iso: string) => new Intl.DateTimeFormat("pt-BR", { timeZone: TZ, dateStyle: "short", timeStyle: "short" }).format(new Date(iso));
+  const rows = entries.map((e) => [full(e.at), e.name, fmtPhone(e.whatsapp), e.email, e.plan ? PLAN_LABEL[e.plan] : "", e.comment].map(esc).join(";"));
+  return [head, ...rows].join("\r\n");
+}
+
+function WaitlistList({ entries }: { entries: WaitlistEntry[] }) {
+  const [copied, setCopied] = useState(false);
+  if (entries.length === 0) {
+    return (
+      <p className="rounded-2xl border border-line bg-white p-4 text-center text-sm font-semibold text-muted">
+        <Crown size={20} className="mx-auto mb-1 text-slate-300" />
+        Ninguém na lista ainda. O formulário abre no botão “Quero ser Pro”.
+      </p>
+    );
+  }
+  const download = () => {
+    // BOM pra o Excel abrir os acentos certinho
+    const blob = new Blob(["\ufeff" + waitlistCsv(entries)], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `lista-pro-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(waitlistCsv(entries));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {}
+  };
+  return (
+    <div className="space-y-2.5">
+      <div className="flex gap-2">
+        <Button size="md" variant="white" className="flex-1 whitespace-nowrap !px-3 !normal-case" onClick={download}>
+          <Download size={16} /> Baixar planilha
+        </Button>
+        <Button size="md" variant="white" className="flex-1 whitespace-nowrap !px-3 !normal-case" onClick={copy}>
+          <Copy size={16} /> {copied ? "Copiado!" : "Copiar tudo"}
+        </Button>
+      </div>
+      <ul className="space-y-2">
+        {entries.map((e) => (
+          <li key={`${e.user}-${e.at}`} className="rounded-2xl border border-line bg-white p-3.5">
+            <div className="flex items-center gap-2">
+              <p className="min-w-0 flex-1 truncate font-black text-ink">{e.name}</p>
+              {e.plan && <span className="shrink-0 rounded-full bg-primary-soft px-2 py-0.5 text-[11px] font-black text-primary">{PLAN_LABEL[e.plan]}</span>}
+              <span className="shrink-0 text-xs font-bold text-muted">{fmtDate(e.at, true)}</span>
+            </div>
+            <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold">
+              <a href={`https://wa.me/55${e.whatsapp}`} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-success-dark hover:underline">
+                <MessageCircle size={15} strokeWidth={2.6} /> {fmtPhone(e.whatsapp)}
+              </a>
+              <a href={`mailto:${e.email}`} className="flex min-w-0 items-center gap-1 text-primary hover:underline">
+                <Mail size={15} strokeWidth={2.6} /> <span className="truncate">{e.email}</span>
+              </a>
+            </div>
+            {e.comment && <p className="mt-1.5 whitespace-pre-wrap text-[15px] font-semibold leading-snug text-slate-700">{e.comment}</p>}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
