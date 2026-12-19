@@ -118,7 +118,29 @@ export interface ImageVisual {
   placeholderIcon?: IconKey;
 }
 
+/**
+ * Cartão visual genérico (formato da Beta 2.0): comparação, divisão de valor,
+ * grade de SKUs, funil ou lista. Cada item tem título, detalhe e um destaque.
+ */
+export interface InfoVisual {
+  kind: "info";
+  variant: "comparison" | "breakdown" | "sku_grid" | "funnel" | "checklist";
+  title: string;
+  caption?: string;
+  items: { title: string; subtitle?: string; highlight?: string; bullets?: string[]; badge?: string }[];
+}
+
+/** Uma opção de estratégia na Batalha Visual: título, pontos e um número de destaque. */
+export interface OptionVisual {
+  kind: "option";
+  title: string;
+  details: string[];
+  metric?: string;
+}
+
 export type Visual =
+  | InfoVisual
+  | OptionVisual
   | AdVisual
   | BreakdownVisual
   | CompareVisual
@@ -163,10 +185,14 @@ export interface Explanation {
   callout?: Callout;
 }
 
+/** Competência treinada pelo cartão (base da Revisão Inteligente). */
+export type SkillTag = "basico" | "precificacao" | "anuncios" | "logistica" | "atendimento" | "ads" | "gestao";
+
 interface BaseCard {
   id: string;
   /** Ícone do card (aparece na etiqueta acima da pergunta). */
   icon?: IconKey;
+  skill?: SkillTag;
 }
 
 export interface ChatPillCard extends BaseCard {
@@ -185,6 +211,8 @@ export interface ChatPillCard extends BaseCard {
   highlight?: string;
   /** Selo abaixo da fala (Pulo do Gato, Olho no Prejuízo, Traduzindo, Guarde Isso). */
   callout?: Callout;
+  /** Fala alternativa do criador, usada quando o Modo Criador está ligado. */
+  creatorVariant?: { title?: string; message: string; callout?: Callout };
   /** Imagem opcional em /public/images. Enquanto não existir, mostra o `visual`. */
   image?: string;
   visual?: Visual;
@@ -275,6 +303,8 @@ export interface BossRound {
     correct: boolean;
     reputation: number;
     feedback: string;
+    /** Resposta do personagem depois que o vendedor envia essa opção. */
+    reaction?: string;
   }[];
 }
 
@@ -293,6 +323,8 @@ export interface BossChatCard extends BaseCard {
   startReputation?: number;
   passReputation?: number;
   rounds: BossRound[];
+  /** Selo mostrado no feedback da última rodada. */
+  callout?: Callout;
 }
 
 /** Raio-X / Caça ao Erro: um pedaço do artefato que pode ser tocado. */
@@ -420,6 +452,31 @@ export interface Phase {
   access: "free" | "partial" | "pro";
 }
 
+/* --------------------------- DICIONÁRIO --------------------------- */
+
+export type GlossaryCategory = "basico" | "financas" | "anuncios" | "logistica" | "escala";
+
+export interface GlossaryTerm {
+  id: string;
+  /** Ex.: "ACOS e ROAS" */
+  term: string;
+  /** Subtítulo curto em linguagem simples. */
+  shortName?: string;
+  category: GlossaryCategory;
+  /** Fase da trilha em que o termo é praticado (0 a 4). */
+  phaseOrder: 0 | 1 | 2 | 3 | 4;
+  /** Módulo da Beta 2.0 em que o termo é praticado (m0 a m9). */
+  moduleId: string;
+  /** Outras palavras que levam a este termo na busca. */
+  synonyms: string[];
+  /** Definição direta em 1 frase. */
+  oneLineDef: string;
+  /** Exemplo com números em R$. */
+  realExample: string;
+  /** Erro típico do vendedor (vira o selo "Olho no Prejuízo"). */
+  commonMistake: string;
+}
+
 export interface OnboardingOption {
   id: string;
   label: string;
@@ -445,4 +502,11 @@ export interface Track {
   /** Fases na ordem da trilha. Módulos fora de qualquer fase aparecem no fim. */
   phases?: Phase[];
   modules: Module[];
+  /** Dicionário do Vendedor. */
+  glossary?: {
+    categories: { id: GlossaryCategory | "todos"; label: string }[];
+    terms: GlossaryTerm[];
+    /** Aulas atuais em que cada termo aparece (além dos selos "Traduzindo", que contam sozinhos). */
+    seenIn?: Record<string, string[]>;
+  };
 }

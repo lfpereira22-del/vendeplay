@@ -24,7 +24,8 @@ export type EventName =
   | "install_prompt"
   | "app_installed"
   | "tool_use"
-  | "chapter_open";
+  | "chapter_open"
+  | "glossary_open";
 
 type Props = Record<string, string | number | boolean | null | undefined>;
 

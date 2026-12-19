@@ -23,6 +23,7 @@ import { TONE, cn } from "@/lib/tones";
 import { IconBadge } from "@/components/ui/IconBadge";
 import { RichText } from "@/components/ui/RichText";
 import { useImageState } from "@/components/ui/ArtImage";
+import { InfoCard, OptionCard } from "./InfoVisuals";
 import { ProductPhoto } from "./ProductArt";
 
 interface VisualProps {
@@ -440,6 +441,10 @@ export function ImageSlot({ v }: { v: ImageVisual }) {
 
 export function VisualRenderer({ visual, compact, allowImage }: { visual: Visual } & VisualProps) {
   switch (visual.kind) {
+    case "info":
+      return <InfoCard v={visual} />;
+    case "option":
+      return <OptionCard v={visual} />;
     case "ad":
       return <AdMockup v={visual} compact={compact} allowImage={allowImage} />;
     case "breakdown":

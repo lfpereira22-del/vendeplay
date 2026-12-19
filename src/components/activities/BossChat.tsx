@@ -91,6 +91,7 @@ export function BossChat({
         ? undefined
         : current.options.find((o) => o.correct)?.text,
       stay: !isLast,
+      callout: isLast ? card.callout : undefined,
       reputationDelta: opt.reputation,
       boss:
         isLast && !sharedReputation
@@ -287,6 +288,19 @@ export function BossChat({
                     )}
                   >
                     {replies[ri].text}
+                  </motion.div>
+                )}
+                {replies[ri]?.reaction && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10, x: -10 }}
+                    animate={{ opacity: 1, y: 0, x: 0 }}
+                    transition={{ delay: ri === round ? 0.7 : 0 }}
+                    className={cn(
+                      "max-w-[84%] self-start rounded-3xl rounded-bl-md border px-4 py-2.5 text-[15px] font-semibold leading-snug shadow-[0_2px_0_var(--vp-line)]",
+                      replies[ri].correct ? "border-success/30 bg-success-soft text-success-dark" : "border-danger/30 bg-danger-soft text-danger-dark",
+                    )}
+                  >
+                    {replies[ri].reaction}
                   </motion.div>
                 )}
               </div>

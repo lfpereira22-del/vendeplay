@@ -50,13 +50,33 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
   1.3 e 1.4.
 - **Raio-X** (cartão `xray`): achar os erros escondidos num anúncio, extrato, envio ou painel.
   Piloto no fim da aula 1.3 (cartão `c-1-3-6`).
-- **Menu**: Trilha · Calculadora · Perfil (o Dicionário entra na Sprint 2). A revisão virou
+- **Menu**: Trilha · Calculadora · Perfil (o Dicionário entrou na Sprint 2). A revisão virou
   um cartão na Trilha e um atalho no Perfil; o Pro virou a coroa do topo.
 - **Progresso**: quem já fez uma aula mais à frente não fica travado quando entram aulas
   novas antes dela. Quem é novo segue a ordem nova.
 - **Modo Criador**: agora liga pela variável `NEXT_PUBLIC_ENABLE_CREATOR_MODE=true` na Vercel.
 - `npm run check:content`: confere ids, Raio-X e fases, e lista as pendências da Sprint 3
   (47 quizzes com 3 opções e 8 desafios de margem sem slider).
+
+### Beta 2.0 · Sprint 2 (Dicionário + novo Módulo 0)
+
+- **Dicionário do Vendedor** (`/dicionario`, nova aba no menu): 30 termos
+  (`src/data/ecommerce/glossario.ts`) com busca sem acento, filtro por categoria, selo
+  "Já visto" (termo de uma aula já concluída) e contador "X de 30 vistos". Cada termo abre
+  numa janela com definição em 1 frase, exemplo em reais, erro comum e onde praticar.
+- O selo **Traduzindo** com `glossaryTermId` agora vira botão "Ver no Dicionário": abre o
+  termo por cima da aula, sem perder o progresso.
+- **Módulo 0 reescrito** no formato novo (v2) a partir de `src/data/ecommerce/v2/fase-0.ts`:
+  5 aulas + Chefão da Bia. Ids mantidos: `0-1`, `0-2`, `0-3`, `0-4`, `0-boss`; a aula nova
+  0.4 "Dicionário Parte 2" usa o id `0-3b` (a antiga 0.4 continua `0-4`, agora 0.5).
+  Os cartões antigos do Módulo 0 ficaram no ramo `beta-1.0`.
+- **Adaptador v2** (`src/lib/content/v2.ts`): módulos escritos no formato da especificação
+  (mentor_talk, quiz, visual_battle, order_steps, xray, client_chat) entram direto no app.
+- Novos visuais (`InfoCard`, `OptionCard`), reação do cliente no Chefão e texto do mentor
+  com parágrafos.
+- Métricas: evento `glossary_open` (origem: aula ou dicionário); painel ganhou "Abriram o
+  dicionário" e "Leram um capítulo".
+- `check:content` também confere os termos do Dicionário citados nas aulas.
 
 ## Beta 1.0 · 19/12/2026
 

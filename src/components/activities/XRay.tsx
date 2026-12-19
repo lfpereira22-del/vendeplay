@@ -248,7 +248,8 @@ function Zone({
                   state === "found" ? "border-success/30 text-success-dark" : "border-accent/30 text-accent-dark",
                 )}
               >
-                <span className="font-black">{state === "found" ? "Erro achado! " : "Esse está certo. "}</span>
+                {/* O texto já abre com "Erro 1!" ou parecido? Então não repete o prefixo. */}
+                {!/^[^.!?]{1,24}!/.test(zone.feedback) && <span className="font-black">{state === "found" ? "Erro achado! " : "Esse está certo. "}</span>}
                 <RichText text={zone.feedback} />
               </span>
             </motion.span>

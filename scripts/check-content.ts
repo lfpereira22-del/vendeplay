@@ -2,7 +2,7 @@
  * Verificação do conteúdo da trilha (rode com: npm run check:content).
  *
  * ERROS (impedem publicar): ids repetidos, Raio-X mal montado, fase
- * apontando para módulo que não existe.
+ * apontando para módulo que não existe, selo do Dicionário com termo inexistente.
  * PENDÊNCIAS da Beta 2.0 (só avisam): quiz sem 4 opções, desafio de margem
  * sem slider, mais de 2 cartões de leitura seguidos. Na Sprint 3 elas viram erro.
  *
@@ -59,13 +59,39 @@ for (const p of track.phases ?? []) {
 const inPhases = (track.phases ?? []).flatMap((p) => p.moduleIds);
 if (new Set(inPhases).size !== inPhases.length) errors.push("Um módulo está em mais de uma fase");
 
+// Dicionário: termos sem id repetido; selos "Traduzindo" e o mapa seenIn apontando para termos/aulas que existem
+const termIds = new Set<string>();
+for (const t of track.glossary?.terms ?? []) {
+  if (termIds.has(t.id)) errors.push(`Dicionário: termo com id repetido: ${t.id}`);
+  termIds.add(t.id);
+}
+for (const m of track.modules)
+  for (const l of m.lessons)
+    for (const c of l.cards) {
+      const callouts = [
+        c.type === "chat_pill" ? c.callout : undefined,
+        c.type === "chat_pill" ? c.creatorVariant?.callout : undefined,
+        c.type === "boss_chat" ? c.callout : undefined,
+        "explanation" in c ? c.explanation.callout : undefined,
+      ];
+      for (const co of callouts)
+        if (co?.glossaryTermId && !termIds.has(co.glossaryTermId))
+          errors.push(`${c.id}: selo aponta para o termo "${co.glossaryTermId}", que não está no Dicionário`);
+    }
+for (const [term, lessons] of Object.entries(track.glossary?.seenIn ?? {})) {
+  if (!termIds.has(term)) errors.push(`Dicionário (seenIn): termo "${term}" não existe`);
+  for (const id of lessons) if (!lessonIds.has(id)) errors.push(`Dicionário (seenIn): aula "${id}" não existe (termo ${term})`);
+}
+
 const pendingLabels: Record<string, string> = {
   quiz4: "Quiz sem 4 opções",
   slider: "Desafio de margem sem slider livre",
   reading: "Mais de 2 cartões de leitura seguidos",
 };
 
-console.log(`Trilha: ${track.modules.length} módulos, ${lessonIds.size} aulas, ${cards} cartões, ${(track.phases ?? []).length} fases.`);
+console.log(
+  `Trilha: ${track.modules.length} módulos, ${lessonIds.size} aulas, ${cards} cartões, ${(track.phases ?? []).length} fases, ${termIds.size} termos no Dicionário.`,
+);
 for (const [k, list] of Object.entries(pending)) {
   if (!list.length) continue;
   console.log(`\n${strict ? "ERRO" : "Pendência"} · ${pendingLabels[k]}: ${list.length}`);

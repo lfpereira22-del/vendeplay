@@ -1,6 +1,7 @@
 import type { Track } from "@/lib/content/types";
 import { desafioModulo1, desafioModulo2 } from "./ecommerce/desafios";
 import { fasesEcommerce } from "./ecommerce/fases";
+import { GLOSSARY_CATEGORIES, GLOSSARY_SEEN_IN, GLOSSARY_TERMS } from "./ecommerce/glossario";
 import { modulo0 } from "./ecommerce/modulo-0";
 import { modulo3 } from "./ecommerce/modulo-3";
 
@@ -38,6 +39,7 @@ export const trackEcommerce: Track = {
   },
 
   phases: fasesEcommerce,
+  glossary: { categories: GLOSSARY_CATEGORIES, terms: GLOSSARY_TERMS, seenIn: GLOSSARY_SEEN_IN },
   modules: [
     /* Módulo 0 (Primeiros Passos): obrigatório para quem começa do zero → ./ecommerce/modulo-0.ts */
     modulo0,

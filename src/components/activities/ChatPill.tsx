@@ -20,7 +20,13 @@ import { CalloutBox } from "@/components/ui/CalloutBox";
 export function ChatPill({ card: raw, onContinue }: ActivityProps<ChatPillCard>) {
   // Criador oculto: a fala passa para o mentor, com o texto alternativo do card
   const hideCreator = raw.speaker === "creator" && !appConfig.creator.visible;
-  const card: ChatPillCard = hideCreator ? { ...raw, speaker: "mentor", ...raw.mentorFallback } : raw;
+  // Modo Criador ligado: fala do mentor com versão do criador passa a ser do criador
+  const useCreatorVariant = raw.speaker !== "creator" && !!raw.creatorVariant && appConfig.creator.visible;
+  const card: ChatPillCard = hideCreator
+    ? { ...raw, speaker: "mentor", ...raw.mentorFallback }
+    : useCreatorVariant
+      ? { ...raw, speaker: "creator", ...raw.creatorVariant }
+      : raw;
   const Icon = getIcon(card.icon ?? "message");
   const creator = card.speaker === "creator";
   const [imgState, setImgState] = useState<"loading" | "ok" | "fail">("loading");
@@ -93,7 +99,7 @@ export function ChatPill({ card: raw, onContinue }: ActivityProps<ChatPillCard>)
       >
         <span className="absolute -top-2 left-6 h-4 w-4 rotate-45 border-l border-t border-line bg-white" />
         {card.title && <h2 className="relative mb-2 text-[19px] font-black leading-tight text-ink">{card.title}</h2>}
-        <p className="relative text-[16px] font-semibold leading-relaxed text-slate-700">
+        <p className="relative whitespace-pre-line text-[16px] font-semibold leading-relaxed text-slate-700">
           <RichText text={card.message} />
         </p>
       </motion.div>

@@ -46,6 +46,8 @@ interface Dashboard {
     installed?: number;
     tool_users?: number;
     tool_uses?: number;
+    glossary_users?: number;
+    chapter_users?: number;
     install_shown?: number;
     install_accepted?: number;
   };
@@ -337,6 +339,16 @@ function DashboardView({ data }: { data: Dashboard }) {
             label="Usaram a calculadora"
             value={o.tool_users ?? 0}
             sub={`${o.users ? `${pct(ratio(o.tool_users ?? 0, o.users))} dos testadores · ` : ""}${o.tool_uses ?? 0} usos`}
+          />
+          <Tile
+            label="Abriram o dicionário"
+            value={o.glossary_users ?? 0}
+            sub={o.users ? `${pct(ratio(o.glossary_users ?? 0, o.users))} dos testadores` : "na trilha ou no menu"}
+          />
+          <Tile
+            label="Leram um capítulo"
+            value={o.chapter_users ?? 0}
+            sub={o.users ? `${pct(ratio(o.chapter_users ?? 0, o.users))} dos testadores` : "abertura das fases"}
           />
         </div>
       </Section>

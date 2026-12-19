@@ -1,6 +1,6 @@
 "use client";
 
-import { Calculator, Map, UserRound, type LucideIcon } from "lucide-react";
+import { BookOpen, Calculator, Map, UserRound, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/tones";
@@ -17,7 +17,6 @@ interface Tab {
 /**
  * Menu fixo (Beta 2.0): Trilha · Dicionário · Calculadora · Perfil.
  * A Revisão fica na Trilha (cartão com os erros) e no Perfil; o Pro, na coroa do topo e no Perfil.
- * O Dicionário entra na Sprint 2.
  */
 export function BottomNav() {
   const path = usePathname();
@@ -26,6 +25,7 @@ export function BottomNav() {
 
   const tabs: Tab[] = [
     { href: "/", label: "Trilha", icon: Map, active: path === "/" || path.startsWith("/fase"), badge: mistakes },
+    { href: "/dicionario", label: "Dicionário", icon: BookOpen, active: path.startsWith("/dicionario") },
     { href: "/calculadora", label: "Calculadora", icon: Calculator, active: path.startsWith("/calculadora") },
     { href: "/perfil", label: "Perfil", icon: UserRound, active: path.startsWith("/perfil") || path.startsWith("/revisar") },
   ];

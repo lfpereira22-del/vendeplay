@@ -102,7 +102,7 @@ export function VisualBattle({ card, onResult, locked }: ActivityProps<VisualBat
       <Prompt kicker={<Kicker icon={<KickerIcon icon={card.icon} fallback={Swords} />} label="Batalha visual" className="bg-accent-soft text-accent-dark" />}>
         {card.question}
       </Prompt>
-      <div className="relative grid grid-cols-2 items-start gap-3">
+      <div className={cn("relative grid grid-cols-2 gap-3", card.a.visual.kind === "option" && card.b.visual.kind === "option" ? "items-stretch" : "items-start")}>
         {side("a")}
         {side("b")}
         <span className="pointer-events-none absolute left-1/2 top-[3px] z-10 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border-4 border-bg bg-accent text-xs font-black text-white shadow-lg">

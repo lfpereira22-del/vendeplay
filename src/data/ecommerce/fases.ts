@@ -1,4 +1,6 @@
+import { fromV2Phase } from "@/lib/content/v2";
 import type { Phase } from "@/lib/content/types";
+import { PHASE_0 } from "./v2/fase-0";
 
 /**
  * As 5 fases da jornada (Beta 2.0). Cada uma abre com um Capítulo.
@@ -10,33 +12,8 @@ import type { Phase } from "@/lib/content/types";
  * Os ids das aulas não mudam: o progresso de quem já jogou continua valendo.
  */
 export const fasesEcommerce: Phase[] = [
-  {
-    id: "fase-0",
-    order: 0,
-    title: "Aquecimento",
-    subtitle: "Falando a língua do e-commerce sem medo",
-    icon: "sprout",
-    access: "free",
-    moduleIds: ["m0"],
-    chapter: {
-      headline: "Falando a língua do e-commerce sem medo",
-      heroImage: "/images/fase-0.webp",
-      paragraphs: [
-        "Todo mundo que vende online começou sem saber o que era **SKU**, **repasse** ou **marketplace**. Não é falta de talento: é só um idioma novo.",
-        "Aqui você aprende esse idioma do jeito mais simples: uma palavra de cada vez, sempre com um exemplo em reais. Nada de decorar.",
-        "Em poucos minutos você entende quem vende para quem, como o dinheiro de uma venda chega na sua conta e por que nem todo real que entra é lucro.",
-      ],
-      keyOutcomes: [
-        "Entender os termos que aparecem em qualquer painel de vendas",
-        "Saber o caminho do dinheiro: da venda até a sua conta",
-        "Começar a Fase 1 sem travar em nenhuma palavra",
-      ],
-      callout: {
-        type: "takeaway",
-        body: "Vender online não é sorte: é **entender os números** antes de apertar o botão de publicar.",
-      },
-    },
-  },
+  // Capítulo escrito no formato 2.0 (ver ./v2/fase-0.ts)
+  fromV2Phase(PHASE_0, { id: "fase-0", icon: "sprout", heroImage: "/images/fase-0.webp" }),
   {
     id: "fase-1",
     order: 1,
