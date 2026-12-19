@@ -13,13 +13,13 @@ export function LogoMark({ size = 36, className }: { size?: number; className?: 
   );
 }
 
-export function Logo({ className, size = 32 }: { className?: string; size?: number }) {
+export function Logo({ className, size = 32, textClassName }: { className?: string; size?: number; textClassName?: string }) {
   const name = appConfig.name;
   const split = name.length > 5 ? name.length - 4 : name.length;
   return (
     <span className={cn("inline-flex items-center gap-2", className)}>
       <LogoMark size={size} />
-      <span className="text-xl font-black tracking-tight text-ink">
+      <span className={cn("text-xl font-black tracking-tight text-ink", textClassName)}>
         {name.slice(0, split)}
         <span className="text-primary">{name.slice(split)}</span>
       </span>

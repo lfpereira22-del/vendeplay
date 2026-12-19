@@ -1,9 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Flame, Heart, Infinity as InfinityIcon, Music2, Zap } from "lucide-react";
+import { Download, Flame, Heart, Infinity as InfinityIcon, Music2, Zap } from "lucide-react";
 import { dayKey } from "@/lib/progress/engine";
 import { cn } from "@/lib/tones";
+import { useInstall } from "@/components/install/InstallProvider";
 import { usePaywall } from "@/components/paywall/PaywallProvider";
 import { useProgress } from "@/components/providers/ProgressProvider";
 import { useSound } from "@/components/providers/SoundProvider";
@@ -74,19 +75,49 @@ export function MusicToggle({ className }: { className?: string }) {
   );
 }
 
-/** Cabeçalho fixo: Música, Ofensiva, XP e Vidas. */
+/** Atalho para instalar: só aparece no celular quando o app ainda não está instalado. */
+function InstallButton() {
+  const { openInstall } = useInstall();
+  return (
+    <motion.button
+      type="button"
+      onClick={() => openInstall("topo")}
+      aria-label="Instalar o app no celular"
+      title="Instalar o app"
+      initial={{ scale: 0, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ type: "spring", stiffness: 400, damping: 18 }}
+      className="relative mr-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-b-4 border-primary/25 bg-primary-soft text-primary transition-[transform,border-width] duration-75 active:translate-y-0.5 active:border-b-2"
+    >
+      <Download size={18} strokeWidth={3} />
+      <span aria-hidden className="absolute -right-1 -top-1 flex h-3 w-3">
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+        <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-bg bg-accent" />
+      </span>
+    </motion.button>
+  );
+}
+
+/** Cabeçalho fixo: Instalar (se ainda não instalou), Música, Ofensiva, XP e Vidas. */
 export function TopBar({ title }: { title?: string }) {
   const { progress } = useProgress();
   const { openPaywall } = usePaywall();
+  const { available: canInstall } = useInstall();
   if (!progress) return null;
   const activeToday = progress.streak.lastActiveDay === dayKey();
   const pro = progress.pro.active;
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-bg/85 pt-[env(safe-area-inset-top)] backdrop-blur-md">
-      <div className="flex h-16 items-center justify-between px-4">
-        {title ? <h1 className="text-xl font-black text-ink">{title}</h1> : <Logo size={30} />}
+      <div className="flex h-16 items-center justify-between gap-2 px-4">
+        {title ? (
+          <h1 className="text-xl font-black text-ink">{title}</h1>
+        ) : (
+          // Com o botão de instalar, em tela estreita fica só o ícone da marca
+          <Logo size={30} textClassName={canInstall ? "max-[419px]:hidden" : undefined} />
+        )}
         <div className="flex items-center gap-0.5">
+          {canInstall && <InstallButton />}
           <MusicToggle />
           <Stat
             label={`Ofensiva de ${progress.streak.count} ${progress.streak.count === 1 ? "dia" : "dias"}`}
@@ -95,7 +126,13 @@ export function TopBar({ title }: { title?: string }) {
             value={progress.streak.count}
             bumpKey={progress.streak.count}
           />
-          <Stat label={`${progress.xp} XP`} className="text-xp" icon={<Zap size={22} strokeWidth={2.4} className="fill-xp" />} value={progress.xp} bumpKey={progress.xp} />
+          <Stat
+            label={`${progress.xp} XP`}
+            className="text-xp"
+            icon={<Zap size={22} strokeWidth={2.4} className="fill-xp" />}
+            value={progress.xp}
+            bumpKey={progress.xp}
+          />
           <Stat
             label="Vidas"
             className="text-danger"
