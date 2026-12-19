@@ -1,7 +1,7 @@
 # Histórico de versões do VendePlay
 
-Cada versão tem uma etiqueta no GitHub (`beta-1.0`, `beta-1.1`...) que guarda o código
-e o conteúdo exatamente como estavam. O número aparece no rodapé do app e vai junto
+Cada versão fica guardada num ramo próprio no GitHub (`beta-1.0`, `beta-1.1`...), com o
+código e o conteúdo exatamente como estavam. Esses ramos não recebem mudanças depois de criados. O número aparece no rodapé do app e vai junto
 nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada mudança.
 
 ## Como numerar
@@ -10,7 +10,7 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
   respostas, números, imagens).
 - **Beta 2.0**: um pacote grande, como um módulo novo ou o lançamento do Pro.
 - A cada versão: subir `release.version` em `src/config/app.config.ts`, anotar aqui o que
-  mudou e criar a etiqueta no GitHub.
+  mudou e criar o ramo da versão no GitHub.
 
 ## Cuidados ao mexer no conteúdo das aulas
 
