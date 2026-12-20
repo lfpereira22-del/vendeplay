@@ -59,12 +59,16 @@ foto, pra uma foto real não entregar a resposta.
 | --- | --- | --- |
 | `licao-concluida`, `chefao-vitoria`, `chefao-quase`, `revisao-feita`, `revisar-vazio` | Telas de conquista (`appConfig.art`) | quadrado 800 + `-400` |
 | `pro-capa` | Topo da tela do Pro (`appConfig.art.proHeader`) | quadrado 800 + `-400`, fundo roxo |
-| `cliente-marina`, `cliente-carlos`, `cliente-rafael`, `cliente-juliana`, `cliente-bia`, `cliente-marta`, `contadora-carla` | Rosto no chat (`customer.avatar`) | quadrado 384, arquivo único |
+| `cliente-marina`, `cliente-carlos`, `cliente-rafael`, `cliente-juliana`, `cliente-bia`, `cliente-marta`, `contadora-carla`, `cliente-paula`, `distribuidora-real` | Rosto no chat (`customer.avatar`) | quadrado 384, arquivo único |
 | `criador` | Foto do criador: página /sobre, Perfil e boas-vindas do Módulo 0 (`appConfig.creator.avatar`) | quadrado 384, arquivo único |
 | `medalha-primeira-venda`, `medalha-black-friday`, `medalha-primeiros-passos`, `medalha-escala-1`, `medalha-escala-2`, `medalha-loja-profissional`, `medalha-escala-3` | Fim do chefão/desafio e Perfil (`medal.image`) | quadrado 256, arquivo único |
-| `modulo-0-capa`, `modulo-1-capa`, `modulo-2-capa`, `modulo-3-capa` | Cartão do módulo na trilha (`module.cover`) | quadrado 256, fundo roxo |
+| `modulo-0-capa`, `modulo-1-capa`, `modulo-2-capa`, `modulo-3-capa`, `capa-m1`, `capa-m3` … `capa-m7` | Cartão do módulo na trilha (`module.cover`) | quadrado 256, fundo roxo |
 | `trilha-0-1` … `trilha-0-boss`, `trilha-1-1` … `trilha-1-boss`, `trilha-2-1` … `trilha-2-boss`, `trilha-3-1` … `trilha-3-boss` | Botão redondo de cada lição na trilha (`lesson.art`) | quadrado 256, arquivo único, recortado em círculo |
 | `trilha-1-desafio`, `trilha-2-desafio`, `trilha-3-desafio` | Botão do Desafio de Escala (fundo escuro) | quadrado 256, arquivo único, recortado em círculo |
 | `pill-reputacao`, `pill-recompra`, `pill-logistica`, `pill-multicanal`, `pill-numeros-dono`, `boss-fechamento` | Ilustração das falas do Módulo 3 (`chat_pill.image`) | 16:9, 1200×675 + `-800` |
 | `exemplo-fone-capa`, `produto-*` | Foto do anúncio (`AdVisual.imageSrc`) e do desafio de margem (`product.image` / `kitImage`) | quadrado 800 + `-400` |
+| `trilha-m1-1` … `trilha-m9-4`, `trilha-0-3b` | Botão das aulas novas da Beta 2.0 (`lesson.art`) | quadrado 256, arquivo único, recortado em círculo |
+| `fase-0` … `fase-4` | Topo da tela de capítulo de cada fase (`phase.chapter.heroImage`) | 16:9, 1200×675 + `-800` |
+| `mentor/leo-feliz`, `leo-pensativo`, `leo-comemorando`, `leo-preocupado` | Rosto do Léo por humor (`track.mentor.moods`) | quadrado 384, arquivo único |
 
+Lista do que ainda falta, com os prompts: `docs/imagens-lote-3.md`.

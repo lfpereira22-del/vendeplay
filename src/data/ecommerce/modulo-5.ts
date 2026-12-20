@@ -13,6 +13,7 @@ import { MODULE_5 } from "./v2/modulo-5";
 export const modulo5: Module = fromV2Module(MODULE_5, {
   number: 5,
   icon: "truck",
+  cover: "/images/capa-m5.webp",
   lessons: {
     "lesson-5-1": { id: "1-4", subtitle: "Bancada organizada e um pedido por vez", icon: "package", art: "/images/trilha-1-4.webp" },
     "lesson-5-2": { id: "m5-2", subtitle: "Caixa certa e frete grátis por região", icon: "boxes", art: "/images/trilha-m5-2.webp" },

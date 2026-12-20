@@ -263,6 +263,8 @@ const AVATARS: Partial<Record<CharacterId, string>> = {
   rafael: "/images/cliente-rafael.webp",
   marta: "/images/cliente-marta.webp",
   carla: "/images/contadora-carla.webp",
+  paula: "/images/cliente-paula.webp",
+  distribuidora: "/images/distribuidora-real.webp",
 };
 
 const LETTERS = ["a", "b", "c", "d"] as const;
