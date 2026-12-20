@@ -462,7 +462,7 @@ export const GLOSSARY_SEEN_IN: Record<string, string[]> = {
   ctr: ["1-3"],
   "seo-de-anuncio": ["1-3"],
   "peso-cubado": ["1-4"],
-  "termometro-reputacao": ["1-5", "3-1"],
+  "termometro-reputacao": ["1-5", "3-1", "m4-1"],
   "acos-e-roas": ["2-1"],
   "curva-abc": ["2-2"],
   "ticket-medio": ["2-3"],

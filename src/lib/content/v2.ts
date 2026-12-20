@@ -156,6 +156,8 @@ export interface MarginSliderActivity {
   taxPct: number;
   packagingAndShipping: number;
   adsPct?: number;
+  /** Nome do custo de adsPct na tela (padrão "Anúncio (ACOS)"), ex.: "Afiliada". */
+  adsLabel?: string;
   minPrice: number;
   maxPrice: number;
   step: number;
@@ -348,6 +350,7 @@ function toCard(a: LessonActivity): Card {
           shipping: 0,
           packaging: a.packagingAndShipping,
           adsPct: a.adsPct,
+          adsLabel: a.adsLabel,
         },
         targetMarginPct: a.targetMarginMinPct,
         competitorPrice: a.maxCompetitorPrice,

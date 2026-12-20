@@ -14,7 +14,7 @@ export type Tone = "primary" | "accent" | "success" | "danger" | "xp" | "neutral
 /* ----------------------------- VISUAIS ----------------------------- */
 
 /** Ilustrações de produto desenhadas em SVG (sem depender de imagem). */
-export type ProductArt = "headphone" | "bottle" | "sneaker" | "mug" | "watch" | "organizer" | "backpack" | "grinder" | "jar";
+export type ProductArt = "headphone" | "bottle" | "sneaker" | "mug" | "watch" | "organizer" | "backpack" | "grinder" | "jar" | "lamp" | "rug";
 
 export type PhotoStyle = "clean" | "cluttered" | "tiny";
 
@@ -263,6 +263,8 @@ export interface PricingParams {
   packaging?: number;
   /** Custo de anúncio como % do preço (ACOS). */
   adsPct?: number;
+  /** Nome da linha do custo variável extra (padrão: "Anúncio (ACOS)"), ex.: "Afiliada". */
+  adsLabel?: string;
 }
 
 export interface PriceOffer {

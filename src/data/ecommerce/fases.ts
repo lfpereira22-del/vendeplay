@@ -48,17 +48,18 @@ export const fasesEcommerce: Phase[] = [
     access: "partial",
     moduleIds: ["m3", "m4"],
     chapter: {
-      headline: "Na internet, o cliente compra o seu anúncio",
+      headline: "Na internet o cliente não toca no produto: ele compra o seu anúncio",
       heroImage: "/images/fase-2.webp",
       paragraphs: [
-        "Na loja física o cliente pega o produto na mão. Online, ele só tem a foto, o título e a descrição para decidir. Seu anúncio é o seu vendedor.",
-        "Um título bem montado aparece na busca. Uma boa foto de capa faz a pessoa clicar. Uma ficha técnica completa tira a dúvida antes de virar pergunta.",
-        "Nesta fase você aprende a montar anúncios que vendem sozinhos e a escolher o canal certo: Mercado Livre, Shopee ou TikTok Shop.",
+        "Com produto validado e preço no azul, o jogo muda de palco: agora você disputa a atenção de um cliente que decide em menos de três segundos se clica na sua capa ou passa reto para o concorrente.",
+        "Na loja física o comprador pega a peça na mão, sente o peso e tira dúvidas no balcão. Na internet, tudo o que ele tem são suas fotos, seu título, sua ficha técnica e a confiança que o canal transmite.",
+        "No Módulo 3 você aprende a montar um anúncio que vende sozinho: galeria estratégica, título buscável, ficha técnica completa, vídeo curto e kits que elevam o ticket médio.",
+        "No Módulo 4 você conhece as regras reais de cada canal: Mercado Livre (10 primeiras vendas e Catálogo), Shopee (campanhas e frete grátis) e vídeo curto (TikTok Shop e Shopee Vídeo), fechando com o Desafio de Escala de 10 para 100 pedidos por mês.",
       ],
       keyOutcomes: [
-        "Escrever títulos que o cliente encontra na busca",
-        "Usar fotos e vídeos curtos que fazem a pessoa clicar",
-        "Saber em qual canal cada produto vende melhor",
+        "Montar anúncios com capa limpa, título buscável e ficha técnica completa",
+        "Dominar as regras do Mercado Livre, da Shopee e dos vídeos curtos",
+        "Evitar cupons empilhados e planejar o salto de 10 para 100 pedidos por mês no azul",
       ],
       callout: {
         type: "shortcut",
