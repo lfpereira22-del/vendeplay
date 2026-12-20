@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { Flame, RotateCcw, ShieldAlert, Target, Trophy, Zap } from "lucide-react";
 import { RATINGS, sendFeedback } from "@/lib/feedback";
 import { playSfx } from "@/lib/sound";
+import type { MentorMood } from "@/lib/content/types";
 import { getIcon, type IconKey } from "@/lib/icons";
 import { SQUARE_WIDTHS } from "@/lib/images";
 import { cn } from "@/lib/tones";
@@ -28,6 +29,8 @@ export interface CompletionData {
   /** Ilustração da conquista (quadrada). Sem arquivo, fica o troféu/escudo. */
   art?: string;
   medal?: { name: string; description: string; icon: IconKey; image?: string; isNew: boolean };
+  /** Reação do mentor (curta) e o rosto dele. */
+  mentor?: { line: string; mood: MentorMood };
   /** Ferramenta liberada como prêmio (Chefão 5, Desafio Final). */
   tool?: { name: string; subtitle: string; href: string; icon: IconKey; isNew: boolean };
 }
@@ -275,8 +278,11 @@ export function CompletionScreen({
           transition={{ delay: 0.95 }}
           className="mt-5 flex w-full items-start gap-3 rounded-3xl border border-line bg-white p-4 text-left"
         >
-          <MentorAvatar size={40} />
-          <p className="text-[15px] font-semibold leading-snug text-slate-700">{data.summary}</p>
+          <MentorAvatar size={44} mood={data.mentor?.mood} />
+          <p className="text-[15px] font-semibold leading-snug text-slate-700">
+            {data.mentor?.line && <span className="mb-0.5 block font-black text-ink">{data.mentor.line}</span>}
+            {data.summary}
+          </p>
         </motion.div>
 
         {feedbackContext && <QuickRating context={feedbackContext} />}

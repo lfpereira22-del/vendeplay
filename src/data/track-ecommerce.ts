@@ -1,6 +1,7 @@
 import type { Track } from "@/lib/content/types";
 import { fasesEcommerce } from "./ecommerce/fases";
 import { ferramentasEcommerce } from "./ecommerce/ferramentas";
+import { voiceLeo } from "./ecommerce/leo";
 import { GLOSSARY_CATEGORIES, GLOSSARY_SEEN_IN, GLOSSARY_TERMS } from "./ecommerce/glossario";
 import { modulo0 } from "./ecommerce/modulo-0";
 import { modulo1 } from "./ecommerce/modulo-1";
@@ -27,7 +28,19 @@ export const trackEcommerce: Track = {
   id: "ecommerce-br",
   appName: "VendePlay",
   niche: "E-commerce e Vendas Online",
-  mentor: { name: "Léo", role: "Seu mentor de vendas", avatar: "/images/mentor/leo.webp" },
+  mentor: {
+    name: "Léo",
+    role: "Seu mentor de vendas",
+    avatar: "/images/mentor/leo.webp",
+    /** Rostos do Léo por humor (384px). Enquanto não existirem, o app usa o leo.webp. */
+    moods: {
+      feliz: "/images/mentor/leo-feliz.webp",
+      pensativo: "/images/mentor/leo-pensativo.webp",
+      comemorando: "/images/mentor/leo-comemorando.webp",
+      preocupado: "/images/mentor/leo-preocupado.webp",
+    },
+    voice: voiceLeo,
+  },
 
   onboarding: {
     firstLessonId: "m1-1",

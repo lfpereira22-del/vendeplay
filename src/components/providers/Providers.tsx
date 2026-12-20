@@ -4,6 +4,7 @@ import { MotionConfig } from "framer-motion";
 import { useEffect } from "react";
 import { FeedbackProvider } from "@/components/feedback/FeedbackProvider";
 import { GlossaryProvider } from "@/components/glossary/GlossaryProvider";
+import { MentorProvider } from "@/components/mentor/MentorProvider";
 import { InstallProvider } from "@/components/install/InstallProvider";
 import { PaywallProvider } from "@/components/paywall/PaywallProvider";
 import { appConfig } from "@/config/app.config";
@@ -53,7 +54,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
               <ServiceWorker />
               <AppOpen />
               <SoundProvider />
-              <GlossaryProvider>{children}</GlossaryProvider>
+              <GlossaryProvider>
+                <MentorProvider>{children}</MentorProvider>
+              </GlossaryProvider>
             </InstallProvider>
           </FeedbackProvider>
         </PaywallProvider>
