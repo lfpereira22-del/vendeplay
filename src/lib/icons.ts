@@ -71,6 +71,8 @@ import {
   Truck,
   Wallet,
   Zap,
+  Ticket,
+  Video,
   type LucideIcon,
 } from "lucide-react";
 
@@ -137,6 +139,8 @@ export const ICONS = {
   truck: Truck,
   wallet: Wallet,
   zap: Zap,
+  ticket: Ticket,
+  video: Video,
   book: BookOpen,
   building: Building2,
   card: CreditCard,

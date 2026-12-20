@@ -46,7 +46,7 @@ export const desafioEscala1: Lesson = {
       type: "margin_challenge",
       icon: "sliders",
       question:
-        "Garrafa térmica: custo R$ 32 + R$ 2 de embalagem. Acima de R$ 79 você banca R$ 18 de frete grátis. Comissão 16%, imposto 6% e 8% de anúncio (ACOS). O líder vende a R$ 99,90. Ache um preço com pelo menos 15% de margem sem passar dele:",
+        "Garrafa térmica: custo R$ 32 + R$ 2 de embalagem. Nessa faixa de preço o frete grátis é por sua conta: R$ 18 por pedido. Comissão 16%, imposto 6% e 8% de anúncio (ACOS). O líder vende a R$ 99,90. Ache um preço com pelo menos 15% de margem sem passar dele:",
       product: { name: "Garrafa Térmica Inox", art: "bottle", image: "/images/produto-garrafa.webp" },
       params: { productCost: 32, commissionPct: 16, fixedFee: 0, taxPct: 6, shipping: 18, packaging: 2, adsPct: 8 },
       targetMarginPct: 15,
@@ -105,31 +105,35 @@ export const desafioEscala1: Lesson = {
         { id: "s1", text: "Calcular a margem real de cada produto (com frete, anúncio e devolução)", icon: "calculator" },
         { id: "s2", text: "Escolher os poucos produtos que dão mais lucro", icon: "star" },
         { id: "s3", text: "Garantir estoque e um fornecedor reserva pra eles", icon: "boxes" },
-        { id: "s4", text: "Aumentar o anúncio aos poucos, de olho no ACOS", icon: "megaphone" },
         { id: "s5", text: "Padronizar embalagem e envio pra aguentar o volume", icon: "packageCheck" },
+        { id: "s4", text: "Aumentar o anúncio aos poucos, de olho no ACOS", icon: "megaphone" },
       ],
       explanation: {
-        correct: "Plano de quem cresce sem quebrar! Primeiro os números, depois o foco, o estoque, o anúncio e a operação.",
-        wrong: "A ordem importa: sem saber a margem você escala prejuízo, e sem estoque o anúncio vende o que você não tem.",
+        correct: "Plano de quem cresce sem quebrar! Primeiro os números, depois o foco, o estoque e a operação, e só então o anúncio acelera.",
+        wrong:
+          "A ordem importa: sem saber a margem você escala prejuízo, sem estoque o anúncio vende o que você não tem, e sem envio padronizado o volume vira atraso.",
         tip: "Cresça uns 20% a 30% por mês e ajuste antes de acelerar de novo. Escalar é repetir o que dá lucro, não vender de tudo.",
       },
     },
     {
-      id: "c-1d-6",
+      id: "c-1d-7",
       type: "multiple_choice",
-      icon: "wallet",
-      question: "Suas vendas dobraram, mas o marketplace só libera o dinheiro uns 30 dias depois da entrega. O que costuma travar primeiro?",
+      icon: "timer",
+      question:
+        "Seu campeão vende 90 unidades por mês (3 por dia) e o fornecedor leva 10 dias para entregar. Com quantas unidades ainda no estoque você faz o próximo pedido?",
       options: [
-        { id: "b", text: "O estoque do fornecedor, que não dá conta" },
-        { id: "a", text: "O caixa: você paga o estoque antes de receber as vendas" },
-        { id: "c", text: "A comissão, que sobe quando você vende mais" },
-        { id: "d", text: "O limite de anúncios ativos da conta" },
+        { id: "a", text: "Só quando acabar, para não deixar dinheiro parado" },
+        { id: "b", text: "Com 10: uma unidade para cada dia de entrega" },
+        { id: "c", text: "Com cerca de 40: 30 que vendem durante a entrega + 10 de segurança" },
+        { id: "d", text: "Com 90: sempre um mês inteiro de folga antes de pedir" },
       ],
-      correctId: "a",
+      correctId: "c",
       explanation: {
-        correct: "Exato! É o capital de giro: quanto mais você vende, mais dinheiro fica preso entre comprar o estoque e receber o repasse.",
-        wrong: "Vender mais aumenta o dinheiro “preso”: você paga o fornecedor hoje e só recebe do marketplace semanas depois. Isso é capital de giro.",
-        tip: "Antes de dobrar, calcule quanto dinheiro fica preso no ciclo (estoque + prazo do repasse). Negocie prazo com o fornecedor e só antecipe recebíveis sabendo quanto custa.",
+        correct:
+          "Esse é o ponto de pedido! 3 por dia × 10 dias = 30 unidades vendidas enquanto o pedido chega, mais uma reserva para atraso ou pico de vendas.",
+        wrong:
+          "Nos 10 dias de entrega você vende 3 × 10 = 30 unidades. Pedir com cerca de 40 cobre a espera com 10 de segurança. Esperar acabar deixa o anúncio parado, e pedir com 90 prende dinheiro à toa.",
+        tip: "Anote o ponto de pedido de cada campeão (venda por dia × prazo do fornecedor + segurança) e refaça a conta sempre que as vendas subirem: escalar muda esse número.",
       },
     },
   ],

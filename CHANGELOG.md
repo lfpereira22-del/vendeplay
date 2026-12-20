@@ -78,7 +78,24 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
   dicionário" e "Leram um capítulo".
 - `check:content` também confere os termos do Dicionário citados nas aulas.
 
-### Beta 2.0 · Sprint 3B (Fase 1 completa: Módulos 1 e 2)
+### Beta 2.0 · Sprint 3B (Fase 2 completa: Módulos 3 e 4)
+
+- **Módulo 3 · Anúncios que Vendem Sozinhos** completo: 3.1 Galeria de Fotos (id antigo `1-3`), 3.2 Títulos
+  Buscáveis e Ficha Técnica, 3.3 Descrição Escaneável e Vídeo Curto, 3.4 Variações e Kits e o Chefão
+  “Reforma Total do Anúncio Zerado” (medalha Anúncio Campeão).
+- **Módulo 4 · Dominando os Canais de Venda** completo: 4.1 Mercado Livre, 4.2 Shopee, 4.3 Vídeo Curto e
+  Afiliados, 4.4 Estratégia Multicanal (id antigo `3-4`) e o Chefão “Lançamento Multicanal” (medalha Mestre
+  dos Canais). O Desafio de Escala 1 continua no fim.
+- Desafio de Escala 1: pergunta nova de ponto de pedido no lugar da de capital de giro (repetia o Chefão
+  do M2), ordem do plano ajustada e texto do frete grátis sem valor fixo de faixa.
+- Capítulo da Fase 2 com o texto novo (sem menção a grátis/Pro enquanto o Pro está desligado).
+- Slider de preço aceita outro nome para o custo extra (ex.: “Afiliada 8%”); novos desenhos de produto
+  (luminária e tapete) e ícones (ticket, vídeo).
+- Para a Sprint 4: no spec, M3 e a aula 4.1 são grátis e da 4.2 em diante é Pro.
+- Correções do conteúdo em `docs/revisao-phase2.md`; texto completo em `docs/revisao-fase-2.md`.
+- Cache do app: `vendeplay-v35`.
+
+## Beta 2.0 · Sprint 3B (Fase 1 completa: Módulos 1 e 2)
 
 - **Módulo 1 · Produto, Demanda e Fornecedores** (novo, `src/data/ecommerce/v2/modulo-1.ts`):
   junta o rascunho do Claude com o `phase1.ts` do spec. Aulas 1.1 Produto Certo e Demanda Real,

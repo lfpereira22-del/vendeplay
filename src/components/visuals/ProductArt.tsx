@@ -95,6 +95,25 @@ export function ProductSvg({ kind }: { kind: ProductArtKind }) {
           <rect x="31" y="38" width="5" height="40" rx="2.5" fill="#fff" opacity=".7" />
         </g>
       );
+    case "lamp":
+      return (
+        <g>
+          <path d="M30 20h40l10 30H20z" fill="#FDE68A" stroke="#F59E0B" strokeWidth="3" strokeLinejoin="round" />
+          <rect x="46" y="50" width="8" height="28" rx="3" fill="#64748B" />
+          <rect x="28" y="78" width="44" height="10" rx="5" fill="#334155" />
+          <ellipse cx="50" cy="52" rx="14" ry="3" fill="#FEF3C7" opacity=".9" />
+          <rect x="34" y="26" width="5" height="18" rx="2.5" fill="#fff" opacity=".6" />
+        </g>
+      );
+    case "rug":
+      return (
+        <g>
+          <rect x="14" y="28" width="72" height="48" rx="8" fill="#FB923C" stroke="#C2410C" strokeWidth="3" />
+          <rect x="24" y="37" width="52" height="30" rx="5" fill="none" stroke="#FFEDD5" strokeWidth="3" strokeDasharray="6 4" />
+          <path d="M14 36h-6M14 46h-6M14 58h-6M14 68h-6M86 36h6M86 46h6M86 58h6M86 68h6" stroke="#C2410C" strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="50" cy="52" r="6" fill="#FFEDD5" />
+        </g>
+      );
   }
 }
 
