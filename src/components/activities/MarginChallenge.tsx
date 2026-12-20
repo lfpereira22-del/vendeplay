@@ -53,7 +53,7 @@ export function MarginChallenge({ card, onResult, locked }: ActivityProps<Margin
     const what = offer && hasKits ? `${offer.label} a ${brl(total)}` : brl(total);
     onResult({
       correct,
-      explanation: correct ? card.explanation.correct : card.explanation.wrong,
+      explanation: correct ? card.explanation.correct : verdict === "expensive" && card.expensiveFeedback ? card.expensiveFeedback : card.explanation.wrong,
       answer: correct
         ? undefined
         : verdict === "expensive"

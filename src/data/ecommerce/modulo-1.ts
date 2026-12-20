@@ -5,9 +5,9 @@ import { MODULE_1 } from "./v2/modulo-1";
 /**
  * MÓDULO 1 — Produto, Demanda e Fornecedores (Beta 2.0 · Sprint 3B)
  * ---------------------------------------------------------------
- * Aulas 1.1 a 1.3 e o Chefão "Primeira Compra" estão em ./v2/modulo-1.ts
- * (formato 2.0). A aula 1.4 é a antiga 2.5 "Negociando com Fornecedor":
- * continua com o id "2-5" para o progresso de quem já jogou valer.
+ * Aulas 1.1, 1.2, 1.3, 1.5 e o Chefão "Primeira Compra sem Enrosco" estão em
+ * ./v2/modulo-1.ts (formato 2.0). A aula 1.4 é a antiga 2.5 "Negociando com
+ * Fornecedor": continua com o id "2-5" para o progresso de quem já jogou valer.
  * Valores de taxas são EXEMPLOS didáticos.
  */
 const aulaNegociandoComFornecedor: Lesson = {
@@ -126,9 +126,10 @@ const base = fromV2Module(MODULE_1, {
   icon: "briefcase",
   cover: "/images/capa-m1.webp",
   lessons: {
-    "lesson-1-1": { id: "m1-1", subtitle: "Os 4 testes do produto iniciante", icon: "box", art: "/images/trilha-m1-1.webp" },
-    "lesson-1-2": { id: "m1-2", subtitle: "Procura, sazonalidade e compra-teste", icon: "search", art: "/images/trilha-m1-2.webp" },
+    "lesson-1-1": { id: "m1-1", subtitle: "Os 4 testes e a procura de verdade", icon: "box", art: "/images/trilha-m1-1.webp" },
+    "lesson-1-2": { id: "m1-2", subtitle: "As brechas nas avaliações do líder", icon: "search", art: "/images/trilha-m1-2.webp" },
     "lesson-1-3": { id: "m1-3", subtitle: "Onde comprar e como fugir de golpe", icon: "handshake", art: "/images/trilha-m1-3.webp" },
+    "lesson-1-5": { id: "m1-5", subtitle: "Teste com pouco e guarde reserva", icon: "boxes", art: "/images/trilha-m1-5.webp" },
     "boss-1": {
       id: "m1-boss",
       subtitle: "Monte o primeiro estoque sem arriscar o caixa",
@@ -138,14 +139,14 @@ const base = fromV2Module(MODULE_1, {
         id: "m1-compra-certeira",
         name: "Compra Certeira",
         image: "/images/medalha-compra-certeira.webp",
-        description: "Venceu o Chefão do Módulo 1: produto certo, demanda provada e fornecedor confiável",
+        description: "Venceu o Chefão do Módulo 1: produto certo, concorrente estudado, fornecedor confiável e margem validada",
         icon: "bag",
       },
     },
   },
 });
 
-/** Ordem: 1.1, 1.2, 1.3, 1.4 (antiga 2.5) e o Chefão. */
+/** Ordem: 1.1, 1.2, 1.3, 1.4 (antiga 2.5), 1.5 e o Chefão. */
 export const modulo1: Module = {
   ...base,
   lessons: [...base.lessons.slice(0, 3), aulaNegociandoComFornecedor, ...base.lessons.slice(3)],

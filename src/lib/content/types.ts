@@ -14,7 +14,7 @@ export type Tone = "primary" | "accent" | "success" | "danger" | "xp" | "neutral
 /* ----------------------------- VISUAIS ----------------------------- */
 
 /** Ilustrações de produto desenhadas em SVG (sem depender de imagem). */
-export type ProductArt = "headphone" | "bottle" | "sneaker" | "mug" | "watch";
+export type ProductArt = "headphone" | "bottle" | "sneaker" | "mug" | "watch" | "organizer" | "backpack" | "grinder" | "jar";
 
 export type PhotoStyle = "clean" | "cluttered" | "tiny";
 
@@ -304,6 +304,8 @@ export interface MarginChallengeCard extends BaseCard {
     offers?: PriceOffer[];
   };
   explanation: Explanation;
+  /** Feedback quando o preço passa do teto (sem ele, usa `explanation.wrong`). */
+  expensiveFeedback?: string;
 }
 
 export interface BossRound {

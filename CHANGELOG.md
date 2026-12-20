@@ -78,6 +78,30 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
   dicionário" e "Leram um capítulo".
 - `check:content` também confere os termos do Dicionário citados nas aulas.
 
+### Beta 2.0 · Sprint 3B (Fase 1 completa: Módulos 1 e 2)
+
+- **Módulo 1 · Produto, Demanda e Fornecedores** (novo, `src/data/ecommerce/v2/modulo-1.ts`):
+  junta o rascunho do Claude com o `phase1.ts` do spec. Aulas 1.1 Produto Certo e Demanda Real,
+  1.2 Espionando a Concorrência, 1.3 Fornecedor Confiável, 1.4 Negociando com Fornecedor
+  (antiga 2.5, id `2-5`), 1.5 Compra-Teste e Estoque Inicial e o Chefão Primeira Compra sem
+  Enrosco (medalha Compra Certeira). A trilha de quem é novo começa em `m1-1` (`firstLessonId`).
+- **Módulo 2 · Precificação Lucrativa e Finanças** (reescrito, `src/data/ecommerce/v2/modulo-2.ts`):
+  versão do spec com 4 aulas + Chefão "A Conta que Fecha no Azul". Aulas e medalha mantêm os ids
+  antigos (`1-1`, `1-2`, `2-3`, `1-boss`, `m1-primeira-venda-no-azul`); a 2.4 Caixa Separado e
+  Ponto de Equilíbrio é nova (`m2-4`). Os cartões antigos saíram; erros guardados deles somem
+  sozinhos (`engine.normalize`).
+- **Correções do spec** (ver `docs/revisao-phase1.md`): quiz do kit com 2, planilha de socorro
+  do Chefão 2, batalha da luminária (sem fonte de tomada, que exige Anatel), pedido mínimo da
+  Distribuidora Real, taxa fixa ensinada de forma genérica, respostas certas espalhadas entre
+  A, B, C e D e alternativas absurdas trocadas por erros reais de iniciante.
+- **Slider do formato 2.0** (`margin_slider`): o tradutor `fromV2Module` converte para o desafio
+  de margem do motor. Embalagem entra como custo por pedido; o aviso de taxas vira o selo
+  "Confira seu canal"; feedback próprio quando o preço passa do teto (`expensiveFeedback`).
+  O balão do Léo aceita `image`.
+- **Ilustrações novas de produto** (SVG): organizador, mochila, moedor e pote.
+- Capítulo da Fase 1 com o texto do spec. Texto completo para revisão em `docs/revisao-fase-1.md`.
+- Cache do app: `vendeplay-v34`.
+
 ### Beta 2.0 · Sprint 3A (padronização do conteúdo)
 
 - **Quizzes com 4 alternativas**: as 37 perguntas que tinham 3 opções ganharam uma 4ª

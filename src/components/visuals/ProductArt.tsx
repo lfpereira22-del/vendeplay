@@ -33,7 +33,9 @@ export function ProductSvg({ kind }: { kind: ProductArtKind }) {
           <rect x="38" y="68" width="24" height="26" rx="6" fill="#334155" />
           <rect x="28" y="24" width="44" height="52" rx="14" fill="#0F172A" />
           <rect x="33" y="29" width="34" height="42" rx="10" fill="#4F46E5" />
-          <text x="50" y="52" textAnchor="middle" fontSize="11" fontWeight="800" fill="#fff" fontFamily="system-ui">10:09</text>
+          <text x="50" y="52" textAnchor="middle" fontSize="11" fontWeight="800" fill="#fff" fontFamily="system-ui">
+            10:09
+          </text>
           <rect x="40" y="57" width="20" height="3" rx="1.5" fill="#F97316" />
           <rect x="72" y="42" width="4" height="10" rx="2" fill="#475569" />
         </g>
@@ -52,6 +54,45 @@ export function ProductSvg({ kind }: { kind: ProductArtKind }) {
           <path d="M70 40h6a12 12 0 0 1 0 24h-6" fill="none" stroke="#4F46E5" strokeWidth="7" />
           <rect x="22" y="28" width="50" height="58" rx="10" fill="#4F46E5" />
           <rect x="28" y="34" width="6" height="44" rx="3" fill="#fff" opacity=".3" />
+        </g>
+      );
+    case "organizer":
+      return (
+        <g>
+          <rect x="12" y="34" width="76" height="50" rx="8" fill="#BAE6FD" stroke="#0EA5E9" strokeWidth="3" />
+          <rect x="12" y="26" width="76" height="12" rx="5" fill="#38BDF8" />
+          <path d="M37 40v42M63 40v42" stroke="#0EA5E9" strokeWidth="3" />
+          <rect x="18" y="44" width="4" height="32" rx="2" fill="#fff" opacity=".6" />
+        </g>
+      );
+    case "backpack":
+      return (
+        <g>
+          <path d="M38 20a12 12 0 0 1 24 0" fill="none" stroke="#334155" strokeWidth="6" strokeLinecap="round" />
+          <rect x="22" y="20" width="56" height="70" rx="18" fill="#F97316" />
+          <rect x="30" y="56" width="40" height="26" rx="8" fill="#EA580C" />
+          <rect x="36" y="62" width="28" height="4" rx="2" fill="#FED7AA" />
+          <rect x="28" y="28" width="5" height="40" rx="2.5" fill="#fff" opacity=".3" />
+        </g>
+      );
+    case "grinder":
+      return (
+        <g>
+          <path d="M50 18h22" stroke="#334155" strokeWidth="5" strokeLinecap="round" />
+          <circle cx="74" cy="18" r="6" fill="#92400E" />
+          <rect x="47" y="16" width="6" height="16" rx="3" fill="#334155" />
+          <path d="M30 34h40l-4 52H34z" fill="#B45309" />
+          <rect x="28" y="30" width="44" height="8" rx="3" fill="#78350F" />
+          <rect x="36" y="44" width="5" height="34" rx="2.5" fill="#fff" opacity=".3" />
+        </g>
+      );
+    case "jar":
+      return (
+        <g>
+          <rect x="28" y="20" width="44" height="12" rx="4" fill="#16A34A" />
+          <rect x="24" y="30" width="52" height="58" rx="10" fill="#DCFCE7" stroke="#22C55E" strokeWidth="3" />
+          <rect x="30" y="56" width="40" height="26" rx="5" fill="#FDE68A" />
+          <rect x="31" y="38" width="5" height="40" rx="2.5" fill="#fff" opacity=".7" />
         </g>
       );
   }
