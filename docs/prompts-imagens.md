@@ -1,5 +1,7 @@
 # VendePlay · Prompts de imagens (lote 2)
 
+> **Imagens que ainda faltam (Beta 2.x):** veja `docs/imagens-lote-3.md`, com a lista completa e os prompts.
+
 > **Não envie este arquivo inteiro ao Nano Banana.** Ele gera uma imagem por
 > pedido: mande **um bloco cinza por vez**, na mesma conversa.
 

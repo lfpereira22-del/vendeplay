@@ -15,6 +15,7 @@ import { MODULE_4 } from "./v2/modulo-4";
 const base = fromV2Module(MODULE_4, {
   number: 4,
   icon: "globe",
+  cover: "/images/capa-m4.webp",
   lessons: {
     "lesson-4-1": { id: "m4-1", subtitle: "Termômetro verde e o botão de compra do Catálogo", icon: "trophy", art: "/images/trilha-m4-1.webp" },
     "lesson-4-2": { id: "m4-2", subtitle: "Frete grátis e cupons sem zerar a margem", icon: "ticket", art: "/images/trilha-m4-2.webp" },

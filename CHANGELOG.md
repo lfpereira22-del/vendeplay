@@ -38,6 +38,14 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
   quando os canais mudarem as regras.
 - Painel: novo número "Usaram a calculadora" (evento `tool_use`).
 
+## Beta 2.2 · 20/12/2026 (novo visual do Léo e capas)
+
+- **Imagens (lote 3):** lista completa do que falta em `docs/imagens-lote-3.md` (52 imagens, com prompts).
+  Novos espaços prontos: capas dos Módulos 3 a 7 (`capa-m3` … `capa-m7`) e rostos da Paula e da
+  Distribuidora Real no chat. Sem o arquivo, o app continua mostrando o ícone ou as iniciais.
+- **Novo visual do Léo:** foto principal nova (sem óculos) e os 4 rostos por humor (feliz, pensativo,
+  comemorando, preocupado). Capas novas dos Módulos 3, 5 e 7. Cache `vendeplay-v39`.
+
 ## Beta 2.1 · Sprint 5 (o Léo de verdade)
 
 - **Apresentação do Léo** no cadastro: dois balões contando quem ele é e o combinado ("eu explico, você
