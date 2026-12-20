@@ -20,6 +20,7 @@ export const MODULE_4: V2Module = {
     {
       id: "lesson-4-1",
       code: "4.1",
+      access: "free",
       title: "Mercado Livre: 10 Vendas e Catálogo",
       takeaway: "As 10 primeiras vendas sem atraso ligam o termômetro, e no Catálogo vence o melhor conjunto de preço, entrega e reputação.",
       xpReward: 50,

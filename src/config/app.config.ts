@@ -17,7 +17,7 @@ export const appConfig = {
    * `version` sobe a cada pacote de mudanças (ver CHANGELOG.md) e vai junto
    * nas métricas e nos feedbacks, para comparar antes e depois.
    */
-  release: { stage: "Versão Beta", version: "1.0", author: "L.F.Pereira22" },
+  release: { stage: "Versão Beta", version: "2.0", author: "L.F.Pereira22" },
   track: trackEcommerce,
 
   /**
@@ -107,6 +107,13 @@ export const appConfig = {
   },
 
   pro: {
+    /**
+     * Interruptor do Pro (Beta 2.0). Desligado = tudo liberado para todos,
+     * como no beta. Ligado = vale a matriz Grátis × Pro (ver src/lib/access.ts).
+     * Para ligar quando o pagamento existir: na Vercel, crie a variável
+     * NEXT_PUBLIC_PRO_GATING = true e publique de novo.
+     */
+    gating: process.env.NEXT_PUBLIC_PRO_GATING === "true",
     monthly: 19.9,
     yearly: 149.9,
     trialDays: 7,

@@ -7,7 +7,7 @@
  * nenhuma tela precisa saber que o conteúdo veio deste formato.
  */
 import type { IconKey } from "@/lib/icons";
-import type { BossChatCard, Callout, Card, InfoVisual, Lesson, MarginChallengeCard, Medal, Module, Phase, ProductArt, SkillTag } from "./types";
+import type { BossChatCard, Callout, Card, InfoVisual, Lesson, MarginChallengeCard, Medal, Module, Phase, ProductArt, SkillTag, ToolId } from "./types";
 
 export type { Callout as CalloutBox, SkillTag };
 
@@ -192,6 +192,8 @@ export interface V2Lesson {
   xpReward: number;
   estimatedMinutes: number;
   kind: "lesson" | "boss";
+  /** Opcional: sem valor, herda do módulo (ex.: Aula 4.1 "free" dentro do M4 "partial"). */
+  access?: "free" | "pro";
   bossConfig?: {
     startReputationPct: number;
     winReputationPct: number;
@@ -409,13 +411,14 @@ export interface V2LessonMeta {
   art?: string;
   /** Medalha do Chefão (mantém a ilustração que já existe). */
   medal?: Medal;
+  /** Ferramenta liberada ao vencer (ex.: Checklist Anti-Erro no Chefão 5). */
+  tool?: ToolId;
 }
 
 export interface V2ModuleMeta {
   number: number;
   icon: IconKey;
   cover?: string;
-  premium?: boolean;
   starter?: Module["starter"];
   /** Uma entrada por aula do módulo, pela id do formato 2.0. */
   lessons: Record<string, V2LessonMeta>;
@@ -429,7 +432,7 @@ export function fromV2Module(m: V2Module, meta: V2ModuleMeta): Module {
     subtitle: m.subtitle,
     icon: meta.icon,
     cover: meta.cover,
-    premium: meta.premium ?? false,
+    access: m.access,
     starter: meta.starter,
     lessons: m.lessons.map((l): Lesson => {
       const lm = meta.lessons[l.id];
@@ -443,6 +446,7 @@ export function fromV2Module(m: V2Module, meta: V2ModuleMeta): Module {
         icon: lm.icon,
         art: lm.art,
         kind: l.kind,
+        access: l.access,
         xpReward: l.xpReward,
         estimatedMinutes: l.estimatedMinutes,
         summary: l.takeaway,
@@ -457,6 +461,7 @@ export function fromV2Module(m: V2Module, meta: V2ModuleMeta): Module {
         reward: boss
           ? {
               medal: lm.medal ?? { id: boss.medalId, name: boss.medalTitle, description: l.takeaway, icon: "medal" },
+              tool: lm.tool,
             }
           : undefined,
         cards: l.activities.map(toCard),

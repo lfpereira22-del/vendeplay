@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { createProgressRepository, progressStamp, type ProgressRepository, type SyncStatus, type UserProgress } from "@/lib/progress";
 import * as engine from "@/lib/progress/engine";
 import { track } from "@/lib/analytics";
+import { getCard } from "@/lib/content/track";
 
 type Updater = (p: UserProgress) => UserProgress;
 
@@ -74,12 +75,13 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
 
       answer: ({ correct, cardId, lessonId, review }) =>
         update((p) => {
-          let next = engine.recordAnswer(p, correct);
+          let next = engine.recordAnswer(p, correct, getCard(cardId)?.card.skill);
           if (!correct) {
             next = engine.loseHeart(next);
             next = engine.addMistake(next, cardId, lessonId);
           }
-          if (correct && review) next = engine.gainHeart(next);
+          // Só erro de verdade revisado devolve vida (treino de reforço não vira fábrica de vidas)
+          if (correct && review && p.mistakes.some((m) => m.cardId === cardId)) next = engine.gainHeart(next);
           return next;
         }),
 

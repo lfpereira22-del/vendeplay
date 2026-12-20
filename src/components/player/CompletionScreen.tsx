@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Flame, RotateCcw, ShieldAlert, Target, Trophy, Zap } from "lucide-react";
 import { RATINGS, sendFeedback } from "@/lib/feedback";
@@ -27,6 +28,32 @@ export interface CompletionData {
   /** Ilustração da conquista (quadrada). Sem arquivo, fica o troféu/escudo. */
   art?: string;
   medal?: { name: string; description: string; icon: IconKey; image?: string; isNew: boolean };
+  /** Ferramenta liberada como prêmio (Chefão 5, Desafio Final). */
+  tool?: { name: string; subtitle: string; href: string; icon: IconKey; isNew: boolean };
+}
+
+function ToolCard({ tool }: { tool: NonNullable<CompletionData["tool"]> }) {
+  const Icon = getIcon(tool.icon);
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.7, y: 20 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      transition={{ delay: 1.3, type: "spring", stiffness: 260, damping: 16 }}
+      className="relative mt-3 flex w-full items-center gap-3 overflow-hidden rounded-3xl border-2 border-b-4 border-success-dark/30 bg-success-soft p-3.5 text-left"
+    >
+      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-b-4 border-success-dark bg-success text-white shadow">
+        <Icon size={28} strokeWidth={2.4} />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-[11px] font-black uppercase tracking-wider text-success-dark">{tool.isNew ? "Ferramenta desbloqueada!" : "Sua ferramenta"}</p>
+        <p className="text-[17px] font-black leading-tight text-ink">{tool.name}</p>
+        <p className="text-xs font-semibold text-slate-600">Fica na aba Calculadora</p>
+      </div>
+      <Link href={tool.href} className="shrink-0 rounded-xl bg-white px-3 py-2 text-sm font-black text-success-dark shadow-sm ring-1 ring-success/30">
+        Abrir
+      </Link>
+    </motion.div>
+  );
 }
 
 function MedalCard({ medal }: { medal: NonNullable<CompletionData["medal"]> }) {
@@ -65,9 +92,7 @@ function MedalCard({ medal }: { medal: NonNullable<CompletionData["medal"]> }) {
         />
       </motion.span>
       <div className="relative min-w-0">
-        <p className="text-[11px] font-black uppercase tracking-wider text-xp-dark">
-          {medal.isNew ? "Medalha desbloqueada!" : "Medalha conquistada"}
-        </p>
+        <p className="text-[11px] font-black uppercase tracking-wider text-xp-dark">{medal.isNew ? "Medalha desbloqueada!" : "Medalha conquistada"}</p>
         <p className="text-[17px] font-black leading-tight text-ink">{medal.name}</p>
         <p className="text-xs font-semibold text-slate-600">{medal.description}</p>
       </div>
@@ -89,7 +114,11 @@ function QuickRating({ context }: { context: string }) {
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2 }} className="mt-4 w-full">
       <AnimatePresence mode="wait" initial={false}>
         {sent === null ? (
-          <motion.div key="ask" exit={{ opacity: 0, y: -6 }} className="flex items-center justify-between gap-2 rounded-3xl border border-line bg-white py-2 pl-4 pr-2">
+          <motion.div
+            key="ask"
+            exit={{ opacity: 0, y: -6 }}
+            className="flex items-center justify-between gap-2 rounded-3xl border border-line bg-white py-2 pl-4 pr-2"
+          >
             <p className="whitespace-nowrap text-sm font-extrabold text-slate-600">O que achou?</p>
             <div className="flex gap-0.5" role="group" aria-label="Avalie esta lição">
               {RATINGS.map((r) => (
@@ -107,10 +136,13 @@ function QuickRating({ context }: { context: string }) {
             </div>
           </motion.div>
         ) : (
-          <motion.div key="thanks" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="flex items-center justify-between gap-2 rounded-3xl border border-success/30 bg-success-soft px-4 py-2.5">
-            <p className="text-sm font-extrabold text-success-dark">
-              {RATINGS.find((r) => r.value === sent)?.emoji} Valeu pela nota!
-            </p>
+          <motion.div
+            key="thanks"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="flex items-center justify-between gap-2 rounded-3xl border border-success/30 bg-success-soft px-4 py-2.5"
+          >
+            <p className="text-sm font-extrabold text-success-dark">{RATINGS.find((r) => r.value === sent)?.emoji} Valeu pela nota!</p>
             <button
               type="button"
               onClick={() => openFeedback({ context, ratingSent: true })}
@@ -146,8 +178,24 @@ export function CompletionScreen({
   }, []);
   const stats = [
     { label: "XP ganho", value: data.xp, suffix: "", prefix: "+", icon: Zap, cls: "bg-xp-dark border-xp-dark", text: "text-xp-dark" },
-    { label: "Precisão", value: Math.round(data.accuracy * 100), suffix: "%", prefix: "", icon: Target, cls: "bg-success-dark border-success-dark", text: "text-success-dark" },
-    { label: "Ofensiva", value: data.streak, suffix: data.streak === 1 ? " dia" : " dias", prefix: "", icon: Flame, cls: "bg-accent-dark border-accent-dark", text: "text-accent-dark" },
+    {
+      label: "Precisão",
+      value: Math.round(data.accuracy * 100),
+      suffix: "%",
+      prefix: "",
+      icon: Target,
+      cls: "bg-success-dark border-success-dark",
+      text: "text-success-dark",
+    },
+    {
+      label: "Ofensiva",
+      value: data.streak,
+      suffix: data.streak === 1 ? " dia" : " dias",
+      prefix: "",
+      icon: Flame,
+      cls: "bg-accent-dark border-accent-dark",
+      text: "text-accent-dark",
+    },
   ];
 
   return (
@@ -219,6 +267,7 @@ export function CompletionScreen({
         )}
 
         {passed && data.medal && <MedalCard medal={data.medal} />}
+        {passed && data.tool && <ToolCard tool={data.tool} />}
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}

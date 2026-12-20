@@ -5,6 +5,7 @@ import { Crown, Heart, Infinity as InfinityIcon, RotateCcw, X } from "lucide-rea
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { appConfig } from "@/config/app.config";
+import { TOOLS } from "@/lib/tools/registry";
 import { track } from "@/lib/analytics";
 import { playSfx } from "@/lib/sound";
 import type { BossConfig, Card, Lesson } from "@/lib/content/types";
@@ -122,6 +123,7 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
       if (!lesson) return;
       const passed = bossCfg ? rep >= bossCfg.passReputation : true;
       const medal = passed && lesson.reward ? { ...lesson.reward.medal, isNew: !progress.completedLessons[lesson.id] } : undefined;
+      const tool = passed && lesson.reward?.tool ? { ...TOOLS[lesson.reward.tool], isNew: !progress.completedLessons[lesson.id] } : undefined;
       const xp = passed ? engine.calcLessonXp(finalScore.correct, finalScore.total, lesson.xpReward) : finalScore.correct * appConfig.game.xpPerCorrect;
       actions.completeLesson({ lessonId: lesson.id, xp, accuracy, passed });
       track("lesson_complete", {
@@ -141,6 +143,7 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
         passed,
         boss: bossCfg ? { reputation: rep } : undefined,
         medal,
+        tool,
         art: lesson.kind === "boss" ? (passed ? appConfig.art.bossWin : appConfig.art.bossFail) : appConfig.art.lessonComplete,
       });
     },

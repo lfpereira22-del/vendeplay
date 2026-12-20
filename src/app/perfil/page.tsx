@@ -32,6 +32,7 @@ import { BottomNav } from "@/components/layout/BottomNav";
 import { RequireOnboarding } from "@/components/layout/RequireOnboarding";
 import { TopBar } from "@/components/layout/TopBar";
 import { usePaywall } from "@/components/paywall/PaywallProvider";
+import { ToolsStrip } from "@/components/tools/ToolsStrip";
 import { useProgress } from "@/components/providers/ProgressProvider";
 import { useSound } from "@/components/providers/SoundProvider";
 import { ArtImage } from "@/components/ui/ArtImage";
@@ -178,6 +179,8 @@ function Profile() {
         })}
       </div>
 
+      <ToolsStrip className="mt-7" />
+
       <h3 className="mb-3 mt-7 px-1 text-xs font-black uppercase tracking-wider text-muted">Som</h3>
       <SoundCard />
 
@@ -194,9 +197,9 @@ function Profile() {
           )}
         </span>
         <span className="flex-1">
-          <span className="block font-black text-ink">Revisar meus erros</span>
+          <span className="block font-black text-ink">Revisar e treinar</span>
           <span className="block text-sm font-semibold text-muted">
-            {progress.mistakes.length > 0 ? "Cada acerto na revisão devolve 1 vida" : "Nenhum erro na fila. Mandou bem!"}
+            {progress.mistakes.length > 0 ? "Seus erros e a Revisão Inteligente" : "Nenhum erro na fila. Treine seus pontos fracos!"}
           </span>
         </span>
         <ChevronRight size={20} strokeWidth={3} className="text-muted" />
@@ -230,7 +233,7 @@ function Profile() {
         </span>
         <span className="flex-1">
           <span className="block font-black">{progress.pro.waitlist ? "Você está na lista VIP do Pro" : `Conheça o ${appConfig.name} Pro`}</span>
-          <span className="block text-sm font-semibold text-white/80">Fases avançadas + vidas ilimitadas</span>
+          <span className="block text-sm font-semibold text-white/80">Fases 3 e 4, vidas ilimitadas e ferramentas</span>
         </span>
       </button>
 

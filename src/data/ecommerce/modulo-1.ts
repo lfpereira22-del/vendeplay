@@ -44,6 +44,7 @@ const aulaNegociandoComFornecedor: Lesson = {
     {
       id: "c-2-5-2",
       type: "multiple_choice",
+      skill: "gestao",
       icon: "handshake",
       question: "Qual argumento dá mais força na hora de pedir desconto ao fornecedor?",
       options: [
@@ -61,6 +62,7 @@ const aulaNegociandoComFornecedor: Lesson = {
     {
       id: "c-2-5-3",
       type: "margin_challenge",
+      skill: "precificacao",
       icon: "sliders",
       question: "Com o desconto, a garrafa passou a custar R$ 27. Ache um preço com pelo menos 20% de margem sem passar o rival.",
       product: { name: "Garrafa Térmica", art: "bottle" },
@@ -76,6 +78,7 @@ const aulaNegociandoComFornecedor: Lesson = {
     {
       id: "c-2-5-4",
       type: "visual_battle",
+      skill: "precificacao",
       icon: "scale",
       question: "Duas propostas para a sua loja, que vende 100 garrafas por mês. Qual é melhor?",
       a: {
@@ -105,6 +108,7 @@ const aulaNegociandoComFornecedor: Lesson = {
     {
       id: "c-2-5-5",
       type: "order_steps",
+      skill: "gestao",
       icon: "listOrdered",
       instruction: "Monte a ordem de uma boa negociação com fornecedor:",
       steps: [

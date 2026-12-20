@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Calculator, Check, Crown, Infinity as InfinityIcon, LockOpen, PartyPopper, Pencil, Sparkles, X } from "lucide-react";
+import { Check, Crown, Infinity as InfinityIcon, LockOpen, PartyPopper, Pencil, Sparkles, Wrench, X } from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { appConfig } from "@/config/app.config";
 import { brl } from "@/lib/game/pricing";
@@ -25,11 +25,14 @@ export function usePaywall() {
 }
 
 const BENEFITS = [
-  { icon: LockOpen, title: "Todos os módulos liberados", text: "Ads, kits, curva ABC, live commerce e mais", cls: "bg-primary" },
+  { icon: LockOpen, title: "A trilha inteira liberada", text: "Módulo 4 completo e as Fases 3 e 4: operação, Ads, curva ABC, DRE e escala", cls: "bg-primary" },
   { icon: InfinityIcon, title: "Vidas ilimitadas", text: "Erre à vontade, aprenda no seu ritmo", cls: "bg-danger" },
-  { icon: Calculator, title: "Calculadoras extras", text: "Margem, frete, kits e preço por marketplace", cls: "bg-success" },
-  { icon: Sparkles, title: "Revisão inteligente", text: "Treinos focados nos seus pontos fracos", cls: "bg-xp" },
+  { icon: Sparkles, title: "Revisão Inteligente", text: "Treinos focados nos seus pontos fracos", cls: "bg-xp" },
+  { icon: Wrench, title: "Ferramentas de prêmio", text: "Checklist Anti-Erro de expedição e Simulador de DRE & Escala", cls: "bg-success" },
 ];
+
+/** O que continua grátis (mostrado embaixo dos benefícios). */
+const FREE_NOTE = "Grátis pra sempre: Fases 0 e 1, Módulo 3, a Aula 4.1 de degustação, o Dicionário e a Calculadora de Preço.";
 
 export function PaywallProvider({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -173,7 +176,9 @@ export function PaywallProvider({ children }: { children: React.ReactNode }) {
                       ))}
                     </ul>
 
-                    <div className="mt-6 space-y-2.5">
+                    <p className="mt-4 rounded-2xl bg-slate-50 p-3 text-xs font-semibold leading-snug text-muted">{FREE_NOTE}</p>
+
+                    <div className="mt-5 space-y-2.5">
                       {(
                         [
                           { id: "yearly", label: "Anual", price: `${brl(yearly / 12)}/mês`, sub: `${brl(yearly)} por ano`, tag: `-${savings}%` },

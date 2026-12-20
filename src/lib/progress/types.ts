@@ -1,3 +1,5 @@
+import type { SkillTag } from "@/lib/content/types";
+
 export interface LessonRecord {
   completedAt: string;
   bestAccuracy: number;
@@ -36,4 +38,16 @@ export interface UserProgress {
   /** Capítulos de abertura já lidos: id da fase → quando (ISO). Opcional: progresso antigo não tem. */
   chapters?: Record<string, string>;
   stats: { answered: number; correct: number };
+  /**
+   * Acertos e erros por habilidade (Revisão Inteligente). Opcional: progresso
+   * antigo não tem, e a revisão usa os erros pendentes como ponto de partida.
+   */
+  skills?: Partial<Record<SkillTag, SkillStat>>;
+}
+
+export interface SkillStat {
+  right: number;
+  wrong: number;
+  /** Último erro (ISO). */
+  lastErrorAt?: string;
 }

@@ -44,6 +44,7 @@ export const desafioEscala1: Lesson = {
     {
       id: "c-1d-2",
       type: "margin_challenge",
+      skill: "precificacao",
       icon: "sliders",
       question:
         "Garrafa térmica: custo R$ 32 + R$ 2 de embalagem. Nessa faixa de preço o frete grátis é por sua conta: R$ 18 por pedido. Comissão 16%, imposto 6% e 8% de anúncio (ACOS). O líder vende a R$ 99,90. Ache um preço com pelo menos 15% de margem sem passar dele:",
@@ -62,6 +63,7 @@ export const desafioEscala1: Lesson = {
     {
       id: "c-1d-3",
       type: "multiple_choice",
+      skill: "logistica",
       icon: "alert",
       question:
         "Você vende 100 fones por mês e lucra R$ 12 em cada. 8% dos pedidos voltam, e cada devolução custa R$ 25 (frete de volta e embalagem perdida). Quanto as devoluções custam por mês?",
@@ -81,6 +83,7 @@ export const desafioEscala1: Lesson = {
     {
       id: "c-1d-4",
       type: "multiple_choice",
+      skill: "ads",
       icon: "megaphone",
       question: "Sua margem antes do anúncio é de 20%. Você tem 3 campanhas: A com ACOS de 8%, B com 15% e C com 26%. Como escalar o investimento?",
       options: [
@@ -99,6 +102,7 @@ export const desafioEscala1: Lesson = {
     {
       id: "c-1d-5",
       type: "order_steps",
+      skill: "gestao",
       icon: "listOrdered",
       instruction: "Monte o plano pra sair de 10 para 100 pedidos por mês sem quebrar:",
       steps: [
@@ -118,6 +122,7 @@ export const desafioEscala1: Lesson = {
     {
       id: "c-1d-7",
       type: "multiple_choice",
+      skill: "logistica",
       icon: "timer",
       question:
         "Seu campeão vende 90 unidades por mês (3 por dia) e o fornecedor leva 10 dias para entregar. Com quantas unidades ainda no estoque você faz o próximo pedido?",
@@ -174,6 +179,7 @@ export const desafioEscala2: Lesson = {
     {
       id: "c-2d-7",
       type: "xray",
+      skill: "logistica",
       icon: "search",
       scenario: "dashboard",
       prompt: "Raio-X dos 300 pedidos por mês: sua operação perde tempo todo dia! Toque nos 3 gargalos que precisam ser resolvidos agora.",
@@ -226,6 +232,7 @@ export const desafioEscala2: Lesson = {
     {
       id: "c-2d-3",
       type: "margin_challenge",
+      skill: "precificacao",
       icon: "gift",
       question:
         "Campanha de fim de ano: o marketplace só aceita até R$ 27,90 por caneca. A caneca custa R$ 12; comissão 14%, imposto 6%, anúncio 10% (ACOS) e R$ 6 de taxa fixa por pedido. Meta: 15% de margem. Monte a oferta que entra na campanha sem quebrar:",
@@ -255,6 +262,7 @@ export const desafioEscala2: Lesson = {
     {
       id: "c-2d-4",
       type: "multiple_choice",
+      skill: "gestao",
       icon: "handshake",
       question:
         "Você vai fazer um pedido de R$ 20 mil no fornecedor e o marketplace te paga uns 30 dias depois da venda. Qual condição protege mais seu caixa?",
@@ -275,6 +283,7 @@ export const desafioEscala2: Lesson = {
     {
       id: "c-2d-5",
       type: "multiple_choice",
+      skill: "atendimento",
       icon: "messages",
       question: "Com 300 pedidos por mês, as perguntas no chat triplicaram e a nota da loja começou a cair. Qual é a melhor jogada?",
       options: [
@@ -293,6 +302,7 @@ export const desafioEscala2: Lesson = {
     {
       id: "c-2d-8",
       type: "order_steps",
+      skill: "gestao",
       icon: "listOrdered",
       instruction: "Monte o plano pra preparar a operação e sair de 300 para 600 pedidos por mês:",
       steps: [
@@ -334,6 +344,7 @@ export const desafioEscala3: Lesson = {
       description: "Venceu o Desafio Escala 3: a operação de 1.000 pedidos por mês",
       icon: "crown",
     },
+    tool: "dre-simulator",
   },
   summary: "Mil pedidos por mês pedem gente, processo e ferramenta, e cada decisão é tomada olhando o lucro total, não só a porcentagem.",
   cards: [
@@ -345,12 +356,13 @@ export const desafioEscala3: Lesson = {
       title: "Mil pedidos por mês: agora é empresa",
       message:
         "Nesse volume, você não dá conta de tudo sozinho. As decisões são de **equipe, canal, estoque no Full, riscos da empresa e ferramenta**. Cada resposta traz uma dica pra escalar sem perder o controle.",
-      highlight: "**Prêmio:** +180 XP + Medalha “Escala Nível 3”",
+      highlight: "**Prêmio:** +180 XP, Medalha “Escala Nível 3” e o Simulador de DRE & Escala",
       cta: "Bora!",
     },
     {
       id: "c-3d-2",
       type: "multiple_choice",
+      skill: "logistica",
       icon: "clock",
       question:
         "São uns 1.000 pedidos por mês, perto de 45 por dia útil. Se cada pedido leva 6 minutos pra separar e embalar, quanto tempo vai por dia só na expedição?",
@@ -370,6 +382,7 @@ export const desafioEscala3: Lesson = {
     {
       id: "c-3d-3",
       type: "multiple_choice",
+      skill: "gestao",
       icon: "chart",
       question: "Seu ERP mostra o mês por canal. Qual canal deu mais lucro no total?",
       visual: {
@@ -397,6 +410,7 @@ export const desafioEscala3: Lesson = {
     {
       id: "c-3d-4",
       type: "multiple_choice",
+      skill: "logistica",
       icon: "boxes",
       question: "Black Friday: no último novembro o campeão vendeu 300 unidades, e você espera crescer 50%. Você tem 1.500 em estoque. Quanto mandar pro Full?",
       options: [
@@ -415,6 +429,7 @@ export const desafioEscala3: Lesson = {
     {
       id: "c-3d-7",
       type: "xray",
+      skill: "gestao",
       icon: "search",
       scenario: "dashboard",
       prompt: "Raio-X da empresa de 1.000 pedidos por mês: o faturamento vai bem, mas há 3 riscos escondidos que podem derrubar tudo. Toque neles!",
@@ -467,6 +482,7 @@ export const desafioEscala3: Lesson = {
     {
       id: "c-3d-6",
       type: "multiple_choice",
+      skill: "gestao",
       icon: "layers",
       question:
         "Sem ERP, 2% dos 1.000 pedidos viram cancelamento por venda sem estoque, e cada um custa uns R$ 25. Você ainda gasta 20 horas por mês atualizando estoque na mão, e sua hora vale R$ 15. Um ERP custa R$ 400 por mês. Ele se paga?",
@@ -485,7 +501,7 @@ export const desafioEscala3: Lesson = {
         callout: {
           type: "takeaway",
           title: "Trilha concluída!",
-          body: "Você completou a trilha do VendePlay. Use o **Dicionário** e a **Calculadora** no dia a dia da sua loja. Boas vendas no azul!",
+          body: "Você completou a trilha do VendePlay e desbloqueou o **Simulador de DRE & Escala**. Use o **Dicionário**, a **Calculadora**, o **Checklist Anti-Erro** e o **Simulador** no dia a dia da sua loja. Boas vendas no azul!",
         },
       },
     },

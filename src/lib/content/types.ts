@@ -405,8 +405,10 @@ export interface Lesson {
   estimatedMinutes?: number;
   /** Só no Chefão: reputação compartilhada por todas as decisões da lição. */
   boss?: BossConfig;
-  /** Medalha conquistada ao concluir a lição. */
-  reward?: { medal: Medal };
+  /** Sem valor, herda do módulo ("free" → grátis; "partial"/"pro" → Pro). Ex.: Aula 4.1 grátis dentro do M4. */
+  access?: "free" | "pro";
+  /** Medalha conquistada ao concluir a lição e, se houver, a ferramenta que ela libera. */
+  reward?: { medal: Medal; tool?: ToolId };
   /** Resumo em 1 frase mostrado na tela de conclusão. */
   summary: string;
   cards: Card[];
@@ -437,7 +439,12 @@ export interface Module {
   icon: IconKey;
   /** Capinha do cartão do módulo na trilha (quadrada, fundo roxo, 256px). */
   cover?: string;
-  premium: boolean;
+  /**
+   * Plano (Beta 2.0): "free" = grátis; "partial" = só as aulas com `access: "free"`
+   * são grátis (degustação); "pro" = só no Pro. Só vale com o interruptor
+   * `appConfig.pro.gating` ligado (ver src/lib/access.ts).
+   */
+  access: "free" | "partial" | "pro";
   /**
    * Módulo de base (ex.: Módulo 0). Obrigatório só para os níveis listados;
    * para os outros aparece recolhido como "opcional".
@@ -524,11 +531,39 @@ export interface Track {
   /** Fases na ordem da trilha. Módulos fora de qualquer fase aparecem no fim. */
   phases?: Phase[];
   modules: Module[];
+  /** Ferramentas práticas liberadas como prêmio (Checklist e Simulador de DRE). */
+  tools?: TrackTools;
   /** Dicionário do Vendedor. */
   glossary?: {
     categories: { id: GlossaryCategory | "todos"; label: string }[];
     terms: GlossaryTerm[];
     /** Aulas atuais em que cada termo aparece (além dos selos "Traduzindo", que contam sozinhos). */
     seenIn?: Record<string, string[]>;
+  };
+}
+
+/* --------------------------- FERRAMENTAS --------------------------- */
+
+/** Ferramentas práticas liberadas como prêmio (Chefão 5 e Desafio Final). */
+export type ToolId = "checklist-expedicao" | "dre-simulator";
+
+export interface ChecklistItem {
+  id: string;
+  category: string;
+  title: string;
+  detail: string;
+}
+
+export interface TrackTools {
+  checklist?: {
+    title: string;
+    subtitle: string;
+    categories: { id: string; label: string }[];
+    items: ChecklistItem[];
+  };
+  dre?: {
+    title: string;
+    subtitle: string;
+    presets: import("@/lib/tools/dre").DREInput[];
   };
 }

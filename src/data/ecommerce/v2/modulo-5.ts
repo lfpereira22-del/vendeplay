@@ -470,7 +470,7 @@ export const MODULE_5: V2Module = {
       id: "boss-5",
       code: "Chefão",
       title: "Expedição Relâmpago às 13h",
-      takeaway: "Você blindou a bancada, salvou a coleta sob pressão, evitou cubagem errada e conquistou a medalha Expedição Ninja!",
+      takeaway: "Você blindou a bancada, salvou a coleta sob pressão, evitou cubagem errada e conquistou a medalha Expedição Ninja e o Checklist Anti-Erro!",
       xpReward: 150,
       estimatedMinutes: 5,
       kind: "boss",
@@ -491,11 +491,11 @@ export const MODULE_5: V2Module = {
           headline: "São 13h10 e a coleta encosta no portão às 14h!",
           paragraphs: [
             "Hoje entrou o dobro de pedidos! Você precisa limpar 3 falhas na bancada, resolver um problema de embalagem com a equipe, escolher o lote certo pro Full e fechar a expedição sem nenhum atraso.",
-            "Chegue a 70% para ganhar a medalha Expedição Ninja!",
+            "Chegue a 70% para ganhar a medalha Expedição Ninja e desbloquear o **Checklist Anti-Erro de Expedição**!",
           ],
           callout: {
             type: "shortcut",
-            body: "Teste da sacudida, etiqueta plana e conferência de SKU em todo pacote: são os 3 hábitos que salvam a coleta.",
+            body: "Teste da sacudida, etiqueta plana e conferência de SKU em todo pacote: são os 3 hábitos que salvam a coleta. O Checklist Anti-Erro fica salvo para você (ou sua equipe) usar todo dia na bancada.",
           },
         },
         {
@@ -625,7 +625,7 @@ export const MODULE_5: V2Module = {
           callout: {
             type: "takeaway",
             title: "Módulo 5 Concluído!",
-            body: "Você conquistou a medalha Expedição Ninja! Agora partiu blindar sua reputação e dominar crises reais no Módulo 6.",
+            body: "Você conquistou a medalha Expedição Ninja e desbloqueou o Checklist Anti-Erro, que fica na aba Calculadora. Agora partiu blindar sua reputação e dominar crises reais no Módulo 6.",
           },
         },
       ],

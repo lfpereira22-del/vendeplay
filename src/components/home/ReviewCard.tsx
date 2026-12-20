@@ -3,13 +3,15 @@
 import { motion } from "framer-motion";
 import { ChevronRight, Heart, RotateCcw } from "lucide-react";
 import Link from "next/link";
+import { weakestSkill } from "@/lib/review";
 import { useProgress } from "@/components/providers/ProgressProvider";
 
 /** Atalho para a revisão na Trilha: só aparece quando há erros na fila. */
 export function ReviewCard() {
   const { progress } = useProgress();
   const n = progress?.mistakes.length ?? 0;
-  if (!n) return null;
+  if (!n || !progress) return null;
+  const weak = weakestSkill(progress);
   return (
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mx-4 mt-3">
       <Link
@@ -26,6 +28,7 @@ export function ReviewCard() {
           <span className="flex items-center gap-1 text-xs font-bold text-danger-dark">
             <Heart size={12} strokeWidth={3} className="fill-danger text-danger" /> Cada acerto devolve 1 vida
           </span>
+          {weak && <span className="block truncate text-xs font-bold text-muted">Ponto fraco: {weak.label}</span>}
         </span>
         <ChevronRight size={22} strokeWidth={3} className="text-danger" />
       </Link>
