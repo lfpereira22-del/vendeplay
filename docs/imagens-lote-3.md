@@ -38,7 +38,7 @@ I will ask you for several illustrations for an app. All of them must match the 
 
 ## Checklist
 
-**Lote 1 · Léo:** ☐ leo-feliz · ☐ leo-pensativo · ☐ leo-comemorando · ☐ leo-preocupado
+**Lote 1 · Léo:** ☑ leo-feliz · ☑ leo-pensativo · ☑ leo-comemorando · ☑ leo-preocupado (e o `leo.webp` principal, novo visual)
 
 **Lote 2 · Capas:** ☐ capa-m1 · ☑ capa-m3 · ☐ capa-m4 · ☑ capa-m5 · ☐ capa-m6 · ☑ capa-m7
 

@@ -30,6 +30,8 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 - **Imagens (lote 3):** lista completa do que falta em `docs/imagens-lote-3.md` (52 imagens, com prompts).
   Novos espaços prontos: capas dos Módulos 3 a 7 (`capa-m3` … `capa-m7`) e rostos da Paula e da
   Distribuidora Real no chat. Sem o arquivo, o app continua mostrando o ícone ou as iniciais.
+- **Novo visual do Léo:** foto principal nova (sem óculos) e os 4 rostos por humor (feliz, pensativo,
+  comemorando, preocupado). Capas novas dos Módulos 3, 5 e 7. Cache `vendeplay-v39`.
 - **Calculadora de Preço** (`/calculadora`, aba "Calcular" no menu de baixo): a pessoa informa
   custo do produto, embalagem, outros custos e imposto (MEI, Simples 4%, 6% ou outro), escolhe
   os canais (Mercado Livre Clássico e Premium, Shopee, TikTok Shop, Amazon, Magalu, loja própria,
