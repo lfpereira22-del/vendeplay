@@ -1,27 +1,39 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CircleCheck, CircleX, Rocket, Zap } from "lucide-react";
+import { Check, Rocket, X, Zap } from "lucide-react";
 import { useMemo } from "react";
 import { appConfig } from "@/config/app.config";
+import { feedbackTitle, splitOpener, type FeedbackContext } from "@/lib/mentor";
 import { cn } from "@/lib/tones";
+import { MentorAvatar } from "@/components/ui/MentorAvatar";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
 import { CalloutBox } from "@/components/ui/CalloutBox";
 import type { ActivityResult } from "@/components/activities";
 
-const RIGHT = ["Mandou bem!", "Isso aí!", "Show de bola!", "Na mosca!", "Arrasou!"];
-const WRONG = ["Quase lá!", "Opa, não foi dessa vez", "Errar faz parte!", "Bora ajustar isso"];
-
-export function FeedbackSheet({ result, onContinue, showXp = true }: { result: ActivityResult | null; onContinue: () => void; showXp?: boolean }) {
-  // Se a explicação já abre com uma exclamação curta ("Na mosca!", "Opa, inverteu um passo!"),
-  // ela vira o título — evita repetir "Na mosca! ... Na mosca!".
-  const { title, body } = useMemo(() => {
-    if (!result) return { title: "", body: "" };
-    const m = result.explanation.match(/^([^.!?:\n]{2,32}!)\s+([\s\S]+)$/);
-    if (m) return { title: m[1], body: m[2] };
-    const list = result.correct ? RIGHT : WRONG;
-    return { title: list[Math.floor(Math.random() * list.length)], body: result.explanation };
+export function FeedbackSheet({
+  result,
+  onContinue,
+  showXp = true,
+  context,
+}: {
+  result: ActivityResult | null;
+  onContinue: () => void;
+  showXp?: boolean;
+  /** Momento da resposta (sequência, revanche, Chefão): escolhe a fala do mentor. */
+  context?: Omit<FeedbackContext, "correct">;
+}) {
+  // Título = fala do mentor. Se a explicação abre com uma exclamação especial
+  // ("Jogada de mestre!"), ela vira o título; as genéricas ("Exato!") saem do texto.
+  const { title, body, mood } = useMemo(() => {
+    if (!result) return { title: "", body: "", mood: undefined };
+    const ctx: FeedbackContext = { streak: 0, wrongStreak: 0, afterMiss: false, revenge: false, boss: false, ...context, correct: result.correct };
+    const { opener, generic, body } = splitOpener(result.explanation);
+    const said = feedbackTitle(ctx);
+    if (opener && !generic) return { title: opener, body, mood: said.mood };
+    return { title: said.title, body: opener ? body : result.explanation, mood: said.mood };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [result]);
 
   const ok = result?.correct;
@@ -40,9 +52,18 @@ export function FeedbackSheet({ result, onContinue, showXp = true }: { result: A
               initial={{ scale: 0, rotate: -40 }}
               animate={{ scale: 1, rotate: 0 }}
               transition={{ type: "spring", stiffness: 500, damping: 16, delay: 0.05 }}
-              className={cn("flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white shadow-sm", ok ? "text-success" : "text-danger")}
+              className="relative shrink-0"
             >
-              {ok ? <CircleCheck size={30} strokeWidth={2.6} /> : <CircleX size={30} strokeWidth={2.6} />}
+              <MentorAvatar size={52} mood={mood} className="shadow-sm" />
+              <span
+                className={cn(
+                  "absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white text-white",
+                  ok ? "bg-success" : "bg-danger",
+                )}
+                aria-label={ok ? "Resposta certa" : "Resposta errada"}
+              >
+                {ok ? <Check size={14} strokeWidth={3.5} /> : <X size={14} strokeWidth={3.5} />}
+              </span>
             </motion.span>
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">

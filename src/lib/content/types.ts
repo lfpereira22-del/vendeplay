@@ -518,7 +518,15 @@ export interface Track {
   appName: string;
   niche: string;
   /** `avatar`: foto em /public/images (opcional; sem ela usa o avatar em SVG). */
-  mentor: { name: string; role: string; avatar?: string };
+  mentor: {
+    name: string;
+    role: string;
+    avatar?: string;
+    /** Rostos por humor (mesmo personagem). Arquivo faltando = usa o `avatar`. */
+    moods?: Partial<Record<MentorMood, string>>;
+    /** Falas variadas do mentor (apresentação, reações, saudações, conversa). */
+    voice?: MentorVoice;
+  };
   onboarding: {
     /** Ilustração da primeira tela de boas-vindas (16:9, com variante -800). */
     welcomeImage?: string;
@@ -565,5 +573,80 @@ export interface TrackTools {
     title: string;
     subtitle: string;
     presets: import("@/lib/tools/dre").DREInput[];
+  };
+}
+
+/* --------------------------- MENTOR (VOZ) --------------------------- */
+
+export type MentorMood = "feliz" | "pensativo" | "comemorando" | "preocupado";
+
+/**
+ * Bancos de falas do mentor. O app sorteia evitando repetir as últimas.
+ * Marcadores: {n} número (sequência, dias), {xp} XP que falta, {aula} nome da aula,
+ * {habilidade} ponto fraco. Use **negrito** para destacar.
+ */
+export interface MentorVoice {
+  /** Balões da apresentação no cadastro (antes da 1ª pergunta). */
+  intro: string[];
+  /** Cartão "Conheça o mentor" (Perfil) e resposta do "Quem é você?". */
+  bio: string[];
+  /** Títulos do feedback de cada resposta. */
+  feedback: {
+    right: string[];
+    /** 3 ou mais acertos seguidos ({n}). */
+    streak: string[];
+    /** Acertou logo depois de errar. */
+    bounceBack: string[];
+    /** Acerto na revisão de um card que tinha errado. */
+    revenge: string[];
+    /** Acerto no Chefão. */
+    bossRight: string[];
+    wrong: string[];
+    /** Segundo erro seguido: tom calmo. */
+    wrongAgain: string[];
+    /** Erro no Chefão. */
+    bossWrong: string[];
+  };
+  /** Aberturas genéricas das explicações que viram o título do banco (ex.: "Exato!"). */
+  genericOpeners: string[];
+  /** Balão na Trilha, conforme o momento. */
+  greet: {
+    firstTime: string[];
+    morning: string[];
+    afternoon: string[];
+    night: string[];
+    comeback: string[];
+    streak: string[];
+    goalLeft: string[];
+    goalDone: string[];
+    bossAhead: string[];
+    noHearts: string[];
+  };
+  /** Plaquinha do mentor no mapa de cada módulo (curta, 1 a 3 palavras). */
+  map: {
+    /** Módulo em andamento. */
+    cheer: string[];
+    /** Módulo concluído. */
+    done: string[];
+    /** Módulo ainda não começado. */
+    ahead: string[];
+  };
+  /** Reação na tela de conclusão. */
+  finish: {
+    perfect: string[];
+    good: string[];
+    low: string[];
+    bossWin: string[];
+    bossFail: string[];
+    challenge: string[];
+  };
+  /** Conversa (toque no rosto do mentor). */
+  chat: {
+    hello: string[];
+    motivation: string[];
+    tipIntro: string[];
+    nextLesson: string[];
+    weakSkill: string[];
+    allDone: string[];
   };
 }

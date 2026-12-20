@@ -2,12 +2,22 @@
 
 import { useState } from "react";
 import { appConfig } from "@/config/app.config";
+import type { MentorMood } from "@/lib/content/types";
 import { cn } from "@/lib/tones";
 
-/** Avatar do mentor: foto da trilha (track.mentor.avatar) com o SVG como reserva. */
-export function MentorAvatar({ size = 48, className }: { size?: number; className?: string }) {
-  const src = appConfig.track.mentor.avatar;
+/** Rostos de humor que ainda não existem (não tenta baixar de novo nesta visita). */
+const MISSING = new Set<string>();
+
+/**
+ * Avatar do mentor: rosto do humor pedido (track.mentor.moods), senão a foto
+ * padrão (track.mentor.avatar), senão o SVG.
+ */
+export function MentorAvatar({ size = 48, className, mood }: { size?: number; className?: string; mood?: MentorMood }) {
+  const { avatar, moods } = appConfig.track.mentor;
+  const moodSrc = mood ? moods?.[mood] : undefined;
+  const [, rerender] = useState(0);
   const [failed, setFailed] = useState(false);
+  const src = moodSrc && !MISSING.has(moodSrc) ? moodSrc : avatar;
   if (src && !failed) {
     return (
       <span
@@ -16,7 +26,21 @@ export function MentorAvatar({ size = 48, className }: { size?: number; classNam
         aria-hidden
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt="" width={size} height={size} decoding="async" className="h-full w-full object-cover" onError={() => setFailed(true)} />
+        <img
+          key={src}
+          src={src}
+          alt=""
+          width={size}
+          height={size}
+          decoding="async"
+          className="h-full w-full object-cover"
+          onError={() => {
+            if (src === moodSrc) {
+              MISSING.add(moodSrc);
+              rerender((n) => n + 1);
+            } else setFailed(true);
+          }}
+        />
       </span>
     );
   }

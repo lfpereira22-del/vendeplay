@@ -234,6 +234,26 @@ export interface V2Phase {
 
 /* ------------------------------ Tradutor ------------------------------ */
 
+/** Textos padrão do Raio-X: variam por card (sempre o mesmo texto para o mesmo card). */
+const XRAY_RIGHT = [
+  "Você achou todos os erros sem marcar nenhum ponto que estava certo.",
+  "Olho clínico: todos os problemas encontrados e nenhum alarme falso.",
+  "Achou cada erro e deixou em paz o que estava certo. Leitura de profissional.",
+  "Nenhum erro escapou e nenhum acerto foi marcado à toa.",
+];
+const XRAY_WRONG = [
+  "Você achou os erros, mas marcou pontos que estavam certos. Releia a explicação de cada um.",
+  "Os erros estão aí, mas alguns pontos certos entraram na lista. Confira o porquê de cada um.",
+  "Achou os problemas, mas marcou também o que estava certo. Veja a explicação ponto a ponto.",
+  "Quase: os erros foram encontrados, mas sobrou marcação em ponto certo. Releia cada explicação.",
+];
+
+function variant(list: string[], id: string): string {
+  let h = 0;
+  for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return list[h % list.length];
+}
+
 /** Rostos dos personagens em /public/images. Sem arquivo, o app mostra as iniciais. */
 const AVATARS: Partial<Record<CharacterId, string>> = {
   bia: "/images/cliente-bia.webp",
@@ -333,8 +353,8 @@ function toCard(a: LessonActivity): Card {
         requiredErrors: a.requiredErrors,
         zones: a.zones,
         explanation: {
-          correct: a.feedbackCorrect ?? "Raio-X perfeito! Você achou todos os erros sem marcar nenhum ponto que estava certo.",
-          wrong: a.feedbackWrong ?? "Você achou os erros, mas marcou pontos que estavam certos. Releia a explicação de cada um.",
+          correct: a.feedbackCorrect ?? variant(XRAY_RIGHT, a.id),
+          wrong: a.feedbackWrong ?? variant(XRAY_WRONG, a.id),
           callout: a.summaryCallout,
         },
       };

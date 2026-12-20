@@ -38,6 +38,28 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
   quando os canais mudarem as regras.
 - Painel: novo número "Usaram a calculadora" (evento `tool_use`).
 
+## Beta 2.1 · Sprint 5 (o Léo de verdade)
+
+- **Apresentação do Léo** no cadastro: dois balões contando quem ele é e o combinado ("eu explico, você
+  pratica, errar aqui é de graça"), antes da primeira pergunta. Cartão "Conheça seu mentor" no Perfil.
+- **Falas sem repetição** (`src/data/ecommerce/leo.ts` + `src/lib/mentor.ts`): bancos de frases por situação e
+  o app evita repetir as últimas 40 usadas (memória no aparelho).
+  - Feedback de cada resposta: acerto (24 frases), sequência de 3+ acertos ("{n} seguidas!"), acerto depois de
+    erro, revanche na revisão, acerto e erro no Chefão, erro (18) e erro seguido com tom calmo.
+  - As aberturas genéricas das explicações ("Exato!", "Perfeito!", "Raio-X perfeito!"...) saem do texto: o
+    título vem do Léo. As especiais ("Jogada de mestre!", "Visão de dono!") continuam como título.
+  - Os textos padrão do Raio-X agora têm 4 versões (cada card sempre com a mesma).
+  - O rosto do Léo aparece no feedback, com o selo de certo ou errado.
+- **Léo conforme o momento**: balão no topo da Trilha que muda com a hora do dia, a ofensiva, a volta depois
+  de dias sem jogar, a meta do dia, o Chefão chegando e as vidas zeradas. Na tela de vitória ele comenta o
+  desempenho (gabaritou, foi bem, Chefão vencido ou "bora de novo").
+- **Conversar com o Léo**: tocar no balão da Trilha (ou no Perfil) abre um papo com respostas prontas, sem
+  custo e funcionando offline: "Me dá uma dica" (termo do Dicionário), "O que eu estudo agora?" (próxima aula
+  e ponto fraco da Revisão Inteligente), "Me motiva" e "Quem é você?".
+- **Rostos por humor** (feliz, pensativo, comemorando, preocupado) em `track.mentor.moods`. Enquanto os
+  arquivos não existem, aparece o `leo.webp`. Prompts no Lote L de `docs/prompts-imagens.md`.
+- Versão `2.1`. Cache do app: `vendeplay-v38`.
+
 ## Beta 2.0 · 20/12/2026 (Sprint 4: Pro, Revisão Inteligente e ferramentas)
 
 Fecha a Beta 2.0. Ramo da versão: `beta-2.0`.

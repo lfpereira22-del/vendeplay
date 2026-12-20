@@ -45,12 +45,16 @@ export default function OnboardingPage() {
   const steps: { key: "level" | "goal" | "minutes"; speech: string; options: Opt[] }[] = [
     {
       key: "level",
-      speech: `Prazer, eu sou o ${track.mentor.name}! 👋 Me conta: como tá sua **experiência com vendas online**?`,
+      speech: track.mentor.voice?.intro.length
+        ? "Me conta: como tá sua **experiência com vendas online**?"
+        : `Prazer, eu sou o ${track.mentor.name}! 👋 Me conta: como tá sua **experiência com vendas online**?`,
       options: track.onboarding.levels,
     },
     { key: "goal", speech: "Massa! E qual é o seu **objetivo** com isso?", options: track.onboarding.goals },
     { key: "minutes", speech: "Último passo: quanto tempo por dia você topa investir? Constância vale mais que maratona 😉", options: goals },
   ];
+
+  const intro = track.mentor.voice?.intro ?? [];
 
   if (!ready) return <Splash />;
 
@@ -90,11 +94,22 @@ export default function OnboardingPage() {
         >
           {step === 0 && track.onboarding.welcomeImage && <WelcomeHero src={track.onboarding.welcomeImage} />}
           <div className="flex items-start gap-3">
-            <MentorAvatar size={64} className="shadow-md" />
-            <div className="relative mt-1 flex-1 rounded-3xl rounded-tl-md border border-line bg-white px-4 py-3 shadow-[0_2px_0_var(--vp-line)]">
-              <p className="text-[16px] font-bold leading-snug text-slate-700">
-                <RichText text={current.speech} />
-              </p>
+            <MentorAvatar size={64} className="shadow-md" mood="feliz" />
+            <div className="mt-1 flex-1 space-y-2">
+              {/* Apresentação do mentor (só na 1ª pergunta), um balão de cada vez */}
+              {[...(step === 0 ? intro : []), current.speech].map((text, i) => (
+                <motion.div
+                  key={text}
+                  initial={{ opacity: 0, y: 8, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ delay: step === 0 ? 0.15 + i * 0.9 : 0 }}
+                  className={cn("relative rounded-3xl border border-line bg-white px-4 py-3 shadow-[0_2px_0_var(--vp-line)]", i === 0 ? "rounded-tl-md" : "")}
+                >
+                  <p className="text-[16px] font-bold leading-snug text-slate-700">
+                    <RichText text={text} />
+                  </p>
+                </motion.div>
+              ))}
             </div>
           </div>
 
@@ -107,7 +122,7 @@ export default function OnboardingPage() {
                   type="button"
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.08 + i * 0.06 }}
+                  transition={{ delay: (step === 0 ? intro.length * 0.9 + 0.3 : 0.08) + i * 0.06 }}
                   onClick={() => setAnswers((a) => ({ ...a, [current.key]: o.id }))}
                   className={cn(
                     "flex w-full items-center gap-3.5 rounded-3xl border-2 border-b-4 p-3.5 text-left transition-[transform,border-width,background-color] duration-75 active:translate-y-1 active:border-b-2",
@@ -120,7 +135,12 @@ export default function OnboardingPage() {
                     <span className="block text-sm font-semibold text-muted">{o.description}</span>
                   </span>
                   {o.extra && (
-                    <span className={cn("flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-black", sel ? "bg-primary text-white" : "bg-slate-100 text-slate-500")}>
+                    <span
+                      className={cn(
+                        "flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-black",
+                        sel ? "bg-primary text-white" : "bg-slate-100 text-slate-500",
+                      )}
+                    >
                       <Clock size={11} /> {o.extra}
                     </span>
                   )}

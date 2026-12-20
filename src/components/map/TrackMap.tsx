@@ -17,6 +17,8 @@ import { ArtImage, useImageState } from "@/components/ui/ArtImage";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
 import { MentorAvatar } from "@/components/ui/MentorAvatar";
+import { useMentor } from "@/components/mentor/MentorProvider";
+import { stableLine } from "@/lib/mentor";
 
 const MAP_W = 300;
 const ROW_H = 132;
@@ -138,6 +140,15 @@ function ModuleSection({ module }: { module: Module }) {
   const nextId = progress ? nextLesson(progress)?.lesson.id : undefined;
   const advanced = progress ? isAdvanced(progress) : false;
   const access = moduleAccess(progress, module);
+  const { openMentor } = useMentor();
+  // Plaquinha do mentor: muda com o estado do módulo e com o dia
+  const mapVoice = track.mentor.voice?.map;
+  const mapSign =
+    core.length && core.every((l) => progress?.completedLessons[l.id])
+      ? { text: stableLine(mapVoice?.done, module.id) || "Módulo fechado!", mood: "comemorando" as const }
+      : statuses.some((st) => st === "current" || st === "completed")
+        ? { text: stableLine(mapVoice?.cheer, module.id) || "Bora! 💪", mood: "feliz" as const }
+        : { text: stableLine(mapVoice?.ahead, module.id) || "Te espero aqui!", mood: "pensativo" as const };
   const locked = access.locked;
   /** Módulo com degustação (ex.: 4.1 grátis, resto Pro). */
   const partial = access.partial;
@@ -307,15 +318,20 @@ function ModuleSection({ module }: { module: Module }) {
 
           {/* Mentor decorativo (só cabe ao lado de 3 lições ou mais) */}
           {!locked && module.lessons.length >= 3 && (
-            <motion.div
+            <motion.button
+              type="button"
+              onClick={openMentor}
+              aria-label={`Conversar com o ${track.mentor.name}`}
               className="absolute flex flex-col items-center"
               style={{ left: MAP_W / 2 - 86 - 70, top: 2 * ROW_H + 14 }}
               animate={{ y: [0, -6, 0] }}
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
             >
-              <span className="mb-1 rounded-xl bg-white px-2 py-1 text-[11px] font-black text-primary shadow-sm ring-1 ring-line">Bora! 💪</span>
-              <MentorAvatar size={52} className="shadow-md" />
-            </motion.div>
+              <span className="mb-1 whitespace-nowrap rounded-xl bg-white px-2 py-1 text-[11px] font-black text-primary shadow-sm ring-1 ring-line">
+                {mapSign.text}
+              </span>
+              <MentorAvatar size={52} mood={mapSign.mood} className="shadow-md" />
+            </motion.button>
           )}
 
           {module.lessons.map((lesson, i) => {

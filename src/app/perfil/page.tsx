@@ -9,6 +9,7 @@ import {
   Download,
   Flame,
   Lock,
+  MessageCircle,
   MessageCircleHeart,
   RefreshCw,
   RotateCcw,
@@ -33,6 +34,8 @@ import { RequireOnboarding } from "@/components/layout/RequireOnboarding";
 import { TopBar } from "@/components/layout/TopBar";
 import { usePaywall } from "@/components/paywall/PaywallProvider";
 import { ToolsStrip } from "@/components/tools/ToolsStrip";
+import { useMentor } from "@/components/mentor/MentorProvider";
+import { RichText } from "@/components/ui/RichText";
 import { useProgress } from "@/components/providers/ProgressProvider";
 import { useSound } from "@/components/providers/SoundProvider";
 import { ArtImage } from "@/components/ui/ArtImage";
@@ -184,9 +187,11 @@ function Profile() {
       <h3 className="mb-3 mt-7 px-1 text-xs font-black uppercase tracking-wider text-muted">Som</h3>
       <SoundCard />
 
+      <MeetMentor />
+
       <Link
         href="/revisar"
-        className="mt-7 flex w-full items-center gap-3 rounded-3xl border-2 border-b-[6px] border-line bg-white p-4 text-left transition-[transform,border-width] duration-75 active:translate-y-1 active:border-b-2"
+        className="mt-3 flex w-full items-center gap-3 rounded-3xl border-2 border-b-[6px] border-line bg-white p-4 text-left transition-[transform,border-width] duration-75 active:translate-y-1 active:border-b-2"
       >
         <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-danger-soft text-danger">
           <RotateCcw size={24} strokeWidth={2.6} />
@@ -345,5 +350,31 @@ function SyncCard({ status }: { status: keyof typeof SYNC }) {
         <p className="text-sm font-semibold text-muted">{s.text}</p>
       </div>
     </div>
+  );
+}
+
+/** Cartão "Conheça o mentor": quem ele é e o botão para conversar. */
+function MeetMentor() {
+  const { openMentor } = useMentor();
+  const { name, role, voice } = track.mentor;
+  return (
+    <section className="mt-7 rounded-3xl border-2 border-b-[6px] border-line bg-white p-4">
+      <div className="flex items-center gap-3">
+        <MentorAvatar size={60} mood="feliz" />
+        <div className="min-w-0">
+          <p className="text-[11px] font-black uppercase tracking-wider text-primary">Conheça seu mentor</p>
+          <p className="text-lg font-black leading-tight text-ink">{name}</p>
+          <p className="text-sm font-semibold text-muted">{role}</p>
+        </div>
+      </div>
+      {voice?.bio[0] && (
+        <p className="mt-3 text-[15px] font-semibold leading-snug text-slate-600">
+          <RichText text={voice.bio[0]} />
+        </p>
+      )}
+      <Button full variant="white" size="md" className="mt-3" onClick={openMentor}>
+        <MessageCircle size={18} /> Conversar com o {name}
+      </Button>
+    </section>
   );
 }

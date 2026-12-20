@@ -5,6 +5,7 @@ import { Crown, Heart, Infinity as InfinityIcon, RotateCcw, X } from "lucide-rea
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { appConfig } from "@/config/app.config";
+import { finishLine } from "@/lib/mentor";
 import { TOOLS } from "@/lib/tools/registry";
 import { track } from "@/lib/analytics";
 import { playSfx } from "@/lib/sound";
@@ -58,6 +59,9 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
   const [confirmExit, setConfirmExit] = useState(false);
   const [outOfHearts, setOutOfHearts] = useState(false);
   const startedAt = useRef(0);
+  /** Sequências da sessão (para a fala do mentor no feedback). */
+  const run_ = useRef({ right: 0, wrong: 0, lastMiss: false });
+  const [feedbackCtx, setFeedbackCtx] = useState<{ streak: number; wrongStreak: number; afterMiss: boolean; revenge: boolean; boss: boolean }>();
 
   // Métricas: cada tentativa (inclusive "tentar de novo") conta como um início.
   useEffect(() => {
@@ -107,14 +111,12 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
         setDone({
           title: "Revisão feita!",
           subtitle: "Erro revisado é erro que não volta",
-          summary:
-            accuracy === 1
-              ? "Gabaritou a revisão! Cada acerto aqui ainda te devolveu uma vida. 💪"
-              : "Os que ainda escaparam continuam na sua fila. Repetição é o segredo!",
+          summary: accuracy === 1 ? "Cada acerto aqui ainda te devolveu uma vida. 💪" : "Os que ainda escaparam continuam na sua fila. Repetição é o segredo!",
           xp,
           accuracy,
           streak,
           passed: true,
+          mentor: finishLine({ kind: "review", passed: true, accuracy }),
           art: appConfig.art.reviewDone,
         });
         return;
@@ -144,6 +146,7 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
         boss: bossCfg ? { reputation: rep } : undefined,
         medal,
         tool,
+        mentor: finishLine({ kind: lesson.kind, passed, accuracy }),
         art: lesson.kind === "boss" ? (passed ? appConfig.art.bossWin : appConfig.art.bossFail) : appConfig.art.lessonComplete,
       });
     },
@@ -170,6 +173,17 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
       navigator.vibrate?.(r.correct ? 18 : [35, 50, 35]);
     } catch {}
     playSfx(r.correct ? "correct" : "wrong");
+    const seq = run_.current;
+    const afterMiss = seq.lastMiss;
+    if (r.correct) run_.current = { right: seq.right + 1, wrong: 0, lastMiss: false };
+    else run_.current = { right: 0, wrong: seq.wrong + 1, lastMiss: true };
+    setFeedbackCtx({
+      streak: run_.current.right,
+      wrongStreak: run_.current.wrong,
+      afterMiss,
+      revenge: mode === "review" && !!progress?.mistakes.some((m) => m.cardId === item.card.id),
+      boss: !!bossCfg,
+    });
     const exp = "explanation" in item.card ? item.card.explanation : undefined;
     setResult(exp && !r.stay ? { ...r, tip: exp.tip, callout: exp.callout } : r);
     setAnsweredInCard((n) => n + 1);
@@ -206,6 +220,7 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
   };
 
   const retry = () => {
+    run_.current = { right: 0, wrong: 0, lastMiss: false };
     setRun((r) => r + 1);
     setIdx(0);
     setResult(null);
@@ -286,7 +301,7 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
         </motion.div>
       </AnimatePresence>
 
-      <FeedbackSheet result={result} onContinue={onSheetContinue} />
+      <FeedbackSheet result={result} onContinue={onSheetContinue} context={feedbackCtx} />
 
       {/* Confirmar saída */}
       <BottomSheet open={confirmExit} onClose={() => setConfirmExit(false)}>

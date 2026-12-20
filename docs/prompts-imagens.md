@@ -426,3 +426,35 @@ mande primeiro a mensagem do passo 1 (com a imagem `pill-kits` anexada).
 ```
 3D animated character portrait, same style as the reference: Brazilian woman around 55, short wavy gray hair, slightly annoyed but polite expression, holding a ceramic mug with a small crack, wearing an orange cardigan. Head and shoulders, centered, soft studio lighting, clean light gray background (#F1F5F9). No text, no logos. Square 1:1.
 ```
+
+---
+
+## Lote L · Rostos do Léo (quadrado 1:1, anexar o Léo como referência)
+
+O Léo aparece no feedback de cada resposta, na Trilha, na tela de vitória e na conversa.
+Cada rosto entra conforme o momento. Enquanto o arquivo não existir, o app usa o `leo.webp`
+de sempre, então pode subir um de cada vez.
+
+**Como gerar.** Anexe o `public/images/mentor/leo.webp` como referência em todos. A ideia é
+ser o mesmo personagem: só muda a expressão e o gesto. Salve em `public/images/mentor/` com
+384 px (quadrado), em WebP.
+
+### L1 · `leo-feliz` — acertos e saudações
+```
+3D animated character portrait, exactly the same character, outfit and style as the reference: warm open smile, eyes bright, giving a small thumbs up near the chest. Head and shoulders, centered, soft studio lighting, clean light lavender background (#EEF2FF). No text, no logos. Square 1:1.
+```
+
+### L2 · `leo-pensativo` — erros, dicas e "o que estudar"
+```
+3D animated character portrait, exactly the same character, outfit and style as the reference: thoughtful friendly expression, one hand on the chin, eyebrows slightly raised, a gentle half smile. Head and shoulders, centered, soft studio lighting, clean light lavender background (#EEF2FF). No text, no logos. Square 1:1.
+```
+
+### L3 · `leo-comemorando` — sequência de acertos, revanche, Chefão vencido
+```
+3D animated character portrait, exactly the same character, outfit and style as the reference: big joyful grin, both fists raised in celebration, a few small confetti pieces in indigo, orange and emerald floating around. Head and shoulders, centered, soft studio lighting, clean light lavender background (#EEF2FF). No text, no logos. Square 1:1.
+```
+
+### L4 · `leo-preocupado` — Chefão difícil, sem vidas, ofensiva em risco
+```
+3D animated character portrait, exactly the same character, outfit and style as the reference: mildly worried but supportive expression, eyebrows tilted up, small reassuring smile, one hand raised in a calm "easy, we got this" gesture. Head and shoulders, centered, soft studio lighting, clean light lavender background (#EEF2FF). No text, no logos. Square 1:1.
+```
