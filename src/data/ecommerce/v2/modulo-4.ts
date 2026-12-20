@@ -463,8 +463,8 @@ export const MODULE_4: V2Module = {
           id: "m4-boss-a1",
           type: "client_chat",
           skillTag: "ads",
-          characterId: "carla",
-          characterName: "Carla Organiza",
+          characterId: "paula",
+          characterName: "Paula Organiza",
           characterRole: "Criadora de vídeos de organização",
           contextBanner: "Parceria de afiliada · TikTok Shop e Shopee Vídeo",
           rounds: [
@@ -523,7 +523,7 @@ export const MODULE_4: V2Module = {
           maxCompetitorPrice: 89.9,
           disclaimerNote: "A comissão da afiliada entra como custo sobre cada venda, igual à do canal.",
           feedbackSuccess:
-            "Conta à prova de vídeo viral! Entre R$ 74 e R$ 89, mesmo que a Carla venda 200 kits num dia, você lucra de 16% a 24% em cada pedido.",
+            "Conta à prova de vídeo viral! Entre R$ 74 e R$ 89, mesmo que a Paula venda 200 kits num dia, você lucra de 16% a 24% em cada pedido.",
           feedbackTooLow:
             "Com 20% do canal + 6% de imposto + 8% da afiliada (34% sobre cada venda), a margem fica abaixo de 16%. A conta fecha a partir de R$ 74.",
           feedbackTooHigh: "Passou R$ 89,90. Fique entre R$ 74 e R$ 89 para o vídeo vender muito com a margem segura.",

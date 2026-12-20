@@ -78,7 +78,31 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
   dicionário" e "Leram um capítulo".
 - `check:content` também confere os termos do Dicionário citados nas aulas.
 
-### Beta 2.0 · Sprint 3B (Fase 2 completa: Módulos 3 e 4)
+### Beta 2.0 · Sprint 3B (Fases 3 e 4 completas: Módulos 5 a 9)
+
+- **Módulo 5 · Estoque, Expedição e Logística**: 5.1 Estação de Embalagem (id antigo `1-4`), 5.2 Peso Cubado,
+  5.3 Coleta e SLA (id antigo `3-3`), 5.4 Quando Migrar para o Full e o Chefão “Expedição Relâmpago às 13h”
+  (medalha Expedição Ninja).
+- **Módulo 6 · Reputação, Atendimento e Crises**: 6.1 Pré-Venda (`1-5`), 6.2 Termômetro (`3-1`), 6.3 Crises no
+  Chat, 6.4 Reclamação como Consultoria e o Chefão “O Último Dia do Mês” (medalha Reputação Blindada).
+- **Módulo 7 · Devoluções, CDC e Fidelização**: 7.1 CDC na Prática, 7.2 Logística Reversa, 7.3 Unboxing,
+  7.4 LTV (`3-2`) e o Chefão “Operação Cliente Fiel” (medalha Cliente Fiel). Desafio de Escala 2 no fim.
+- **Módulo 8 · Ads, Curva ABC, Live e Black Friday**: 8.1 (`2-1`), 8.2 (`2-2`), 8.3 (`2-4`), 8.4 Calendário
+  Comercial (nova) e o Chefão da Black Friday (`2-boss`, medalha mantida).
+- **Módulo 9 · ERP, Loja Própria, DRE e IA**: 9.1 ERP, 9.2 Loja Própria e CAC, 9.3 Números de Dono (`3-5`),
+  9.4 IA, Time e Marca Própria e o Chefão “Fechamento do Mês” (`3-boss`, medalha mantida). Desafio 3 no fim.
+- Desafios 2 e 3: Raio-X novos (gargalos dos 300 pedidos e riscos da empresa) e plano de 300 → 600 pedidos no
+  lugar das perguntas que repetiam outras aulas; o último cartão fecha com “Trilha concluída!”.
+- Capítulos das Fases 3 e 4 com o texto novo (sem menção ao Pro).
+- Slider de preço aceita outro nome para a comissão (ex.: “Pagamento” na loja própria).
+- Chefão do M4: a criadora virou “Paula Organiza” (a Carla é a contadora do M9, agora com foto no formato 2.0).
+- Para a Sprint 4: Checklist Anti-Erro (prêmio do Chefão 5) e Simulador de DRE (prêmio do Desafio 3), e no
+  spec toda a Fase 3 e a Fase 4 são Pro.
+- Correções do conteúdo em `docs/revisao-phase34.md`; texto completo em `docs/revisao-fase-3.md` e
+  `docs/revisao-fase-4.md`.
+- Cache do app: `vendeplay-v36`.
+
+## Beta 2.0 · Sprint 3B (Fase 2 completa: Módulos 3 e 4)
 
 - **Módulo 3 · Anúncios que Vendem Sozinhos** completo: 3.1 Galeria de Fotos (id antigo `1-3`), 3.2 Títulos
   Buscáveis e Ficha Técnica, 3.3 Descrição Escaneável e Vídeo Curto, 3.4 Variações e Kits e o Chefão

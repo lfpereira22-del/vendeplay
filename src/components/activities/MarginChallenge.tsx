@@ -39,7 +39,7 @@ export function MarginChallenge({ card, onResult, locked }: ActivityProps<Margin
 
   const fees = [
     { label: hasKits ? "Custo/un." : "Custo", value: brl(params.productCost), show: true },
-    { label: "Comissão", value: `${params.commissionPct}%`, show: params.commissionPct > 0 },
+    { label: params.commissionLabel ?? "Comissão", value: `${params.commissionPct}%`, show: params.commissionPct > 0 },
     { label: hasKits ? "Taxa fixa/pedido" : "Taxa fixa", value: brl(params.fixedFee), show: params.fixedFee > 0 },
     { label: "Imposto", value: `${params.taxPct}%`, show: params.taxPct > 0 },
     { label: params.adsLabel ?? "Anúncio (ACOS)", value: `${params.adsPct ?? 0}%`, show: (params.adsPct ?? 0) > 0 },
