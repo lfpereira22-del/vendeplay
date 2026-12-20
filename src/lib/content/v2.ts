@@ -7,7 +7,7 @@
  * nenhuma tela precisa saber que o conteúdo veio deste formato.
  */
 import type { IconKey } from "@/lib/icons";
-import type { BossChatCard, Callout, Card, InfoVisual, Lesson, Medal, Module, Phase, SkillTag } from "./types";
+import type { BossChatCard, Callout, Card, InfoVisual, Lesson, MarginChallengeCard, Medal, Module, Phase, ProductArt, SkillTag } from "./types";
 
 export type { Callout as CalloutBox, SkillTag };
 
@@ -35,6 +35,8 @@ export interface MentorTalkActivity {
   paragraphs: string[];
   visualCard?: VisualCard;
   callout?: Callout;
+  /** Ilustração opcional do balão (mesmas imagens das aulas antigas). */
+  image?: string;
   /** Versão exibida quando o Modo Criador está ligado. */
   creatorVariant?: { headline: string; paragraphs: string[]; callout?: Callout };
 }
@@ -137,7 +139,46 @@ export interface ClientChatActivity {
   callout?: Callout;
 }
 
-export type LessonActivity = MentorTalkActivity | QuizActivity | VisualBattleActivity | OrderStepsActivity | XRayActivity | ClientChatActivity;
+/** Slider livre de preço (VENDEPLAY_V2_SPEC: margin_slider). Valores por pedido. */
+export interface MarginSliderActivity {
+  id: string;
+  type: "margin_slider";
+  skillTag: SkillTag;
+  mode: "free_slider";
+  prompt: string;
+  productLabel: string;
+  /** Ilustração do produto no app (não existe no spec). */
+  productArt: ProductArt;
+  productImage?: string;
+  productCost: number;
+  commissionPct: number;
+  fixedFee: number;
+  taxPct: number;
+  packagingAndShipping: number;
+  adsPct?: number;
+  minPrice: number;
+  maxPrice: number;
+  step: number;
+  initialPrice: number;
+  targetMarginMinPct: number;
+  maxCompetitorPrice?: number;
+  /** Nome do teto no veredito. Padrão: "Rival". */
+  competitorLabel?: string;
+  disclaimerNote?: string;
+  feedbackSuccess: string;
+  feedbackTooLow: string;
+  feedbackTooHigh?: string;
+  callout?: Callout;
+}
+
+export type LessonActivity =
+  | MentorTalkActivity
+  | QuizActivity
+  | VisualBattleActivity
+  | OrderStepsActivity
+  | XRayActivity
+  | ClientChatActivity
+  | MarginSliderActivity;
 
 export interface V2Lesson {
   id: string;
@@ -228,6 +269,7 @@ function toCard(a: LessonActivity): Card {
         message: a.paragraphs.join("\n\n"),
         callout: a.callout,
         visual: a.visualCard ? toInfoVisual(a.visualCard) : undefined,
+        image: a.image,
         creatorVariant: a.creatorVariant
           ? { title: a.creatorVariant.headline, message: a.creatorVariant.paragraphs.join("\n\n"), callout: a.creatorVariant.callout }
           : undefined,
@@ -289,6 +331,37 @@ function toCard(a: LessonActivity): Card {
           callout: a.summaryCallout,
         },
       };
+
+    case "margin_slider": {
+      const card: MarginChallengeCard = {
+        id: a.id,
+        type: "margin_challenge",
+        icon: "sliders",
+        skill: a.skillTag,
+        question: a.prompt,
+        product: { name: a.productLabel, art: a.productArt, image: a.productImage },
+        params: {
+          productCost: a.productCost,
+          commissionPct: a.commissionPct,
+          fixedFee: a.fixedFee,
+          taxPct: a.taxPct,
+          shipping: 0,
+          packaging: a.packagingAndShipping,
+          adsPct: a.adsPct,
+        },
+        targetMarginPct: a.targetMarginMinPct,
+        competitorPrice: a.maxCompetitorPrice,
+        competitorLabel: a.competitorLabel,
+        mode: { kind: "slider", min: a.minPrice, max: a.maxPrice, step: a.step, start: a.initialPrice },
+        explanation: {
+          correct: a.feedbackSuccess,
+          wrong: a.feedbackTooLow,
+          callout: a.callout ?? (a.disclaimerNote ? { type: "warning", title: "Confira seu canal", body: a.disclaimerNote } : undefined),
+        },
+        expensiveFeedback: a.feedbackTooHigh,
+      };
+      return card;
+    }
 
     case "client_chat": {
       const card: BossChatCard = {
