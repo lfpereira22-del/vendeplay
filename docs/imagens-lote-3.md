@@ -40,7 +40,7 @@ I will ask you for several illustrations for an app. All of them must match the 
 
 **Lote 1 · Léo:** ☐ leo-feliz · ☐ leo-pensativo · ☐ leo-comemorando · ☐ leo-preocupado
 
-**Lote 2 · Capas:** ☐ capa-m1 · ☐ capa-m3 · ☐ capa-m4 · ☐ capa-m5 · ☐ capa-m6 · ☐ capa-m7
+**Lote 2 · Capas:** ☐ capa-m1 · ☑ capa-m3 · ☐ capa-m4 · ☑ capa-m5 · ☐ capa-m6 · ☑ capa-m7
 
 **Lote 3 · Ilhas (aulas grátis primeiro):**
 ☐ trilha-0-3b · ☐ trilha-m1-1 · ☐ trilha-m1-2 · ☐ trilha-m1-3 · ☐ trilha-m1-5 · ☐ trilha-m1-boss ·
