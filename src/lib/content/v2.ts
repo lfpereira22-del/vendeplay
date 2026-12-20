@@ -125,7 +125,7 @@ export interface ChatRound {
   options: [ChatTurnOption, ChatTurnOption, ChatTurnOption];
 }
 
-export type CharacterId = "bia" | "carlos" | "marina" | "juliana" | "rafael" | "marta" | "carla" | "distribuidora";
+export type CharacterId = "bia" | "carlos" | "marina" | "juliana" | "rafael" | "marta" | "carla" | "paula" | "distribuidora";
 
 export interface ClientChatActivity {
   id: string;
@@ -158,6 +158,8 @@ export interface MarginSliderActivity {
   adsPct?: number;
   /** Nome do custo de adsPct na tela (padrão "Anúncio (ACOS)"), ex.: "Afiliada". */
   adsLabel?: string;
+  /** Nome da comissão na tela (padrão "Comissão"), ex.: "Pagamento" na loja própria. */
+  commissionLabel?: string;
   minPrice: number;
   maxPrice: number;
   step: number;
@@ -238,6 +240,7 @@ const AVATARS: Partial<Record<CharacterId, string>> = {
   juliana: "/images/cliente-juliana.webp",
   rafael: "/images/cliente-rafael.webp",
   marta: "/images/cliente-marta.webp",
+  carla: "/images/contadora-carla.webp",
 };
 
 const LETTERS = ["a", "b", "c", "d"] as const;
@@ -351,6 +354,7 @@ function toCard(a: LessonActivity): Card {
           packaging: a.packagingAndShipping,
           adsPct: a.adsPct,
           adsLabel: a.adsLabel,
+          commissionLabel: a.commissionLabel,
         },
         targetMarginPct: a.targetMarginMinPct,
         competitorPrice: a.maxCompetitorPrice,

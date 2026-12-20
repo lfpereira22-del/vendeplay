@@ -33,7 +33,7 @@ No seu arquivo quase todas as certas eram a mesma letra. Agora:
 ## Ajustes de conteúdo
 
 - **4.4 · ERP:** troquei a pergunta da furadeira pela que já existia no app (“Sobrou 1 unidade e vendeu no ML e na Shopee no mesmo minuto”), com o selo “Traduzindo · ERP”. Ela tem a mesma ideia e mantém a revisão de quem já jogou.
-- **Chefão do M4:** a criadora se chama **Carla Organiza** (a Juliana já é personagem do Módulo 8). Tirei o comentário do narrador que estava dentro da fala dela.
+- **Chefão do M4:** a criadora se chama **Paula Organiza** (a Juliana já é personagem do Módulo 8 e a Carla é a contadora do Módulo 9). Tirei o comentário do narrador que estava dentro da fala dela.
 - **Slider com afiliada:** a linha do custo aparece como “Afiliada 8%” (antes só existia “Anúncio (ACOS)”).
 - **Capítulo da Fase 2:** usei o seu texto, mas tirei “100% grátis”, “a partir da 4.2 Pro” e o Pulo do Gato sobre o Pro. Enquanto o Pro está desligado, tudo é liberado; a divisão grátis/Pro (M3 + 4.1 grátis, 4.2 em diante Pro) fica anotada para a Sprint 4.
 - **Desafio de Escala 1:** mantive o nosso (cada resposta tem a dica “Para escalar”), com 3 mudanças descritas no fim de `revisao-fase-2.md`.

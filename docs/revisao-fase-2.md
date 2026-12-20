@@ -520,7 +520,7 @@ Negocie a comissão, feche o preço e limpe os erros do painel de lançamento. C
 
 > **💡 Pulo do Gato:** Cada canal tem a sua matemática. Proteja a margem em todos eles **antes** de apertar o botão de publicar!
 
-### 2. Conversa · Carla Organiza (Criadora de vídeos de organização)
+### 2. Conversa · Paula Organiza (Criadora de vídeos de organização)
 
 *Parceria de afiliada · TikTok Shop e Shopee Vídeo*
 
@@ -539,7 +539,7 @@ Negocie a comissão, feche o preço e limpe os erros do painel de lançamento. C
 **Agora feche a conta na Shopee com frete grátis (20% de comissão + R$ 4 de taxa fixa + 6% de imposto) MAIS os 8% da afiliada. O kit custa R$ 30 + R$ 3 de embalagem. Chegue a 16% de margem ou mais, abaixo de R$ 89,90!**
 
 - Faixa do slider: R$ 55 a R$ 115 · começa em R$ 68 · meta: 16% de margem · teto: R$ 89.9
-- Se acertar: Conta à prova de vídeo viral! Entre R$ 74 e R$ 89, mesmo que a Carla venda 200 kits num dia, você lucra de 16% a 24% em cada pedido.
+- Se acertar: Conta à prova de vídeo viral! Entre R$ 74 e R$ 89, mesmo que a Paula venda 200 kits num dia, você lucra de 16% a 24% em cada pedido.
 - Se ficar baixo: Com 20% do canal + 6% de imposto + 8% da afiliada (34% sobre cada venda), a margem fica abaixo de 16%. A conta fecha a partir de R$ 74.
 - Se passar do teto: Passou R$ 89,90. Fique entre R$ 74 e R$ 89 para o vídeo vender muito com a margem segura.
 

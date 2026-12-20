@@ -265,6 +265,8 @@ export interface PricingParams {
   adsPct?: number;
   /** Nome da linha do custo variável extra (padrão: "Anúncio (ACOS)"), ex.: "Afiliada". */
   adsLabel?: string;
+  /** Nome da linha da comissão (padrão: "Comissão"), ex.: "Pagamento" na loja própria. */
+  commissionLabel?: string;
 }
 
 export interface PriceOffer {
