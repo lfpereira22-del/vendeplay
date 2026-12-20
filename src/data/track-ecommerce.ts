@@ -1,5 +1,6 @@
 import type { Track } from "@/lib/content/types";
 import { fasesEcommerce } from "./ecommerce/fases";
+import { ferramentasEcommerce } from "./ecommerce/ferramentas";
 import { GLOSSARY_CATEGORIES, GLOSSARY_SEEN_IN, GLOSSARY_TERMS } from "./ecommerce/glossario";
 import { modulo0 } from "./ecommerce/modulo-0";
 import { modulo1 } from "./ecommerce/modulo-1";
@@ -46,6 +47,7 @@ export const trackEcommerce: Track = {
   },
 
   phases: fasesEcommerce,
+  tools: ferramentasEcommerce,
   glossary: { categories: GLOSSARY_CATEGORIES, terms: GLOSSARY_TERMS, seenIn: GLOSSARY_SEEN_IN },
   /**
    * Módulos na ordem da trilha (Beta 2.0). Cada um em ./ecommerce/modulo-N.ts.

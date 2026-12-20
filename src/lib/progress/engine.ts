@@ -4,7 +4,9 @@
  * reaproveitar num backend (ex.: Edge Function do Supabase).
  */
 import { appConfig } from "@/config/app.config";
+import { canAccessLesson } from "@/lib/access";
 import { allLessons, getCard, phaseLessons, phases, track } from "@/lib/content/track";
+import type { SkillTag } from "@/lib/content/types";
 import type { UserProgress } from "./types";
 
 const MAX_HEARTS = appConfig.game.maxHearts;
@@ -54,11 +56,15 @@ export function normalize(p: UserProgress, now = new Date()): UserProgress {
   return next;
 }
 
-export function recordAnswer(p: UserProgress, correct: boolean): UserProgress {
-  return {
+export function recordAnswer(p: UserProgress, correct: boolean, skill?: SkillTag, now = new Date()): UserProgress {
+  const next = {
     ...p,
     stats: { answered: p.stats.answered + 1, correct: p.stats.correct + (correct ? 1 : 0) },
   };
+  if (!skill) return next;
+  const cur = p.skills?.[skill] ?? { right: 0, wrong: 0 };
+  const stat = correct ? { ...cur, right: cur.right + 1 } : { ...cur, wrong: cur.wrong + 1, lastErrorAt: now.toISOString() };
+  return { ...next, skills: { ...p.skills, [skill]: stat } };
 }
 
 export function loseHeart(p: UserProgress): UserProgress {
@@ -144,8 +150,9 @@ function requiredChain(p: UserProgress) {
 export function lessonStatus(p: UserProgress, lessonId: string): LessonStatus {
   const ref = allLessons.find((r) => r.lesson.id === lessonId);
   if (!ref) return "locked";
-  if (ref.module.premium && !p.pro.active) return "premium";
+  // Aula concluída fica sempre aberta; o resto respeita o plano (Grátis × Pro)
   if (p.completedLessons[lessonId]) return "completed";
+  if (!canAccessLesson(p, lessonId).allowed) return "premium";
 
   const { lesson, module } = ref;
   // Desafio: abre para o avançado ou depois de vencer todo o resto do módulo

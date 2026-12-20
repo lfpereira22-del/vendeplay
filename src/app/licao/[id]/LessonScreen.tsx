@@ -3,6 +3,7 @@
 import { Crown, Lock, RotateCcw } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useRef } from "react";
+import { appConfig } from "@/config/app.config";
 import { getLesson } from "@/lib/content/track";
 import { lessonStatus } from "@/lib/progress/engine";
 import { Splash } from "@/components/layout/Splash";
@@ -45,7 +46,7 @@ export function LessonScreen({ id }: { id: string }) {
   const ref = getLesson(id);
 
   if (!ref || ref.lesson.cards.length === 0) {
-    const premium = ref?.module.premium;
+    const premium = !!ref && ref.module.access !== "free";
     return (
       <Gate
         icon={premium ? <Crown size={36} className="text-xp" /> : <Lock size={36} className="text-slate-400" />}
@@ -65,6 +66,26 @@ export function LessonScreen({ id }: { id: string }) {
   }
 
   const status = lessonStatus(progress, id);
+  if (!started.current && status === "premium") {
+    return (
+      <Gate
+        icon={<Crown size={36} className="text-xp" />}
+        title="Conteúdo Pro"
+        text={`${ref.lesson.kind === "boss" ? ref.lesson.title : `${ref.lesson.code} ${ref.lesson.title}`} faz parte do ${appConfig.name} Pro.`}
+      >
+        <Button
+          full
+          variant="accent"
+          onClick={() => openPaywall(`Libere ${ref.lesson.code === "Chefão" ? "este Chefão" : `a Aula ${ref.lesson.code}`} e o resto da trilha.`)}
+        >
+          <Crown size={18} /> Conhecer o Pro
+        </Button>
+        <Button full variant="ghost" onClick={home}>
+          Voltar pra trilha
+        </Button>
+      </Gate>
+    );
+  }
   if (!started.current && status === "locked") {
     return (
       <Gate icon={<Lock size={36} className="text-slate-400" />} title="Calma, apressadinho! 😄" text="Complete as lições anteriores pra desbloquear essa.">
@@ -92,13 +113,5 @@ export function LessonScreen({ id }: { id: string }) {
   }
 
   started.current = true;
-  return (
-    <LessonPlayer
-      key={id}
-      mode="lesson"
-      lesson={ref.lesson}
-      items={ref.lesson.cards.map((card) => ({ card, lessonId: ref.lesson.id }))}
-      onExit={home}
-    />
-  );
+  return <LessonPlayer key={id} mode="lesson" lesson={ref.lesson} items={ref.lesson.cards.map((card) => ({ card, lessonId: ref.lesson.id }))} onExit={home} />;
 }

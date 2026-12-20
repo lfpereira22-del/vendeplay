@@ -25,6 +25,8 @@ import { RequireOnboarding } from "@/components/layout/RequireOnboarding";
 import { TopBar } from "@/components/layout/TopBar";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
+import { NumField } from "@/components/ui/NumField";
+import { ToolsStrip } from "@/components/tools/ToolsStrip";
 
 export default function CalculatorPage() {
   return (
@@ -161,6 +163,8 @@ function PriceCalculator() {
           <p className="text-sm font-semibold text-white/85">Seus custos uma vez, o preço certo em cada canal.</p>
         </div>
       </div>
+
+      <ToolsStrip />
 
       {/* 1. Produto */}
       <Section n={1} title="Seu produto" hint="Custos por unidade vendida">
@@ -352,59 +356,6 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 }
 
 /** Campo numérico que aceita vírgula. Guarda o texto enquanto a pessoa digita. */
-function NumField({
-  label,
-  value,
-  onChange,
-  prefix,
-  suffix,
-  big,
-  compact,
-}: {
-  label: string;
-  value: number;
-  onChange: (v: number) => void;
-  prefix?: string;
-  suffix?: string;
-  big?: boolean;
-  compact?: boolean;
-}) {
-  const [text, setText] = useState(value ? numToField(value) : "");
-  useEffect(() => {
-    if (parseNum(text) !== value) setText(value ? numToField(value) : "");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value]);
-  return (
-    <label
-      className={cn(
-        "flex flex-col justify-between rounded-2xl border-2 border-line bg-white focus-within:border-primary",
-        compact ? "rounded-xl px-2 py-1.5" : "px-3 py-2",
-      )}
-    >
-      {!compact && <span className="block text-[11px] font-extrabold uppercase tracking-wide text-muted">{label}</span>}
-      <span className="flex items-baseline gap-1">
-        {prefix && <span className={cn("whitespace-nowrap font-bold text-slate-400", compact ? "text-xs" : "text-sm")}>{prefix}</span>}
-        <input
-          inputMode="decimal"
-          aria-label={label}
-          value={text}
-          placeholder="0"
-          onChange={(e) => {
-            const t = e.target.value.replace(/[^\d.,]/g, "").slice(0, 10);
-            setText(t);
-            onChange(parseNum(t));
-          }}
-          className={cn(
-            "w-full min-w-0 bg-transparent font-black text-ink outline-none placeholder:text-slate-300",
-            big ? "text-2xl" : compact ? "text-sm" : "text-lg",
-          )}
-        />
-        {suffix && <span className={cn("font-bold text-slate-400", compact ? "text-xs" : "text-sm")}>{suffix}</span>}
-      </span>
-    </label>
-  );
-}
-
 function Empty({ text }: { text: string }) {
   return <p className="rounded-2xl border-2 border-dashed border-line p-5 text-center text-sm font-bold text-muted">{text}</p>;
 }

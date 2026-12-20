@@ -8,6 +8,7 @@ import Link from "next/link";
 import type { Lesson, Module, Phase } from "@/lib/content/types";
 import { modulesWithoutPhase, phaseLessons, phaseOfLesson, phases, track } from "@/lib/content/track";
 import { getIcon } from "@/lib/icons";
+import { moduleAccess } from "@/lib/access";
 import { isAdvanced, lessonStatus, nextLesson, shouldShowChapter, starterRequired, type LessonStatus } from "@/lib/progress/engine";
 import { cn } from "@/lib/tones";
 import { usePaywall } from "@/components/paywall/PaywallProvider";
@@ -136,7 +137,10 @@ function ModuleSection({ module }: { module: Module }) {
   const lastCore = module.lessons.findIndex((l) => l.id === core[core.length - 1]?.id);
   const nextId = progress ? nextLesson(progress)?.lesson.id : undefined;
   const advanced = progress ? isAdvanced(progress) : false;
-  const locked = module.premium && !progress?.pro.active;
+  const access = moduleAccess(progress, module);
+  const locked = access.locked;
+  /** Módulo com degustação (ex.: 4.1 grátis, resto Pro). */
+  const partial = access.partial;
 
   // Módulo de base: obrigatório para o iniciante; para os outros, recolhido e opcional
   const starter = !!module.starter;
@@ -185,9 +189,9 @@ function ModuleSection({ module }: { module: Module }) {
               {moduleName}
               {required && <span className="rounded-md bg-accent px-1.5 py-0.5 text-[10px] text-white">Comece por aqui</span>}
               {optional && <span className="rounded-md bg-white/20 px-1.5 py-0.5 text-[10px] text-white">Opcional</span>}
-              {locked && (
+              {(locked || partial) && (
                 <span className="inline-flex items-center gap-1 rounded-md bg-xp px-1.5 py-0.5 text-[10px] text-amber-950">
-                  <Crown size={10} /> PRO
+                  <Crown size={10} /> {partial ? "PRO · Degustação grátis" : "PRO"}
                 </span>
               )}
             </p>
@@ -334,7 +338,10 @@ function ModuleSection({ module }: { module: Module }) {
                   status={status}
                   highlight={lesson.id === nextId}
                   onClick={() => {
-                    if (status === "premium") openPaywall(`Desbloqueie o ${moduleName}: ${module.title}.`);
+                    if (status === "premium")
+                      openPaywall(
+                        partial ? `Gostou da degustação? Libere o ${moduleName} inteiro e as Fases 3 e 4.` : `Desbloqueie o ${moduleName}: ${module.title}.`,
+                      );
                     else setOpen((o) => (o === lesson.id ? null : lesson.id));
                   }}
                 />

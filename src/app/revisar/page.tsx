@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { appConfig } from "@/config/app.config";
 import { CARD_TYPE_META, cardPreview, getCard, getLesson } from "@/lib/content/track";
 import { SQUARE_WIDTHS } from "@/lib/images";
+import { SmartReview } from "@/components/home/SmartReview";
 import { AppFooter } from "@/components/layout/AppFooter";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { RequireOnboarding } from "@/components/layout/RequireOnboarding";
@@ -19,7 +20,7 @@ import { IconBadge } from "@/components/ui/IconBadge";
 export default function ReviewPage() {
   return (
     <RequireOnboarding>
-      <TopBar title="Revisar Erros" />
+      <TopBar title="Revisar" />
       <ReviewList />
       <BottomNav />
     </RequireOnboarding>
@@ -31,9 +32,7 @@ function ReviewList() {
   const { progress } = useProgress();
   if (!progress) return null;
 
-  const items = progress.mistakes
-    .map((m) => ({ m, found: getCard(m.cardId), ref: getLesson(m.lessonId) }))
-    .filter((x) => x.found && x.ref);
+  const items = progress.mistakes.map((m) => ({ m, found: getCard(m.cardId), ref: getLesson(m.lessonId) })).filter((x) => x.found && x.ref);
 
   if (items.length === 0) {
     return (
@@ -58,8 +57,9 @@ function ReviewList() {
         <Link href="/" className="mt-8 w-full">
           <Button full>Ir pra trilha</Button>
         </Link>
+        <SmartReview className="mt-10 w-full text-left" />
         <AppFooter className="mt-10" />
-    </main>
+      </main>
     );
   }
 
@@ -72,7 +72,9 @@ function ReviewList() {
             <RotateCcw size={30} strokeWidth={2.4} />
           </span>
           <div>
-            <p className="text-2xl font-black">{items.length} {items.length === 1 ? "card" : "cards"}</p>
+            <p className="text-2xl font-black">
+              {items.length} {items.length === 1 ? "card" : "cards"}
+            </p>
             <p className="text-sm font-bold text-white/85">esperando sua revanche</p>
           </div>
         </div>
@@ -86,6 +88,8 @@ function ReviewList() {
           <RotateCcw size={18} strokeWidth={3} /> Praticar tudo
         </button>
       </div>
+
+      <SmartReview className="mt-7" />
 
       <h3 className="mb-3 mt-7 px-1 text-xs font-black uppercase tracking-wider text-muted">Seus erros</h3>
       <ul className="space-y-3">
@@ -108,7 +112,9 @@ function ReviewList() {
                     <span className="text-muted">{ref!.lesson.kind === "boss" ? ref!.lesson.title : `${ref!.lesson.code} ${ref!.lesson.title}`}</span>
                   </div>
                   <p className="mt-1 line-clamp-2 text-[15px] font-bold leading-snug text-ink">{cardPreview(found!.card)}</p>
-                  {m.misses > 1 && <span className="mt-1.5 inline-block rounded-lg bg-danger-soft px-2 py-0.5 text-[11px] font-black text-danger">errou {m.misses}x</span>}
+                  {m.misses > 1 && (
+                    <span className="mt-1.5 inline-block rounded-lg bg-danger-soft px-2 py-0.5 text-[11px] font-black text-danger">errou {m.misses}x</span>
+                  )}
                 </div>
               </div>
               <Button variant="white" size="md" full className="mt-3" onClick={() => router.push(`/revisar/praticar?card=${encodeURIComponent(m.cardId)}`)}>

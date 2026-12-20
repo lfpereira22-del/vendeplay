@@ -23,6 +23,7 @@ export const modulo5: Module = fromV2Module(MODULE_5, {
       subtitle: "Bancada, coleta e lote do Full às 13h",
       icon: "swords",
       art: "/images/trilha-m5-boss.webp",
+      tool: "checklist-expedicao",
       medal: {
         id: "m5-expedicao-ninja",
         name: "Expedição Ninja",

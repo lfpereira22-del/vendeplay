@@ -38,6 +38,35 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
   quando os canais mudarem as regras.
 - Painel: novo número "Usaram a calculadora" (evento `tool_use`).
 
+## Beta 2.0 · 20/12/2026 (Sprint 4: Pro, Revisão Inteligente e ferramentas)
+
+Fecha a Beta 2.0. Ramo da versão: `beta-2.0`.
+
+- **Matriz Grátis × Pro** (`src/lib/access.ts`, adaptada do `index.ts` da especificação):
+  - Grátis: Fase 0, Fase 1 (M1 e M2), Módulo 3 e a Aula 4.1 (degustação do M4).
+  - Pro: o resto do M4 (com o Desafio de Escala 1), Fases 3 e 4, vidas ilimitadas, Revisão Inteligente e
+    as ferramentas.
+  - Capítulos de abertura sempre abertos; aula já concluída nunca tranca.
+  - **Interruptor `appConfig.pro.gating`**, desligado no beta: tudo continua liberado. Para ligar quando o
+    pagamento existir: variável `NEXT_PUBLIC_PRO_GATING=true` na Vercel e publicar de novo.
+  - Módulo e aula agora têm `access` (`free`, `partial`, `pro`) no lugar do antigo `premium`.
+  - Na trilha, o M4 mostra o selo “PRO · Degustação grátis”; aula Pro abre a tela do Pro.
+- **Tela do Pro**: benefícios novos (trilha inteira, vidas ilimitadas, Revisão Inteligente, ferramentas)
+  e a lista do que continua grátis.
+- **Revisão Inteligente** (`src/lib/review.ts`): o app conta acertos e erros por habilidade (Preço e margem,
+  Anúncios, Logística, Atendimento, Ads, Gestão, Primeiros passos), aponta o ponto mais fraco e monta treinos
+  de 8 cards: primeiro os erros pendentes, depois cards das aulas já feitas. Fica em Revisar; a Trilha mostra
+  o ponto fraco no cartão de erros. Os 19 cards antigos sem habilidade ganharam uma.
+  - No treino, só erro de verdade revisado devolve vida.
+- **Checklist Anti-Erro** (`/calculadora/checklist`), prêmio do Chefão 5: 8 conferências por pacote
+  (preparo, embalagem, etiqueta, coleta) e a contagem de pacotes do dia, salvos no aparelho.
+- **Simulador de DRE & Escala** (`/calculadora/dre`), prêmio do Desafio de Escala 3: modelos de 100, 300 e
+  1.000 pedidos, os números da loja, a DRE completa, a saúde do lucro e o ponto de equilíbrio (com e sem
+  pró-labore). Conta da especificação (`calculateDRE`).
+- As ferramentas aparecem no topo da Calculadora e no Perfil (trancadas até vencer o desafio) e na tela de
+  vitória (“Ferramenta desbloqueada!”). Os textos do Chefão 5 e do Desafio 3 voltaram a citar o prêmio.
+- Versão `2.0` no rodapé. Cache do app: `vendeplay-v37`.
+
 ### Beta 2.0 · Sprint 1 (base)
 
 - **Fases**: a trilha agora tem 5 fases (`src/data/ecommerce/fases.ts`), cada uma com um
