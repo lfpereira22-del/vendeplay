@@ -36,11 +36,14 @@ a,
 
 html {
   -webkit-tap-highlight-color: transparent;
+  /* Nada pode alargar a página no celular: senão o navegador tira o zoom e o menu de baixo some */
+  overflow-x: clip;
   background: var(--vp-bg);
 }
 
 body {
   @apply bg-bg text-ink font-sans antialiased;
+  overflow-x: clip;
   overscroll-behavior-y: none;
 }
 
