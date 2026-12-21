@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Crown, Infinity as InfinityIcon, LockOpen, PartyPopper, Pencil, Sparkles, Wrench, X } from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { appConfig } from "@/config/app.config";
+import { appConfig, type ProPlanId } from "@/config/app.config";
 import { brl } from "@/lib/game/pricing";
 import { SQUARE_WIDTHS } from "@/lib/images";
 import { track } from "@/lib/analytics";
@@ -37,7 +37,7 @@ const FREE_NOTE = "Grátis pra sempre: Fases 0 e 1, Módulo 3, a Aula 4.1 de deg
 export function PaywallProvider({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState<string | undefined>();
-  const [plan, setPlan] = useState<"yearly" | "monthly">("yearly");
+  const [plan, setPlan] = useState<ProPlanId>("yearly");
   const [view, setView] = useState<"pitch" | "form" | "done">("pitch");
   const { actions } = useProgress();
 
@@ -57,8 +57,19 @@ export function PaywallProvider({ children }: { children: React.ReactNode }) {
   }, [open]);
 
   const value = useMemo(() => ({ openPaywall }), [openPaywall]);
-  const { monthly, yearly, trialDays } = appConfig.pro;
-  const savings = Math.round((1 - yearly / (monthly * 12)) * 100);
+  const { plans, trialDays } = appConfig.pro;
+  // Desconto de cada plano em relação ao mais caro (o sem fidelidade)
+  const fullPrice = Math.max(...plans.map((p) => p.monthly));
+  const planCards = plans.map((p) => {
+    const off = Math.round((1 - p.monthly / fullPrice) * 100);
+    return {
+      id: p.id,
+      label: p.label,
+      price: brl(p.monthly),
+      sub: p.minMonths > 1 ? `Mínimo de ${p.minMonths} meses · ${brl(p.monthly * p.minMonths)} no período` : "Mínimo de 1 mês · cancele quando quiser",
+      tag: off > 0 ? (p.minMonths >= 12 ? `Mais vantajoso · -${off}%` : `-${off}%`) : null,
+    };
+  });
 
   return (
     <Ctx.Provider value={value}>
@@ -179,12 +190,7 @@ export function PaywallProvider({ children }: { children: React.ReactNode }) {
                     <p className="mt-4 rounded-2xl bg-slate-50 p-3 text-xs font-semibold leading-snug text-muted">{FREE_NOTE}</p>
 
                     <div className="mt-5 space-y-2.5">
-                      {(
-                        [
-                          { id: "yearly", label: "Anual", price: `${brl(yearly / 12)}/mês`, sub: `${brl(yearly)} por ano`, tag: `-${savings}%` },
-                          { id: "monthly", label: "Mensal", price: `${brl(monthly)}/mês`, sub: "Cancele quando quiser", tag: null },
-                        ] as const
-                      ).map((p) => {
+                      {planCards.map((p) => {
                         const sel = plan === p.id;
                         return (
                           <button
@@ -207,7 +213,10 @@ export function PaywallProvider({ children }: { children: React.ReactNode }) {
                               <span className="block font-extrabold text-ink">{p.label}</span>
                               <span className="block text-xs font-semibold text-muted">{p.sub}</span>
                             </span>
-                            <span className="font-black text-ink">{p.price}</span>
+                            <span className="shrink-0 text-right">
+                              <span className="block font-black leading-tight text-ink">{p.price}</span>
+                              <span className="block text-[11px] font-bold text-muted">por mês</span>
+                            </span>
                             {p.tag && (
                               <span className="absolute -top-2.5 right-4 rounded-full bg-accent-dark px-2 py-0.5 text-[11px] font-black text-white">
                                 {p.tag}
@@ -277,7 +286,7 @@ const inputCls = (bad?: boolean | string) =>
     bad ? "border-danger" : "border-line",
   );
 
-function WaitlistForm({ plan, context, onDone }: { plan: "yearly" | "monthly"; context?: string; onDone: () => void }) {
+function WaitlistForm({ plan, context, onDone }: { plan: ProPlanId; context?: string; onDone: () => void }) {
   const saved = typeof window !== "undefined" ? savedWaitlist() : null;
   const [name, setName] = useState(saved?.name ?? "");
   const [phone, setPhone] = useState(saved?.whatsapp ? formatPhone(saved.whatsapp) : "");

@@ -30,7 +30,7 @@ function Stat({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className={cn("flex h-9 items-center gap-1 rounded-xl px-2 text-[15px] font-black transition hover:bg-slate-100 active:scale-95 max-[379px]:px-1", className)}
+      className={cn("flex h-9 items-center gap-1 rounded-xl px-2 text-[15px] font-black transition hover:bg-slate-100 active:scale-95 max-[419px]:gap-0.5 max-[419px]:px-1", className)}
     >
       <motion.span key={bumpKey} initial={{ scale: 1 }} animate={{ scale: [1, 1.4, 1] }} transition={{ duration: 0.5 }} className="flex">
         {icon}
@@ -87,7 +87,7 @@ function InstallButton() {
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ type: "spring", stiffness: 400, damping: 18 }}
-      className="relative mr-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-b-4 border-primary/25 bg-primary-soft text-primary transition-[transform,border-width] duration-75 active:translate-y-0.5 active:border-b-2"
+      className="relative mr-0.5 flex h-9 w-9 shrink-0 max-[419px]:w-8 items-center justify-center rounded-xl border-2 border-b-4 border-primary/25 bg-primary-soft text-primary transition-[transform,border-width] duration-75 active:translate-y-0.5 active:border-b-2"
     >
       <Download size={18} strokeWidth={3} />
       <span aria-hidden className="absolute -right-1 -top-1 flex h-3 w-3">
@@ -109,12 +109,12 @@ export function TopBar({ title }: { title?: string }) {
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-bg/85 pt-[env(safe-area-inset-top)] backdrop-blur-md">
-      <div className="flex h-16 items-center justify-between gap-2 px-4">
+      <div className="flex h-16 items-center justify-between gap-2 px-4 max-[419px]:px-3">
         {title ? (
           <h1 className="min-w-0 truncate text-xl font-black text-ink max-[379px]:text-lg">{title}</h1>
         ) : (
-          // Com o botão de instalar ou a coroa do Pro, em tela estreita fica só o ícone da marca
-          <Logo size={30} textClassName={canInstall || !pro ? "max-[419px]:hidden" : undefined} />
+          // O nome da marca fica sempre; em tela estreita a letra diminui um pouco
+          <Logo size={30} className="min-w-0 gap-1.5 max-[419px]:gap-1" textClassName="truncate max-[419px]:text-[17px] max-[349px]:hidden" />
         )}
         <div className="flex shrink-0 items-center gap-0.5">
           {canInstall && <InstallButton />}
@@ -124,13 +124,13 @@ export function TopBar({ title }: { title?: string }) {
               onClick={() => openPaywall()}
               aria-label={`Conhecer o Pro`}
               title="VendePlay Pro"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xp transition hover:bg-xp-soft active:scale-95"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xp transition hover:bg-xp-soft active:scale-95 max-[419px]:w-8 max-[379px]:hidden"
             >
               <Crown size={22} strokeWidth={2.4} className="fill-xp/30" />
             </button>
           )}
-          {/* Com título, a música sai em tela estreita (continua na Trilha) */}
-          <MusicToggle className={title ? "max-[399px]:hidden" : "max-[339px]:hidden"} />
+          {/* Em tela estreita a música sai do topo (continua no Perfil) */}
+          <MusicToggle className="max-[419px]:hidden" />
           <Stat
             label={`Ofensiva de ${progress.streak.count} ${progress.streak.count === 1 ? "dia" : "dias"}`}
             className={activeToday ? "text-accent" : "text-slate-400"}

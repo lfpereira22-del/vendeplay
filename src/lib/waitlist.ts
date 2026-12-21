@@ -1,4 +1,4 @@
-import { appConfig } from "@/config/app.config";
+import { appConfig, type ProPlanId } from "@/config/app.config";
 import { telemetryEnabled } from "@/lib/analytics";
 import { ensureUserId, getSupabase } from "@/lib/supabase/client";
 
@@ -12,7 +12,7 @@ export interface WaitlistInput {
   whatsapp: string;
   email: string;
   comment?: string;
-  plan?: "yearly" | "monthly";
+  plan?: ProPlanId;
   /** De onde veio (motivo que abriu a tela do Pro). */
   context?: string;
 }
