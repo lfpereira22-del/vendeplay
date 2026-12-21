@@ -114,10 +114,19 @@ export const appConfig = {
      * NEXT_PUBLIC_PRO_GATING = true e publique de novo.
      */
     gating: process.env.NEXT_PUBLIC_PRO_GATING === "true",
-    monthly: 19.9,
-    yearly: 149.9,
+    /**
+     * Planos do Pro (preço por mês e fidelidade mínima em meses).
+     * O `id` vai para a lista de espera (pro_waitlist.plan): não mude os ids.
+     */
+    plans: [
+      { id: "yearly", label: "Plano Anual", monthly: 9.9, minMonths: 12 },
+      { id: "semiannual", label: "Plano Semestral", monthly: 12.9, minMonths: 6 },
+      { id: "monthly", label: "Plano Mensal", monthly: 19.9, minMonths: 1 },
+    ],
     trialDays: 7,
   },
 } as const;
 
 export type ThemeTokens = typeof appConfig.theme;
+export type ProPlan = (typeof appConfig.pro.plans)[number];
+export type ProPlanId = ProPlan["id"];

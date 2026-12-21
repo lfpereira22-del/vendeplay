@@ -72,7 +72,7 @@ interface WaitlistEntry {
   whatsapp: string;
   email: string;
   comment: string | null;
-  plan: "yearly" | "monthly" | null;
+  plan: "yearly" | "semiannual" | "monthly" | null;
   context: string | null;
   user: string;
 }
@@ -624,7 +624,7 @@ function FeedbackList({ feedback }: { feedback: Dashboard["feedback"] }) {
   );
 }
 
-const PLAN_LABEL = { yearly: "Anual", monthly: "Mensal" } as const;
+const PLAN_LABEL = { yearly: "Anual", semiannual: "Semestral", monthly: "Mensal" } as const;
 
 function fmtPhone(d: string) {
   if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
