@@ -95,7 +95,7 @@ export function PaywallProvider({ children }: { children: React.ReactNode }) {
               className="relative flex max-h-[94dvh] w-full max-w-[430px] flex-col overflow-hidden rounded-t-[32px] bg-white"
             >
               {/* Hero */}
-              <div className="relative overflow-hidden bg-gradient-to-br from-primary via-[#6D28D9] to-[#9333EA] px-6 pb-7 pt-6 text-white">
+              <div className="relative shrink-0 overflow-hidden bg-gradient-to-br from-primary via-[#6D28D9] to-[#9333EA] px-6 pb-7 pt-6 text-white">
                 <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-white/10" />
                 <div className="pointer-events-none absolute -bottom-16 -left-8 h-40 w-40 rounded-full bg-accent/30 blur-2xl" />
                 <button
