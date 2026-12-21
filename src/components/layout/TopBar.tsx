@@ -111,12 +111,12 @@ export function TopBar({ title }: { title?: string }) {
     <header className="sticky top-0 z-30 border-b border-line bg-bg/85 pt-[env(safe-area-inset-top)] backdrop-blur-md">
       <div className="flex h-16 items-center justify-between gap-2 px-4">
         {title ? (
-          <h1 className="text-xl font-black text-ink">{title}</h1>
+          <h1 className="min-w-0 truncate text-xl font-black text-ink max-[379px]:text-lg">{title}</h1>
         ) : (
           // Com o botão de instalar ou a coroa do Pro, em tela estreita fica só o ícone da marca
           <Logo size={30} textClassName={canInstall || !pro ? "max-[419px]:hidden" : undefined} />
         )}
-        <div className="flex items-center gap-0.5">
+        <div className="flex shrink-0 items-center gap-0.5">
           {canInstall && <InstallButton />}
           {!pro && (
             <button
@@ -129,7 +129,8 @@ export function TopBar({ title }: { title?: string }) {
               <Crown size={22} strokeWidth={2.4} className="fill-xp/30" />
             </button>
           )}
-          <MusicToggle className="max-[339px]:hidden" />
+          {/* Com título, a música sai em tela estreita (continua na Trilha) */}
+          <MusicToggle className={title ? "max-[399px]:hidden" : "max-[339px]:hidden"} />
           <Stat
             label={`Ofensiva de ${progress.streak.count} ${progress.streak.count === 1 ? "dia" : "dias"}`}
             className={activeToday ? "text-accent" : "text-slate-400"}

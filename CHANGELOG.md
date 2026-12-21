@@ -38,6 +38,13 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
   quando os canais mudarem as regras.
 - Painel: novo número "Usaram a calculadora" (evento `tool_use`).
 
+## Beta 2.2.1 · 21/12/2026 (correção no celular)
+
+- **Calculadora no celular:** em telas de até 390 px o cabeçalho (título + instalar + música + contadores)
+  passava da largura da tela; o navegador reduzia o zoom e o menu de baixo sumia, parecendo que a
+  calculadora não carregava. Agora o título encolhe, a música sai do cabeçalho em tela estreita nas
+  páginas com título e nenhuma página consegue ficar mais larga que a tela (`overflow-x: clip`).
+
 ## Beta 2.2 · 20/12/2026 (novo visual do Léo e capas)
 
 - **Imagens (lote 3):** lista completa do que falta em `docs/imagens-lote-3.md` (52 imagens, com prompts).
