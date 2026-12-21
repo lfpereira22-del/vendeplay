@@ -27,11 +27,6 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 
 ## Em desenvolvimento (próxima versão)
 
-- **Preços do Pro** na tela do Pro, com 3 planos (`appConfig.pro.plans`): Anual R$ 9,90/mês (mínimo 12 meses),
-  Semestral R$ 12,90/mês (mínimo 6 meses) e Mensal R$ 19,90/mês (mínimo 1 mês). A lista de espera aceita o
-  plano semestral (migração `20261221_pro_plano_semestral.sql`, já aplicada) e o painel mostra "Semestral".
-- **Nome VendePlay de volta no topo** ao lado do logo em celulares de 350 px ou mais. Para caber: em tela
-  estreita a música sai do topo (continua no Perfil), os contadores ficam mais juntos e a coroa some abaixo de 380 px.
 - **Calculadora de Preço** (`/calculadora`, aba "Calcular" no menu de baixo): a pessoa informa
   custo do produto, embalagem, outros custos e imposto (MEI, Simples 4%, 6% ou outro), escolhe
   os canais (Mercado Livre Clássico e Premium, Shopee, TikTok Shop, Amazon, Magalu, loja própria,
@@ -42,6 +37,14 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 - Taxas de referência em `src/lib/tools/pricing-channels.ts` (dezembro de 2026). Revisar
   quando os canais mudarem as regras.
 - Painel: novo número "Usaram a calculadora" (evento `tool_use`).
+
+## Beta 2.3 · 21/12/2026 (preços do Pro e nome no topo)
+
+- **Preços do Pro** na tela do Pro, com 3 planos (`appConfig.pro.plans`): Anual R$ 9,90/mês (mínimo 12 meses),
+  Semestral R$ 12,90/mês (mínimo 6 meses) e Mensal R$ 19,90/mês (mínimo 1 mês). A lista de espera aceita o
+  plano semestral (migração `20261221_pro_plano_semestral.sql`, já aplicada) e o painel mostra "Semestral".
+- **Nome VendePlay de volta no topo** ao lado do logo em celulares de 350 px ou mais. Para caber: em tela
+  estreita a música sai do topo (continua no Perfil), os contadores ficam mais juntos e a coroa some abaixo de 380 px.
 
 ## Beta 2.2.1 · 21/12/2026 (correção no celular)
 
