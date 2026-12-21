@@ -48,7 +48,9 @@ export function ProCard() {
         </span>
         <span className="min-w-0 flex-1">
           <span className="block font-black text-ink">Conheça o {appConfig.name} Pro</span>
-          <span className="block truncate text-xs font-bold text-muted">Tudo liberado e vidas sem limite · a partir de {brl(FROM)}/mês</span>
+          <span className="block text-xs font-bold leading-snug text-muted">
+            Tudo liberado e vidas sem limite · a partir de <span className="whitespace-nowrap text-xp-dark">{brl(FROM)}/mês</span>
+          </span>
         </span>
         <ChevronRight size={22} strokeWidth={3} className="shrink-0 text-xp-dark" />
       </button>
