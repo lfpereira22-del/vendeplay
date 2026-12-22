@@ -188,6 +188,8 @@ export const voiceLeo: MentorVoice = {
       "Lembra: faturamento é vaidade, lucro é sanidade. E você tá aprendendo a lucrar.",
       "Sonhar grande é ótimo. Planejar com números é o que faz o sonho virar loja.",
       "O céu é o limite, mas o caminho é uma aula de cada vez. 🚀",
+      "Na live, quem pergunta já quer comprar. Responde pelo nome e mostra na câmera!",
+      "Primeira live com 5 pessoas? Ótimo: são 5 clientes ouvindo só você. Todo mundo começa assim.",
     ],
     tipIntro: ["Anota essa:", "Dica rápida:", "Você sabia?", "Palavra do dia:"],
     nextLesson: ["Sua próxima aula é **{aula}**. Bora?", "Eu iria agora na **{aula}**. Leva uns 5 minutos!", "Próxima parada: **{aula}**. Tô contigo!"],

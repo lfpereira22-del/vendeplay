@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/Button";
 export function toolSourceName(tool: ToolId): string {
   const ref = toolSource(tool);
   if (!ref) return "a trilha";
-  if (ref.lesson.kind === "boss") return `o Chefão do Módulo ${ref.module.number}`;
+  if (ref.lesson.kind === "boss") return ref.module.bonus ? "o Chefão do Bônus" : `o Chefão do Módulo ${ref.module.number}`;
   const n = allLessons.filter((r) => r.lesson.kind === "challenge").findIndex((r) => r.lesson.id === ref.lesson.id) + 1;
   return `o Desafio de Escala ${n}`;
 }

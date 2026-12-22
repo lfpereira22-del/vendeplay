@@ -442,6 +442,7 @@ export interface V2ModuleMeta {
   icon: IconKey;
   cover?: string;
   starter?: Module["starter"];
+  bonus?: boolean;
   /** Uma entrada por aula do módulo, pela id do formato 2.0. */
   lessons: Record<string, V2LessonMeta>;
 }
@@ -456,6 +457,7 @@ export function fromV2Module(m: V2Module, meta: V2ModuleMeta): Module {
     cover: meta.cover,
     access: m.access,
     starter: meta.starter,
+    bonus: meta.bonus,
     lessons: m.lessons.map((l): Lesson => {
       const lm = meta.lessons[l.id];
       if (!lm) throw new Error(`Conteúdo 2.0: falta a ficha da aula "${l.id}" no módulo ${m.id}`);

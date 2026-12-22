@@ -460,3 +460,49 @@ ser o mesmo personagem: só muda a expressão e o gesto. Salve em `public/images
 ```
 3D animated character portrait, exactly the same character, outfit and style as the reference: mildly worried but supportive expression, eyebrows tilted up, small reassuring smile, one hand raised in a calm "easy, we got this" gesture. Head and shoulders, centered, soft studio lighting, clean light lavender background (#EEF2FF). No text, no logos. Square 1:1.
 ```
+
+---
+
+## Lote V · Bônus Live Commerce (Beta 2.7)
+
+Salve em `public/images/` em WebP. Enquanto o arquivo não existir, o app mostra o ícone
+(câmera de vídeo, balões de conversa...), então pode subir um de cada vez.
+
+### V1 · `capa-live` — capa do bônus (quadrado 1:1, 256 px)
+Fica no canto do cartão roxo do módulo, como as outras capas.
+```
+3D clay render icon-style illustration of a smartphone on a small tripod showing a red "live" dot, a ring light glowing behind it, a cardboard box and a thermal bottle on a small table in front, a few floating chat bubbles and hearts in orange and emerald, centered, generous empty space, solid flat indigo background (#4F46E5) so it blends into a purple card. No text, no letters, no numbers. Square 1:1.
+```
+
+**Antes do V2**, anexe a imagem `pill-kits` e use o mesmo pedido da série F (ícones redondos
+pequenos, fundo lavanda #EEF2FF, um objeto só no centro).
+
+### V2 · `trilha-live-1` — Por que a Live Vende Tanto
+```
+3D clay render icon: a smartphone with a glowing red record dot on the screen and a small shopping bag popping out of it. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### V3 · `trilha-live-2` — Preparando a Live Campeã
+```
+3D clay render icon: a round ring light with a smartphone clipped in the middle, on a short tripod. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### V4 · `trilha-live-3` — Ao Vivo: Convertendo o Chat
+```
+3D clay render icon: three stacked chat bubbles in indigo, orange and emerald, the top one with a small heart. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### V5 · `trilha-live-4` — Criadores e Afiliados na Live
+```
+3D clay render icon: two smartphones side by side connected by a small golden coin bridge, each phone showing a tiny person silhouette. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### V6 · `trilha-live-boss` — Chefão: A Live da Virada
+```
+3D clay render icon: a golden star wearing a tiny headset microphone, standing on a small stage with a red live dot light. Single centered object group inside the middle 60% of the frame, bold simple shapes, soft studio lighting, solid flat very light lavender background (#EEF2FF). No text, no letters, no numbers. Square 1:1.
+```
+
+### V7 · `medalha-estrela-live` — medalha Estrela da Live (256 px)
+```
+3D clay render of a round golden medal with an indigo and red ribbon, the medal face shows an embossed star in front of a small video camera with a red dot, glossy rim, a few sparkles. Soft studio lighting, centered, generous empty space, clean off-white background (#F8FAFC). No text, no letters, no numbers. Square 1:1.
+```

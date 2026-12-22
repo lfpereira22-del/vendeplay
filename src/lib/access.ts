@@ -5,7 +5,7 @@
  * Funções PURAS: recebem o progresso e respondem o que a pessoa pode abrir.
  *
  * Matriz (com `appConfig.pro.gating` ligado):
- * - Grátis: Fase 0, Fase 1 (M1–M2), Módulo 3 e a Aula 4.1 (degustação do M4).
+ * - Grátis: Fase 0, Fase 1 (M1–M2), Módulo 3, a Aula 4.1 (degustação do M4) e a L.1 do bônus de Live.
  * - Pro: o resto do M4 (com o Desafio de Escala 1), Fases 3 e 4, vidas
  *   ilimitadas, revisão inteligente e as ferramentas desbloqueáveis.
  * - Capítulos de abertura: sempre abertos (prévia de todas as fases).

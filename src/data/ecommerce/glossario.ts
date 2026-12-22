@@ -1,5 +1,5 @@
 /**
- * DICIONÁRIO DO VENDEDOR (Beta 2.0) — 30 termos essenciais.
+ * DICIONÁRIO DO VENDEDOR (Beta 2.0) — 32 termos essenciais.
  * Os `moduleId` seguem a numeração da Beta 2.0 (m0 a m9).
  * A busca e o selo "Já visto na trilha" ficam em src/lib/content/glossary.ts.
  */
@@ -267,6 +267,33 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     commonMistake:
       "Postar vídeo parado só girando o produto com música genérica — sem mostrar a dor real nos primeiros 3 segundos, o público desliza para o próximo vídeo.",
   },
+  {
+    id: "live-commerce",
+    term: "Live Commerce",
+    shortName: "Vender ao vivo, com o chat comprando",
+    category: "anuncios",
+    phaseOrder: 2,
+    moduleId: "mlive",
+    synonyms: ["live", "ao vivo", "live shopping", "tiktok live", "shopee live", "instagram live", "transmissao"],
+    oneLineDef:
+      "É vender numa transmissão ao vivo: você mostra o produto funcionando, responde o chat na hora e o cliente compra sem sair da live (no TikTok Shop e na Shopee).",
+    realExample:
+      "Numa live de 30 minutos na Shopee, você mostra 3 garrafas térmicas, responde \"mantém quente quanto tempo?\" com um termômetro na câmera e vende 25 unidades com o cupom LIVE10.",
+    commonMistake: 'Abrir a live e ficar minutos "esperando o pessoal entrar": quem chega vê a tela parada e vai embora. Comece já mostrando o produto e a oferta.',
+  },
+  {
+    id: "afiliado",
+    term: "Afiliado (criador afiliado)",
+    shortName: "Quem divulga e ganha por venda",
+    category: "anuncios",
+    phaseOrder: 2,
+    moduleId: "mlive",
+    synonyms: ["afiliados", "criador", "creator", "influenciador", "comissao de afiliado", "parceiro"],
+    oneLineDef: "É a pessoa que faz vídeo ou live dos seus produtos e ganha uma comissão, que você define, só quando a venda acontece.",
+    realExample:
+      "Você oferece 15% para criadores no TikTok Shop. Uma criadora de rotina faz live da sua garrafa de R$ 69 e vende 40 unidades: ela recebe R$ 10,35 por venda.",
+    commonMistake: "Esquecer a comissão da afiliada na conta do preço: somada à taxa da plataforma e ao programa de frete, ela pode engolir todo o lucro.",
+  },
 
   // =========================================================
   // FASE 3 · OPERAÇÃO BLINDADA (M5, M6 e M7)
@@ -467,6 +494,8 @@ export const GLOSSARY_SEEN_IN: Record<string, string[]> = {
   "curva-abc": ["2-2"],
   "ticket-medio": ["2-3"],
   "social-commerce": ["2-4"],
+  "live-commerce": ["2-4", "live-1", "live-3"],
+  afiliado: ["live-4"],
   ltv: ["3-2"],
   "sla-expedicao": ["3-3"],
   erp: ["3-4"],

@@ -1,6 +1,7 @@
 "use client";
 
 import { DailyGoalCard } from "@/components/home/DailyGoalCard";
+import { NewsHomeCard } from "@/components/home/NewsHomeCard";
 import { MentorGreeting } from "@/components/mentor/MentorGreeting";
 import { ProCard } from "@/components/home/ProCard";
 import { ReviewCard } from "@/components/home/ReviewCard";
@@ -18,6 +19,7 @@ export default function HomePage() {
         <MentorGreeting />
         <DailyGoalCard />
         <ReviewCard />
+        <NewsHomeCard />
         <ProCard />
         <div className="mt-6">
           <TrackMap />

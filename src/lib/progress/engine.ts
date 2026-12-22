@@ -141,10 +141,10 @@ export function isAdvanced(p: UserProgress): boolean {
   return !!level && (track.onboarding.advancedLevels ?? []).includes(level);
 }
 
-/** Sequência obrigatória da trilha: sem desafios e, se não for obrigatório, sem o módulo de base. */
+/** Sequência obrigatória da trilha: sem desafios, sem módulos bônus e, se não for obrigatório, sem o módulo de base. */
 function requiredChain(p: UserProgress) {
   const withStarter = starterRequired(p);
-  return allLessons.filter((r) => r.lesson.kind !== "challenge" && (!r.module.starter || withStarter));
+  return allLessons.filter((r) => r.lesson.kind !== "challenge" && !r.module.bonus && (!r.module.starter || withStarter));
 }
 
 export function lessonStatus(p: UserProgress, lessonId: string): LessonStatus {
@@ -163,7 +163,7 @@ export function lessonStatus(p: UserProgress, lessonId: string): LessonStatus {
   const chain = requiredChain(p);
   const pos = chain.findIndex((r) => r.lesson.id === lessonId);
   if (pos === -1) {
-    // Módulo de base opcional: segue a ordem só dentro dele
+    // Módulo de base opcional ou módulo bônus: segue a ordem só dentro dele
     const inModule = module.lessons.filter((l) => l.kind !== "challenge");
     const prev = inModule[inModule.findIndex((l) => l.id === lessonId) - 1];
     return !prev || p.completedLessons[prev.id] ? "current" : "locked";
@@ -176,6 +176,14 @@ export function lessonStatus(p: UserProgress, lessonId: string): LessonStatus {
 }
 
 /** Marca o capítulo de abertura da fase como lido. */
+/** XP por ler um artigo das Novidades até o fim (uma vez por artigo). */
+export const NEWS_XP = 10;
+
+export function readNews(p: UserProgress, slug: string, now = new Date()): UserProgress {
+  if (p.newsRead?.[slug]) return p;
+  return { ...addXp(p, NEWS_XP, now), newsRead: { ...p.newsRead, [slug]: now.toISOString() } };
+}
+
 export function seeChapter(p: UserProgress, phaseId: string, now = new Date()): UserProgress {
   if (p.chapters?.[phaseId]) return p;
   return { ...p, chapters: { ...p.chapters, [phaseId]: now.toISOString() } };

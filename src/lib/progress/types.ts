@@ -37,6 +37,8 @@ export interface UserProgress {
   pro: { active: boolean; waitlist: boolean };
   /** Capítulos de abertura já lidos: id da fase → quando (ISO). Opcional: progresso antigo não tem. */
   chapters?: Record<string, string>;
+  /** Artigos da seção Novidades lidos até o fim: slug → quando (ISO). Dá XP uma vez só. */
+  newsRead?: Record<string, string>;
   stats: { answered: number; correct: number };
   /**
    * Acertos e erros por habilidade (Revisão Inteligente). Opcional: progresso
