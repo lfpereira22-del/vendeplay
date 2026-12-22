@@ -27,14 +27,6 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 
 ## Em desenvolvimento (próxima versão)
 
-- **Calculadora, 5 melhorias** (sugestões 1 a 5 de `docs/calculadora-pesquisa.md`):
-  - **Preço mínimo** (lucro zero) e **markup** (quantas vezes o preço cobre o custo) em cada canal.
-  - **Perdas e devoluções (%)** no custo do produto, que entram na conta e no preço ideal.
-  - **Vendas por mês** (opcional): cada canal mostra quanto sobra no mês.
-  - **Reputação no Mercado Livre** (verde ou nova, amarela, laranja ou vermelha): o frete grátis a partir
-    de R$ 79 fica cerca de 20% mais caro na amarela e o dobro na laranja/vermelha. Só vale para as
-    taxas padrão; quem ajustou o frete à mão fica com o valor que digitou.
-
 - **Calculadora de Preço** (`/calculadora`, aba "Calcular" no menu de baixo): a pessoa informa
   custo do produto, embalagem, outros custos e imposto (MEI, Simples 4%, 6% ou outro), escolhe
   os canais (Mercado Livre Clássico e Premium, Shopee, TikTok Shop, Amazon, Magalu, loja própria,
@@ -45,6 +37,16 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 - Taxas de referência em `src/lib/tools/pricing-channels.ts` (dezembro de 2026). Revisar
   quando os canais mudarem as regras.
 - Painel: novo número "Usaram a calculadora" (evento `tool_use`).
+
+## Beta 2.6 · 22/12/2026 (calculadora: preço mínimo, markup, perdas, mês e reputação)
+
+- **Calculadora, 5 melhorias** (sugestões 1 a 5 de `docs/calculadora-pesquisa.md`):
+  - **Preço mínimo** (lucro zero) e **markup** (quantas vezes o preço cobre o custo) em cada canal.
+  - **Perdas e devoluções (%)** no custo do produto, que entram na conta e no preço ideal.
+  - **Vendas por mês** (opcional): cada canal mostra quanto sobra no mês.
+  - **Reputação no Mercado Livre** (verde ou nova, amarela, laranja ou vermelha): o frete grátis a partir
+    de R$ 79 fica cerca de 20% mais caro na amarela e o dobro na laranja/vermelha. Só vale para as
+    taxas padrão; quem ajustou o frete à mão fica com o valor que digitou.
 
 ## Beta 2.5 · 22/12/2026 (calculadora com as taxas de dezembro)
 
