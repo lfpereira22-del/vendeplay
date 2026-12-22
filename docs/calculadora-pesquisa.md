@@ -115,7 +115,7 @@ Outras referências: [JivoChat (comparativo)](https://www.jivochat.com.br/blog/e
 
 ## 4. Melhorias sugeridas (por prioridade)
 
-**Rápidas e de alto impacto**
+**Rápidas e de alto impacto** (feitas na Beta 2.6)
 1. **Preço mínimo (lucro zero)** em cada canal, junto do preço ideal. Quase todas as concorrentes têm.
 2. **Markup ao lado da margem** ("margem de 20% = markup de 2,0x sobre o custo"). Ensina e evita o erro
    mais comum (markup de 50% não é margem de 50%).
