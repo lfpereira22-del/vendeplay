@@ -450,6 +450,11 @@ export interface Module {
    * para os outros aparece recolhido como "opcional".
    */
   starter?: { requiredForLevels: string[] };
+  /**
+   * Módulo bônus (ex.: Live Commerce): aparece na fase com o selo "Bônus" e fica
+   * fora da sequência obrigatória. A ordem vale só dentro dele.
+   */
+  bonus?: boolean;
   /** Módulo ainda incompleto: aviso no fim do mapa (ex.: "Mais 3 aulas e o Chefão chegam em breve"). */
   comingSoon?: string;
   lessons: Lesson[];
@@ -513,6 +518,38 @@ export interface OnboardingOption {
   icon: IconKey;
 }
 
+/* ------------------------------ Novidades ------------------------------ */
+
+export type NewsTag = "taxas" | "dicas" | "tendencias" | "datas" | "impostos";
+
+export type NewsBlock =
+  | { type: "p"; text: string }
+  | { type: "h"; text: string }
+  | { type: "list"; items: string[] }
+  | { type: "callout"; callout: Callout };
+
+/** Artigo curto da seção Novidades: leitura de 2 a 3 minutos, com fontes. */
+export interface NewsArticle {
+  /** Endereço: /novidades/<slug>. Não mude depois de publicado (links compartilhados). */
+  slug: string;
+  title: string;
+  /** Uma frase: aparece no cartão e no Google. */
+  summary: string;
+  tag: NewsTag;
+  /** Data de publicação (AAAA-MM-DD). */
+  date: string;
+  readMinutes: number;
+  icon: IconKey;
+  /** "Em 30 segundos": 3 frases que resumem tudo. Use **negrito**. */
+  quick: string[];
+  body: NewsBlock[];
+  /** "Como aplicar hoje": passos práticos. */
+  apply: string[];
+  /** Botão para uma aula ou ferramenta do app (texto curto: até 22 letras). */
+  cta?: { label: string; href: string };
+  sources: { name: string; url: string }[];
+}
+
 export interface Track {
   id: string;
   appName: string;
@@ -542,6 +579,8 @@ export interface Track {
   /** Ferramentas práticas liberadas como prêmio (Checklist e Simulador de DRE). */
   tools?: TrackTools;
   /** Dicionário do Vendedor. */
+  /** Seção Novidades (artigos curtos), do mais novo para o mais antigo. */
+  news?: NewsArticle[];
   glossary?: {
     categories: { id: GlossaryCategory | "todos"; label: string }[];
     terms: GlossaryTerm[];

@@ -162,7 +162,7 @@ function ModuleSection({ module }: { module: Module }) {
   const showMap = !optional || expanded;
   const ModIcon = getIcon(module.icon);
   const height = module.lessons.length * ROW_H + 24;
-  const moduleName = `Módulo ${module.number}`;
+  const moduleName = module.bonus ? "Bônus" : `Módulo ${module.number}`;
 
   useEffect(() => {
     if (scrolled.current || !currentRef.current) return;

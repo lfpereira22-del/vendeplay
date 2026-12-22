@@ -46,7 +46,7 @@ export const fasesEcommerce: Phase[] = [
     subtitle: "Na internet o cliente compra o seu anúncio",
     icon: "megaphone",
     access: "partial",
-    moduleIds: ["m3", "m4"],
+    moduleIds: ["m3", "m4", "mlive"],
     chapter: {
       headline: "Na internet o cliente não toca no produto: ele compra o seu anúncio",
       heroImage: "/images/fase-2.webp",

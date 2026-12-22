@@ -25,14 +25,15 @@ export function usePaywall() {
 }
 
 const BENEFITS = [
-  { icon: LockOpen, title: "A trilha inteira liberada", text: "Módulo 4 completo e as Fases 3 e 4: operação, Ads, curva ABC, DRE e escala", cls: "bg-primary" },
+  { icon: LockOpen, title: "A trilha inteira liberada", text: "Módulo 4 completo, o bônus de Live Commerce e as Fases 3 e 4: operação, Ads, DRE e escala", cls: "bg-primary" },
   { icon: InfinityIcon, title: "Vidas ilimitadas", text: "Erre à vontade, aprenda no seu ritmo", cls: "bg-danger" },
   { icon: Sparkles, title: "Revisão Inteligente", text: "Treinos focados nos seus pontos fracos", cls: "bg-xp" },
   { icon: Wrench, title: "Ferramentas de prêmio", text: "Checklist Anti-Erro de expedição e Simulador de DRE & Escala", cls: "bg-success" },
 ];
 
 /** O que continua grátis (mostrado embaixo dos benefícios). */
-const FREE_NOTE = "Grátis pra sempre: Fases 0 e 1, Módulo 3, a Aula 4.1 de degustação, o Dicionário e a Calculadora de Preço.";
+const FREE_NOTE =
+  "Grátis pra sempre: Fases 0 e 1, Módulo 3, a Aula 4.1 de degustação, a 1ª aula de Live Commerce, o Dicionário e a Calculadora de Preço.";
 
 export function PaywallProvider({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);

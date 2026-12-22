@@ -3,11 +3,13 @@ import { fasesEcommerce } from "./ecommerce/fases";
 import { ferramentasEcommerce } from "./ecommerce/ferramentas";
 import { voiceLeo } from "./ecommerce/leo";
 import { GLOSSARY_CATEGORIES, GLOSSARY_SEEN_IN, GLOSSARY_TERMS } from "./ecommerce/glossario";
+import { NEWS } from "./ecommerce/novidades";
 import { modulo0 } from "./ecommerce/modulo-0";
 import { modulo1 } from "./ecommerce/modulo-1";
 import { modulo2 } from "./ecommerce/modulo-2";
 import { modulo3 } from "./ecommerce/modulo-3";
 import { modulo4 } from "./ecommerce/modulo-4";
+import { moduloLive } from "./ecommerce/modulo-live";
 import { modulo5 } from "./ecommerce/modulo-5";
 import { modulo6 } from "./ecommerce/modulo-6";
 import { modulo7 } from "./ecommerce/modulo-7";
@@ -61,10 +63,11 @@ export const trackEcommerce: Track = {
 
   phases: fasesEcommerce,
   tools: ferramentasEcommerce,
+  news: NEWS,
   glossary: { categories: GLOSSARY_CATEGORIES, terms: GLOSSARY_TERMS, seenIn: GLOSSARY_SEEN_IN },
   /**
    * Módulos na ordem da trilha (Beta 2.0). Cada um em ./ecommerce/modulo-N.ts.
    * As aulas antigas mudaram de módulo na Sprint 3A, mas os ids continuam os mesmos.
    */
-  modules: [modulo0, modulo1, modulo2, modulo3, modulo4, modulo5, modulo6, modulo7, modulo8, modulo9],
+  modules: [modulo0, modulo1, modulo2, modulo3, modulo4, moduloLive, modulo5, modulo6, modulo7, modulo8, modulo9],
 };

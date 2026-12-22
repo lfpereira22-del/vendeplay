@@ -24,6 +24,8 @@ interface ProgressContextValue {
     skipStarter: () => void;
     /** Marca o capítulo de abertura da fase como lido. */
     seeChapter: (phaseId: string) => void;
+    /** Leu um artigo das Novidades até o fim: +10 XP na primeira vez. */
+    readNews: (slug: string) => void;
     reset: () => Promise<void>;
   };
 }
@@ -97,6 +99,8 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       skipStarter: () => update((p) => ({ ...p, onboarding: { ...p.onboarding, skipStarter: true } })),
 
       seeChapter: (phaseId) => update((p) => engine.seeChapter(p, phaseId)),
+
+      readNews: (slug) => update((p) => engine.readNews(p, slug)),
 
       reset: async () => {
         await repo.current?.reset();

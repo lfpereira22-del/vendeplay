@@ -27,6 +27,24 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 
 ## Em desenvolvimento (próxima versão)
 
+### Live Commerce e Novidades (para a Beta 2.7)
+
+- **Bônus Live Commerce** (Fase 2, depois do Módulo 4): 5 aulas sobre vender ao vivo no
+  TikTok Shop, na Shopee e no Instagram. A L.1 é grátis, e as outras e o Chefão "A Live da Virada"
+  (medalha Estrela da Live) são Pro. É bônus: não trava a trilha principal, e a ordem
+  vale só dentro dele (`bonus: true` no módulo, fora da sequência obrigatória do motor).
+  Conteúdo em `src/data/ecommerce/v2/modulo-live.ts`.
+- **Dicionário**: 2 termos novos, Live Commerce e Afiliado (32 no total).
+- **Novidades** (`/novidades`, nova aba no menu de baixo): artigos curtos com "Em 30
+  segundos", "Como aplicar hoje", botão para a aula ou a Calculadora, fontes e botão de
+  compartilhar. Ler até o fim dá +10 XP (uma vez por artigo, salvo no progresso).
+  Bolinha vermelha no menu e cartão na Trilha quando há artigo novo. Cada artigo tem
+  endereço próprio para mandar no WhatsApp, e quem ainda não usa o app vê o convite "Começar grátis".
+  6 artigos de estreia: frete do Mercado Livre, degrau dos R$ 80 da Shopee, comissão do
+  TikTok Shop, primeira live em 7 passos, vender em janeiro e Reforma Tributária para MEI.
+  Como publicar um novo: `docs/live-e-novidades.md`.
+- Imagens novas para gerar: Lote V em `docs/prompts-imagens.md` (capa, 5 ilhas e medalha).
+
 - **Calculadora de Preço** (`/calculadora`, aba "Calcular" no menu de baixo): a pessoa informa
   custo do produto, embalagem, outros custos e imposto (MEI, Simples 4%, 6% ou outro), escolhe
   os canais (Mercado Livre Clássico e Premium, Shopee, TikTok Shop, Amazon, Magalu, loja própria,
