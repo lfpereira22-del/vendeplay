@@ -27,17 +27,6 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 
 ## Em desenvolvimento (próxima versão)
 
-- **Calculadora com as taxas de dezembro de 2026** (pesquisa e fontes em `docs/calculadora-pesquisa.md`):
-  - Mercado Livre: desde março de 2026 o envio por Full, Coleta ou Agência cobra um custo de envio em toda
-    venda, por faixa de preço. Saiu o "R$ 6,50 abaixo de R$ 79 + R$ 22 de frete" e entrou a tabela de 8
-    faixas (pacote de 0,5 a 1 kg, reputação verde): R$ 6,05 a R$ 8,45 abaixo de R$ 79 e R$ 14,45 a R$ 24,45
-    a partir de R$ 79. O frete agora aceita várias faixas (`shipping: ShipBand[]`); taxas ajustadas no
-    formato antigo são convertidas sozinhas (`normalizeFees`).
-  - Novo canal: **Shein** (16%). Shopee e TikTok Shop conferidos (sem mudança). Notas de Amazon, Magalu
-    e venda direta atualizadas.
-  - Mais clareza: "O canal fica com R$ X (Y% do preço)", percentual em cada linha da conta e o quadro
-    **"Tabela de taxas"** de cada canal com todas as faixas e a do preço atual em destaque.
-
 - **Calculadora de Preço** (`/calculadora`, aba "Calcular" no menu de baixo): a pessoa informa
   custo do produto, embalagem, outros custos e imposto (MEI, Simples 4%, 6% ou outro), escolhe
   os canais (Mercado Livre Clássico e Premium, Shopee, TikTok Shop, Amazon, Magalu, loja própria,
@@ -48,6 +37,19 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 - Taxas de referência em `src/lib/tools/pricing-channels.ts` (dezembro de 2026). Revisar
   quando os canais mudarem as regras.
 - Painel: novo número "Usaram a calculadora" (evento `tool_use`).
+
+## Beta 2.5 · 22/12/2026 (calculadora com as taxas de dezembro)
+
+- **Calculadora com as taxas de dezembro de 2026** (pesquisa e fontes em `docs/calculadora-pesquisa.md`):
+  - Mercado Livre: desde março de 2026 o envio por Full, Coleta ou Agência cobra um custo de envio em toda
+    venda, por faixa de preço. Saiu o "R$ 6,50 abaixo de R$ 79 + R$ 22 de frete" e entrou a tabela de 8
+    faixas (pacote de 0,5 a 1 kg, reputação verde): R$ 6,05 a R$ 8,45 abaixo de R$ 79 e R$ 14,45 a R$ 24,45
+    a partir de R$ 79. O frete agora aceita várias faixas (`shipping: ShipBand[]`); taxas ajustadas no
+    formato antigo são convertidas sozinhas (`normalizeFees`).
+  - Novo canal: **Shein** (16%). Shopee e TikTok Shop conferidos (sem mudança). Notas de Amazon, Magalu
+    e venda direta atualizadas.
+  - Mais clareza: "O canal fica com R$ X (Y% do preço)", percentual em cada linha da conta e o quadro
+    **"Tabela de taxas"** de cada canal com todas as faixas e a do preço atual em destaque.
 
 ## Beta 2.4 · 22/12/2026 (momentos do Pro e música flutuante)
 
