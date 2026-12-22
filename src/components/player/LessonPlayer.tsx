@@ -24,6 +24,7 @@ import { ProgressBar } from "@/components/ui/ProgressBar";
 import { BossReputationBar } from "./BossReputationBar";
 import { CompletionScreen, type CompletionData } from "./CompletionScreen";
 import { FeedbackSheet } from "./FeedbackSheet";
+import { markProMoment, PRO_MOMENT_MIN_LESSONS } from "@/lib/proMoments";
 
 const DEFAULT_BOSS: BossConfig = { startReputation: 50, passReputation: 70, correctDelta: 15, wrongDelta: 15 };
 const clampRep = (v: number) => Math.max(0, Math.min(100, v));
@@ -128,6 +129,12 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
       const tool = passed && lesson.reward?.tool ? { ...TOOLS[lesson.reward.tool], isNew: !progress.completedLessons[lesson.id] } : undefined;
       const xp = passed ? engine.calcLessonXp(finalScore.correct, finalScore.total, lesson.xpReward) : finalScore.correct * appConfig.game.xpPerCorrect;
       actions.completeLesson({ lessonId: lesson.id, xp, accuracy, passed });
+      // Boa hora pra mostrar o Pro quando voltar pra Trilha (a regra de frequência fica em proMoments)
+      if (passed) {
+        const doneCount = Object.keys(progress.completedLessons).length + (progress.completedLessons[lesson.id] ? 0 : 1);
+        if (lesson.kind === "boss") markProMoment("boss");
+        else if (doneCount >= PRO_MOMENT_MIN_LESSONS) markProMoment("lessons");
+      }
       track("lesson_complete", {
         lessonId: lesson.id,
         props: { ...stats, xp, passed, reputation: bossCfg ? rep : undefined, first_time: !progress.completedLessons[lesson.id] },

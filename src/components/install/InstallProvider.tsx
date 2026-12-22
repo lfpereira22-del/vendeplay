@@ -102,6 +102,8 @@ export function InstallProvider({ children }: { children: React.ReactNode }) {
     if (!canAutoPrompt()) return;
     const t = setTimeout(() => {
       try {
+        // Um "momento do Pro" pode ter aberto antes: então o convite fica pra próxima visita
+        if (sessionStorage.getItem("vp:install-asked")) return;
         sessionStorage.setItem("vp:install-asked", "1");
       } catch {}
       openInstall("auto");

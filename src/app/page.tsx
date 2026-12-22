@@ -2,6 +2,7 @@
 
 import { DailyGoalCard } from "@/components/home/DailyGoalCard";
 import { MentorGreeting } from "@/components/mentor/MentorGreeting";
+import { ProCard } from "@/components/home/ProCard";
 import { ReviewCard } from "@/components/home/ReviewCard";
 import { AppFooter } from "@/components/layout/AppFooter";
 import { BottomNav } from "@/components/layout/BottomNav";
@@ -17,6 +18,7 @@ export default function HomePage() {
         <MentorGreeting />
         <DailyGoalCard />
         <ReviewCard />
+        <ProCard />
         <div className="mt-6">
           <TrackMap />
         </div>

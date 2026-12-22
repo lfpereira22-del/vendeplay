@@ -38,6 +38,17 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
   quando os canais mudarem as regras.
 - Painel: novo número "Usaram a calculadora" (evento `tool_use`).
 
+## Beta 2.4 · 22/12/2026 (momentos do Pro e música flutuante)
+
+- **Momentos do Pro** (`src/lib/proMoments.ts`): a tela do Pro abre sozinha só em boas horas, ao voltar
+  pra Trilha depois de vencer um Chefão ou de concluir uma aula a partir da 3ª. No máximo uma vez a cada
+  3 dias e nunca para quem já é Pro ou já entrou na lista. Nessa visita o convite de instalar espera a
+  próxima, pra não abrir uma tela em cima da outra.
+- **Cartão "Conheça o VendePlay Pro"** na Trilha, discreto, com o preço a partir de R$ 9,90/mês.
+- **Música flutuante** (`FloatingMusic`): saiu do topo e virou uma bolinha acima do menu de baixo, nas
+  telas principais. Toque liga/desliga; arraste e ela gruda na lateral mais próxima; a posição fica salva.
+- Tela do Pro: o texto do motivo no topo não é mais cortado em celular pequeno.
+
 ## Beta 2.3 · 21/12/2026 (preços do Pro e nome no topo)
 
 - **Preços do Pro** na tela do Pro, com 3 planos (`appConfig.pro.plans`): Anual R$ 9,90/mês (mínimo 12 meses),
