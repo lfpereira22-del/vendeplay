@@ -13,13 +13,18 @@ import {
   channelById,
   breakpoints,
   idealPrice,
+  markupOf,
+  minPrice,
+  ML_REPUTATION,
   normalizeFees,
   shipBandAt,
   stepTip,
   tierAt,
+  withReputation,
   type Breakdown,
   type Channel,
   type ChannelFees,
+  type MlReputation,
   type ShipBand,
 } from "@/lib/tools/pricing-channels";
 import { AppFooter } from "@/components/layout/AppFooter";
@@ -65,6 +70,12 @@ interface CalcState {
   /** Meta de margem (%). */
   margin: number;
   price: number;
+  /** Perdas e devoluções (% do preço). */
+  loss: number;
+  /** Vendas por mês (unidades), para o lucro do mês. 0 = não mostrar. */
+  monthly: number;
+  /** Reputação no Mercado Livre (muda o frete grátis). */
+  mlRep: MlReputation;
 }
 
 const DEFAULT: CalcState = {
@@ -79,6 +90,9 @@ const DEFAULT: CalcState = {
   mode: "ideal",
   margin: 20,
   price: 0,
+  loss: 0,
+  monthly: 0,
+  mlRep: "verde",
 };
 
 const STORE_KEY = "vp:calc:v1";
@@ -133,18 +147,19 @@ function PriceCalculator() {
     }
   };
 
-  const feesOf = (c: Channel) => s.overrides[c.id] ?? c.fees;
+  // Taxas do canal: as ajustadas pela pessoa ou as padrão (no ML, com a reputação escolhida)
+  const feesOf = (c: Channel) => s.overrides[c.id] ?? (c.id.startsWith("ml-") ? withReputation(c.fees, s.mlRep) : c.fees);
   const taxPct = s.tax === "custom" ? s.taxCustom : TAXES.find((t) => t.id === s.tax)!.pct;
   const unitCost = s.cost + s.packaging + s.other;
-  const costs = useMemo(() => ({ unitCost, taxPct }), [unitCost, taxPct]);
+  const costs = useMemo(() => ({ unitCost, taxPct, lossPct: s.loss }), [unitCost, taxPct, s.loss]);
 
   const results = useMemo(() => {
     const list = CHANNELS.filter((c) => s.selected.includes(c.id)).map((c) => {
-      const fees = s.overrides[c.id] ?? c.fees;
+      const fees = feesOf(c);
       const price = s.mode === "ideal" ? idealPrice(fees, costs, s.margin / 100) : s.price;
       const b = price ? breakdown(price, fees, costs) : null;
       const tip = price && s.mode === "test" ? stepTip(fees, costs, price) : null;
-      return { channel: c, price, b, tip };
+      return { channel: c, price, b, tip, min: minPrice(fees, costs) };
     });
     const valid = list.filter((r) => r.b);
     const best =
@@ -185,6 +200,10 @@ function PriceCalculator() {
           <NumField label="Outros" prefix="R$" value={s.other} onChange={(v) => set({ other: v })} />
         </div>
         <p className="text-xs font-semibold text-muted">Outros: etiqueta, brinde, cartão, frete do fornecedor dividido por peça.</p>
+        <div className="grid grid-cols-[0.9fr_1.1fr] items-center gap-3">
+          <NumField label="Perdas e devoluções" suffix="%" value={s.loss} onChange={(v) => set({ loss: Math.min(v, 30) })} />
+          <p className="text-xs font-semibold text-muted">Quanto do preço some com devoluções, avarias e extravios. Comece com 2% a 3%.</p>
+        </div>
       </Section>
 
       {/* 2. Imposto */}
@@ -227,6 +246,25 @@ function PriceCalculator() {
             );
           })}
         </div>
+        {s.selected.some((id) => id.startsWith("ml-")) && (
+          <div className="space-y-2 rounded-2xl bg-slate-50 p-3">
+            <span className="block text-sm font-black text-ink">Sua reputação no Mercado Livre</span>
+            <div className="grid grid-cols-3 gap-1.5">
+              {ML_REPUTATION.map((r) => (
+                <Chip key={r.id} active={s.mlRep === r.id} onClick={() => set({ mlRep: r.id })}>
+                  {r.label}
+                </Chip>
+              ))}
+            </div>
+            <p className="text-xs font-semibold text-muted">
+              {s.mlRep === "verde"
+                ? "Reputação verde (ou conta nova) tem o maior desconto no frete grátis, a partir de R$ 79."
+                : s.mlRep === "amarela"
+                  ? "Na amarela, o frete grátis a partir de R$ 79 fica cerca de 20% mais caro."
+                  : "Na laranja ou vermelha, você perde o desconto e paga o frete cheio (cerca do dobro)."}
+            </p>
+          </div>
+        )}
       </Section>
 
       {/* 4. Pergunta */}
@@ -264,11 +302,17 @@ function PriceCalculator() {
               aria-label="Margem que você quer"
               className="mt-3 w-full accent-[var(--vp-success)]"
             />
-            <p className="mt-1 text-xs font-semibold text-muted">Lucro limpo sobre o preço de venda, depois de todas as taxas.</p>
+            <p className="mt-1 text-xs font-semibold text-muted">
+              Lucro limpo sobre o preço de venda, depois de todas as taxas. Margem não é markup: 20% de margem pede um preço bem acima de custo + 20%.
+            </p>
           </div>
         ) : (
           <NumField label="Preço de venda" prefix="R$" value={s.price} onChange={(v) => set({ price: v })} big />
         )}
+        <div className="grid grid-cols-[0.9fr_1.1fr] items-center gap-3">
+          <NumField label="Vendas por mês" value={s.monthly} onChange={(v) => set({ monthly: Math.min(Math.round(v), 100000) })} />
+          <p className="text-xs font-semibold text-muted">Opcional: mostra quanto sobra no fim do mês em cada canal.</p>
+        </div>
       </Section>
 
       {/* Resultado */}
@@ -291,6 +335,9 @@ function PriceCalculator() {
                 channel={r.channel}
                 fees={feesOf(r.channel)}
                 b={r.b}
+                min={r.min}
+                unitCost={unitCost}
+                monthly={s.monthly}
                 mode={s.mode}
                 best={results.bestId === r.channel.id}
                 custom={!!s.overrides[r.channel.id]}
@@ -374,6 +421,7 @@ const PARTS = [
   { key: "shipping", label: "Frete", cls: "bg-accent" },
   { key: "tax", label: "Imposto", cls: "bg-xp" },
   { key: "ads", label: "Anúncio", cls: "bg-primary" },
+  { key: "loss", label: "Perdas", cls: "bg-slate-600" },
 ] as const;
 
 /** Preço curto para as faixas: "R$ 19" ou "R$ 48,99". */
@@ -393,6 +441,9 @@ function ResultCard({
   channel,
   fees,
   b,
+  min,
+  unitCost,
+  monthly,
   mode,
   best,
   custom,
@@ -402,6 +453,9 @@ function ResultCard({
   channel: Channel;
   fees: ChannelFees;
   b: Breakdown | null;
+  min: number | null;
+  unitCost: number;
+  monthly: number;
   mode: "ideal" | "test";
   best: boolean;
   custom: boolean;
@@ -459,6 +513,23 @@ function ResultCard({
             {b.shipping > 0 ? " em taxas e frete." : " em taxas."}
           </p>
 
+          <div className={cn("mt-3 grid gap-2", monthly > 0 ? "grid-cols-3" : "grid-cols-2")}>
+            <Stat label="Preço mínimo" value={min ? brl(min) : "—"} hint="lucro zero" />
+            <Stat
+              label="Markup"
+              value={`${markupOf(b.price, unitCost).toLocaleString("pt-BR", { maximumFractionDigits: 1, minimumFractionDigits: 1 })}x`}
+              hint="sobre o custo"
+            />
+            {monthly > 0 && (
+              <Stat
+                label="No mês"
+                value={brl(b.profit * monthly)}
+                hint={`${monthly.toLocaleString("pt-BR")} vendas`}
+                tone={b.profit < 0 ? "text-danger" : "text-success"}
+              />
+            )}
+          </div>
+
           <Bar b={b} />
 
           <AnimatePresence initial={false}>
@@ -481,6 +552,7 @@ function ResultCard({
                   {b.shipping > 0 && <Row label="Frete que você paga" value={`− ${brl(b.shipping)}`} dot="bg-accent" />}
                   {b.tax > 0 && <Row label={`Imposto (${share(b.tax, b.price)})`} value={`− ${brl(b.tax)}`} dot="bg-xp" />}
                   {b.ads > 0 && <Row label={`Anúncio (${share(b.ads, b.price)})`} value={`− ${brl(b.ads)}`} dot="bg-primary" />}
+                  {b.loss > 0 && <Row label={`Perdas e devoluções (${share(b.loss, b.price)})`} value={`− ${brl(b.loss)}`} dot="bg-slate-600" />}
                   <Row
                     label={b.profit < 0 ? "Prejuízo" : "Lucro"}
                     value={`${brl(b.profit)} · ${pct(b.margin)}`}
@@ -505,6 +577,16 @@ function ResultCard({
         </p>
       )}
     </motion.article>
+  );
+}
+
+function Stat({ label, value, hint, tone }: { label: string; value: string; hint: string; tone?: string }) {
+  return (
+    <div className="rounded-2xl bg-slate-50 px-2.5 py-2">
+      <span className="block text-[10px] font-extrabold uppercase tracking-wide text-muted">{label}</span>
+      <span className={cn("block text-sm font-black tabular-nums text-ink", tone)}>{value}</span>
+      <span className="block text-[10px] font-bold text-slate-400">{hint}</span>
+    </div>
   );
 }
 

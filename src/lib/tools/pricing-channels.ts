@@ -219,6 +219,8 @@ export interface ProductCosts {
   unitCost: number;
   /** Imposto sobre a venda (%). */
   taxPct: number;
+  /** Perdas e devoluções, em % do preço (frete de volta, produto avariado...). */
+  lossPct?: number;
 }
 
 export interface Breakdown {
@@ -233,6 +235,8 @@ export interface Breakdown {
   shipping: number;
   tax: number;
   ads: number;
+  /** Perdas e devoluções. */
+  loss: number;
   profit: number;
   /** Lucro ÷ preço (0–1). */
   margin: number;
@@ -262,9 +266,10 @@ export function breakdown(price: number, fees: ChannelFees, costs: ProductCosts)
   const extra = (price * fees.extraPct) / 100;
   const tax = (price * costs.taxPct) / 100;
   const ads = (price * fees.adsPct) / 100;
+  const loss = (price * (costs.lossPct ?? 0)) / 100;
   const shipping = shippingAt(fees, price);
   const channel = commission + t.fixed + payment + extra;
-  const profit = price - channel - shipping - tax - ads - costs.unitCost;
+  const profit = price - channel - shipping - tax - ads - loss - costs.unitCost;
   return {
     price,
     product: costs.unitCost,
@@ -276,6 +281,7 @@ export function breakdown(price: number, fees: ChannelFees, costs: ProductCosts)
     shipping,
     tax,
     ads,
+    loss,
     profit,
     margin: price > 0 ? profit / price : 0,
   };
@@ -302,7 +308,7 @@ export function idealPrice(fees: ChannelFees, costs: ProductCosts, margin: numbe
     const a = pts[i];
     const b = pts[i + 1] ?? Infinity;
     const t = tierAt(fees, a);
-    const pct = (t.pct + fees.paymentPct + fees.extraPct + fees.adsPct + costs.taxPct) / 100;
+    const pct = (t.pct + fees.paymentPct + fees.extraPct + fees.adsPct + costs.taxPct + (costs.lossPct ?? 0)) / 100;
     const den = 1 - pct - margin;
     if (den <= 0) continue;
     const fixedCosts = t.fixed + shippingAt(fees, a) + costs.unitCost;
@@ -329,6 +335,34 @@ export function stepTip(fees: ChannelFees, costs: ProductCosts, price: number): 
     if (r.profit > current + 0.005 && (!tip || r.profit > tip.profit)) tip = { price: below, profit: r.profit, limit: bp };
   }
   return tip;
+}
+
+/** Preço mínimo: o menor preço que não dá prejuízo (lucro zero). */
+export const minPrice = (fees: ChannelFees, costs: ProductCosts) => idealPrice(fees, costs, 0);
+
+/** Markup: quantas vezes o preço é o custo do produto (2,0x = o dobro). */
+export const markupOf = (price: number, unitCost: number) => (unitCost > 0 ? price / unitCost : 0);
+
+/**
+ * Reputação no Mercado Livre: o frete grátis (a partir de R$ 79) fica mais caro.
+ * Exemplo citado nos guias (até 0,3 kg, R$ 89,90): verde R$ 12,95, amarela R$ 15,54, laranja/vermelha R$ 25,90.
+ */
+export const ML_REPUTATION = [
+  { id: "verde", label: "Verde ou nova", factor: 1 },
+  { id: "amarela", label: "Amarela", factor: 1.2 },
+  { id: "laranja", label: "Laranja ou vermelha", factor: 2 },
+] as const;
+export type MlReputation = (typeof ML_REPUTATION)[number]["id"];
+export const ML_FREE_SHIPPING_FROM = 79;
+
+/** Aplica a reputação ao frete grátis do Mercado Livre (só nas faixas a partir de R$ 79). */
+export function withReputation(fees: ChannelFees, rep: MlReputation): ChannelFees {
+  const factor = ML_REPUTATION.find((r) => r.id === rep)?.factor ?? 1;
+  if (factor === 1 || !fees.shipping) return fees;
+  return {
+    ...fees,
+    shipping: fees.shipping.map((x) => (x.from >= ML_FREE_SHIPPING_FROM ? { ...x, cost: Math.round(x.cost * factor * 100) / 100 } : x)),
+  };
 }
 
 /** Troca os formatos antigos guardados no aparelho (frete com uma faixa só) pelo atual. */
