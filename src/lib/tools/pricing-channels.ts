@@ -1,12 +1,14 @@
 /**
  * Calculadora de Preço por canal (ferramenta do app).
  *
- * Cada canal tem faixas de preço (comissão % + tarifa fixa por item), um frete
- * grátis que o vendedor paga a partir de um valor, taxa de pagamento, uma taxa
- * extra (ex.: programa de frete) e o anúncio (ACOS). Tudo editável pela pessoa.
+ * Cada canal tem faixas de preço (comissão % + tarifa fixa por item), o frete
+ * que o vendedor paga por faixa de preço, taxa de pagamento, uma taxa extra
+ * (ex.: programa de frete) e o anúncio (ACOS). Tudo editável pela pessoa.
  *
- * Os valores padrão são REFERÊNCIAS de dezembro de 2026, levantadas em guias de
- * vendedores: mudam com frequência e variam por categoria, peso e reputação.
+ * Os valores padrão são REFERÊNCIAS conferidas em 22/12/2026 em guias e
+ * calculadoras de vendedores (os canais não publicam tudo fora do painel):
+ * mudam com frequência e variam por categoria, peso e reputação.
+ * Fontes e decisões: docs/calculadora-pesquisa.md.
  */
 
 export const FEES_AS_OF = "dezembro de 2026";
@@ -20,10 +22,17 @@ export interface FeeTier {
   fixed: number;
 }
 
+export interface ShipBand {
+  /** Vale a partir deste preço (R$). */
+  from: number;
+  /** Quanto você paga de frete por envio nesta faixa (R$). */
+  cost: number;
+}
+
 export interface ChannelFees {
   tiers: FeeTier[];
-  /** Frete grátis pago por você a partir de um preço (null = cliente paga o frete). */
-  shipping: { from: number; cost: number } | null;
+  /** Frete que você paga, por faixa de preço (null = o cliente paga o frete). */
+  shipping: ShipBand[] | null;
   /** Meio de pagamento / maquininha (%). */
   paymentPct: number;
   /** Outra taxa sobre o preço, ex.: programa de frete (%). */
@@ -43,8 +52,23 @@ export interface Channel {
   extraLabel?: string;
   /** O que a pessoa precisa saber para conferir as taxas. */
   note: string;
+  /** Em que condição o frete padrão foi calculado (ex.: peso do pacote). */
+  shippingNote?: string;
   fees: ChannelFees;
 }
+
+/** Mercado Envios (Full, Coleta e Agência), pacote de 0,5 a 1 kg, reputação verde. */
+const ML_SHIPPING: ShipBand[] = [
+  { from: 0, cost: 6.05 },
+  { from: 19, cost: 7.15 },
+  { from: 49, cost: 8.45 },
+  { from: 79, cost: 14.45 },
+  { from: 100, cost: 16.85 },
+  { from: 120, cost: 19.05 },
+  { from: 150, cost: 21.35 },
+  { from: 200, cost: 24.45 },
+];
+const ML_SHIPPING_NOTE = "Frete do Mercado Envios para pacote de 0,5 a 1 kg, com reputação verde. Outro peso? Ajuste em Taxas.";
 
 export const CHANNELS: Channel[] = [
   {
@@ -52,13 +76,11 @@ export const CHANNELS: Channel[] = [
     name: "Mercado Livre · Clássico",
     short: "ML Clássico",
     color: "#FFE600",
-    note: "Comissão de 10% a 14% conforme a categoria. Abaixo de R$ 79 entra o custo fixo por unidade (cerca de R$ 5,65 a R$ 8,75, pelo peso, no Flex e envio próprio). A partir de R$ 79 o frete grátis é obrigatório e você paga boa parte dele.",
+    note: "Comissão de 10% a 14% conforme a categoria (aqui 13%). Desde março de 2026, quem envia por Full, Coleta ou Agência paga um custo de envio em TODA venda, pelo peso e pela faixa de preço: abaixo de R$ 79 fica perto de R$ 6 a R$ 8,50; a partir de R$ 79 o frete é grátis para o cliente e o seu custo salta para R$ 14 a R$ 25. No Flex e no envio próprio, abaixo de R$ 79 é um custo fixo por unidade (R$ 6,25 a R$ 7,75). Reputação amarela ou pior paga mais frete.",
+    shippingNote: ML_SHIPPING_NOTE,
     fees: {
-      tiers: [
-        { from: 0, pct: 13, fixed: 6.5 },
-        { from: 79, pct: 13, fixed: 0 },
-      ],
-      shipping: { from: 79, cost: 22 },
+      tiers: [{ from: 0, pct: 13, fixed: 0 }],
+      shipping: ML_SHIPPING,
       paymentPct: 0,
       extraPct: 0,
       adsPct: 0,
@@ -69,13 +91,11 @@ export const CHANNELS: Channel[] = [
     name: "Mercado Livre · Premium",
     short: "ML Premium",
     color: "#FFE600",
-    note: "Comissão de 15% a 19% conforme a categoria, com parcelamento sem juros para o cliente. Custo fixo abaixo de R$ 79 e frete grátis acima de R$ 79, como no Clássico.",
+    note: "Comissão de 15% a 19% conforme a categoria (aqui 17%), com parcelamento sem juros para o cliente. O custo de envio funciona igual ao Clássico: em toda venda, pelo peso e pela faixa de preço, com o salto em R$ 79.",
+    shippingNote: ML_SHIPPING_NOTE,
     fees: {
-      tiers: [
-        { from: 0, pct: 17, fixed: 6.5 },
-        { from: 79, pct: 17, fixed: 0 },
-      ],
-      shipping: { from: 79, cost: 22 },
+      tiers: [{ from: 0, pct: 17, fixed: 0 }],
+      shipping: ML_SHIPPING,
       paymentPct: 0,
       extraPct: 0,
       adsPct: 0,
@@ -86,7 +106,7 @@ export const CHANNELS: Channel[] = [
     name: "Shopee",
     short: "Shopee",
     color: "#EE4D2D",
-    note: "Até R$ 79,99: 20% + R$ 4,50 por item (desde outubro de 2026). Acima disso, 14% + tarifa fixa que cresce por faixa. Vendedor CPF com muitos pedidos pode pagar um adicional por item.",
+    note: "Vendedor CNPJ: até R$ 79,99 é 20% + R$ 4,50 por item (desde outubro de 2026). A partir de R$ 80 a comissão cai para 14%, mas a tarifa fixa sobe: R$ 16 (R$ 80 a R$ 99,99), R$ 20 (R$ 100 a R$ 199,99) e R$ 26 (R$ 200 ou mais). A tarifa é por item: 3 unidades pagam 3 vezes. O frete grátis já vem dentro da comissão. Vendedor CPF com muitos pedidos paga um adicional por item.",
     fees: {
       tiers: [
         { from: 0, pct: 20, fixed: 4.5 },
@@ -106,7 +126,7 @@ export const CHANNELS: Channel[] = [
     short: "TikTok Shop",
     color: "#111827",
     extraLabel: "Programa de envio",
-    note: "Abaixo de R$ 50: 10% + R$ 4 por item. A partir de R$ 50: 6% + R$ 6 por item (desde julho de 2026). O programa de taxas de envio cobra mais 6% do preço.",
+    note: "Desde 15/07/2026: abaixo de R$ 50 é 10% + R$ 4 por item; a partir de R$ 50, 6% + R$ 6 por item. Quem entra no Programa de Taxas de Envio (frete grátis para o cliente) paga mais 6% do preço, com teto de R$ 50 por item. Vendedor novo pode ter 60 dias sem a comissão percentual (a tarifa por item continua).",
     fees: {
       tiers: [
         { from: 0, pct: 10, fixed: 4 },
@@ -119,11 +139,25 @@ export const CHANNELS: Channel[] = [
     },
   },
   {
+    id: "shein",
+    name: "Shein",
+    short: "Shein",
+    color: "#222222",
+    note: "Comissão de 16% sobre o preço final (depois de cupons e promoções); algumas categorias já pagam 18% a 20%. A Shein costuma bancar o frete do cliente e você despacha. Lojas novas podem ter um período sem comissão. Confira a comissão da sua categoria no painel.",
+    fees: {
+      tiers: [{ from: 0, pct: 16, fixed: 0 }],
+      shipping: null,
+      paymentPct: 0,
+      extraPct: 0,
+      adsPct: 0,
+    },
+  },
+  {
     id: "amazon",
     name: "Amazon",
     short: "Amazon",
     color: "#FF9900",
-    note: "Comissão de 10% a 15% conforme a categoria. No plano individual há R$ 2 por item vendido; no profissional, uma mensalidade (cerca de R$ 19).",
+    note: "Comissão de 10% a 15% conforme a categoria (aqui 13%). Plano Individual: sem mensalidade, mas R$ 2 por item vendido (ponha em Taxas). Plano Profissional: R$ 19 por mês (grátis no 1º ano para quem começa) e sem os R$ 2. Se usar a logística da Amazon (DBA ou FBA), some a tarifa de envio.",
     fees: {
       tiers: [{ from: 0, pct: 13, fixed: 0 }],
       shipping: null,
@@ -137,7 +171,7 @@ export const CHANNELS: Channel[] = [
     name: "Magalu",
     short: "Magalu",
     color: "#0086FF",
-    note: "Comissão padrão perto de 18% (campanhas para novos vendedores chegam a reduzir). Parte das categorias cobra uma tarifa fixa de cerca de R$ 5 por item.",
+    note: "Comissão de referência de 18% (lojas novas têm campanhas de 9,9% por um tempo). Tarifa fixa de R$ 5 por item, ou R$ 5,50 em moda, beleza e pet (desde 10/09/2026). O frete do Magalu Entregas é dividido com você conforme o peso: confira no painel e ligue o frete em Taxas.",
     fees: {
       tiers: [{ from: 0, pct: 18, fixed: 5 }],
       shipping: null,
@@ -151,7 +185,7 @@ export const CHANNELS: Channel[] = [
     name: "Loja virtual própria",
     short: "Loja própria",
     color: "#4F46E5",
-    note: "Sem comissão de marketplace, mas tem o meio de pagamento (cerca de 4% a 6%), a mensalidade da plataforma e o tráfego pago para trazer visitas. Se oferecer frete grátis, ligue o frete abaixo.",
+    note: "Sem comissão de marketplace, mas tem o meio de pagamento (cerca de 4% a 5% no cartão; Pix bem menos), a mensalidade da plataforma e o tráfego pago para trazer visitas. Se oferecer frete grátis, ligue o frete em Taxas.",
     fees: {
       tiers: [{ from: 0, pct: 0, fixed: 0 }],
       shipping: null,
@@ -165,7 +199,7 @@ export const CHANNELS: Channel[] = [
     name: "WhatsApp e Instagram",
     short: "Venda direta",
     color: "#10B981",
-    note: "Venda direta: Pix costuma ser grátis e o cartão na maquininha ou no link cobra de 3% a 5%. Coloque aqui a média do que você paga.",
+    note: "Venda direta: o Pix costuma ser grátis ou quase (até cerca de 0,5%), o débito fica perto de 1% e o crédito à vista de 2% a 5%, conforme a maquininha ou o link. Coloque aqui a média do que você paga.",
     fees: {
       tiers: [{ from: 0, pct: 0, fixed: 0 }],
       shipping: null,
@@ -204,14 +238,22 @@ export interface Breakdown {
   margin: number;
 }
 
-function tierAt(fees: ChannelFees, price: number): FeeTier {
+export function tierAt(fees: ChannelFees, price: number): FeeTier {
   const sorted = [...fees.tiers].sort((a, b) => a.from - b.from);
   let t = sorted[0] ?? { from: 0, pct: 0, fixed: 0 };
   for (const x of sorted) if (price >= x.from) t = x;
   return t;
 }
 
-const shippingAt = (fees: ChannelFees, price: number) => (fees.shipping && price >= fees.shipping.from ? fees.shipping.cost : 0);
+/** Faixa de frete em que o preço cai (null = o cliente paga o frete). */
+export function shipBandAt(fees: ChannelFees, price: number): ShipBand | null {
+  if (!fees.shipping?.length) return null;
+  let band: ShipBand | null = null;
+  for (const x of [...fees.shipping].sort((a, b) => a.from - b.from)) if (price >= x.from) band = x;
+  return band;
+}
+
+const shippingAt = (fees: ChannelFees, price: number) => shipBandAt(fees, price)?.cost ?? 0;
 
 export function breakdown(price: number, fees: ChannelFees, costs: ProductCosts): Breakdown {
   const t = tierAt(fees, price);
@@ -243,7 +285,7 @@ export function breakdown(price: number, fees: ChannelFees, costs: ProductCosts)
 export function breakpoints(fees: ChannelFees): number[] {
   const pts = new Set<number>([0]);
   for (const t of fees.tiers) pts.add(Math.max(0, t.from));
-  if (fees.shipping) pts.add(Math.max(0, fees.shipping.from));
+  for (const x of fees.shipping ?? []) pts.add(Math.max(0, x.from));
   return [...pts].sort((a, b) => a - b);
 }
 
@@ -287,6 +329,16 @@ export function stepTip(fees: ChannelFees, costs: ProductCosts, price: number): 
     if (r.profit > current + 0.005 && (!tip || r.profit > tip.profit)) tip = { price: below, profit: r.profit, limit: bp };
   }
   return tip;
+}
+
+/** Troca os formatos antigos guardados no aparelho (frete com uma faixa só) pelo atual. */
+export function normalizeFees(f: ChannelFees): ChannelFees {
+  const ship = f.shipping as unknown;
+  if (ship && !Array.isArray(ship)) {
+    const old = ship as { from?: number; cost?: number };
+    return { ...f, shipping: [{ from: old.from ?? 0, cost: old.cost ?? 0 }] };
+  }
+  return f;
 }
 
 /* ------------------------------ Números ------------------------------ */
