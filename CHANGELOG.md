@@ -27,7 +27,13 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 
 ## Em desenvolvimento (próxima versão)
 
-### Live Commerce e Novidades (para a Beta 2.7)
+_Nada por enquanto._
+
+---
+
+## Beta 2.7 · Live Commerce e Novidades (22/12/2026)
+
+Ramo: `beta-2.7`.
 
 - **Bônus Live Commerce** (Fase 2, depois do Módulo 4): 5 aulas sobre vender ao vivo no
   TikTok Shop, na Shopee e no Instagram. A L.1 é grátis, e as outras e o Chefão "A Live da Virada"
@@ -44,6 +50,10 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
   TikTok Shop, primeira live em 7 passos, vender em janeiro e Reforma Tributária para MEI.
   Como publicar um novo: `docs/live-e-novidades.md`.
 - Imagens novas para gerar: Lote V em `docs/prompts-imagens.md` (capa, 5 ilhas e medalha).
+
+---
+
+## Calculadora de Preço · 1ª versão (anotação antiga, já publicada antes da Beta 2.4)
 
 - **Calculadora de Preço** (`/calculadora`, aba "Calcular" no menu de baixo): a pessoa informa
   custo do produto, embalagem, outros custos e imposto (MEI, Simples 4%, 6% ou outro), escolhe
