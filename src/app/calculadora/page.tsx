@@ -11,13 +11,16 @@ import {
   FEES_AS_OF,
   breakdown,
   channelById,
+  breakpoints,
   idealPrice,
-  numToField,
-  parseNum,
+  normalizeFees,
+  shipBandAt,
   stepTip,
+  tierAt,
   type Breakdown,
   type Channel,
   type ChannelFees,
+  type ShipBand,
 } from "@/lib/tools/pricing-channels";
 import { AppFooter } from "@/components/layout/AppFooter";
 import { BottomNav } from "@/components/layout/BottomNav";
@@ -86,6 +89,8 @@ function loadState(): CalcState {
     if (!raw) return DEFAULT;
     const s = { ...DEFAULT, ...JSON.parse(raw) } as CalcState;
     s.selected = s.selected.filter((id) => channelById(id));
+    // Taxas ajustadas em versões antigas (frete com uma faixa só)
+    s.overrides = Object.fromEntries(Object.entries(s.overrides ?? {}).map(([id, f]) => [id, normalizeFees(f)]));
     return s;
   } catch {
     return DEFAULT;
@@ -284,6 +289,7 @@ function PriceCalculator() {
               <ResultCard
                 key={r.channel.id}
                 channel={r.channel}
+                fees={feesOf(r.channel)}
                 b={r.b}
                 mode={s.mode}
                 best={results.bestId === r.channel.id}
@@ -365,13 +371,27 @@ const pct = (v: number) => `${(v * 100).toLocaleString("pt-BR", { maximumFractio
 const PARTS = [
   { key: "product", label: "Produto e custos", cls: "bg-slate-400" },
   { key: "channel", label: "Taxas do canal", cls: "bg-danger" },
-  { key: "shipping", label: "Frete grátis", cls: "bg-accent" },
+  { key: "shipping", label: "Frete", cls: "bg-accent" },
   { key: "tax", label: "Imposto", cls: "bg-xp" },
   { key: "ads", label: "Anúncio", cls: "bg-primary" },
 ] as const;
 
+/** Preço curto para as faixas: "R$ 19" ou "R$ 48,99". */
+const brlShort = (v: number) => (Number.isInteger(v) ? `R$ ${v.toLocaleString("pt-BR")}` : brl(v));
+
+/** "R$ 19 a R$ 48,99", "Até R$ 18,99", "R$ 200 ou mais". */
+function rangeLabel(a: number, b: number) {
+  if (!Number.isFinite(b)) return a <= 0 ? "Qualquer preço" : `${brlShort(a)} ou mais`;
+  const to = brlShort(Math.round((b - 0.01) * 100) / 100);
+  return a <= 0 ? `Até ${to}` : `${brlShort(a)} a ${to}`;
+}
+
+/** Quanto do preço cada item representa: "13%". */
+const share = (v: number, price: number) => (price > 0 ? pct(v / price) : "0%");
+
 function ResultCard({
   channel,
+  fees,
   b,
   mode,
   best,
@@ -380,6 +400,7 @@ function ResultCard({
   onEdit,
 }: {
   channel: Channel;
+  fees: ChannelFees;
   b: Breakdown | null;
   mode: "ideal" | "test";
   best: boolean;
@@ -433,6 +454,11 @@ function ResultCard({
             </div>
           </div>
 
+          <p className="mt-2 text-xs font-bold text-muted">
+            O canal fica com <span className="text-danger-dark">{brl(b.channel + b.shipping)}</span> ({share(b.channel + b.shipping, b.price)} do preço)
+            {b.shipping > 0 ? " em taxas e frete." : " em taxas."}
+          </p>
+
           <Bar b={b} />
 
           <AnimatePresence initial={false}>
@@ -446,13 +472,15 @@ function ResultCard({
                 <div className="space-y-1.5 pt-3">
                   <Row label="Preço de venda" value={brl(b.price)} strong />
                   <Row label="Produto e custos" value={`− ${brl(b.product)}`} dot="bg-slate-400" />
-                  {b.commission > 0 && <Row label="Comissão" value={`− ${brl(b.commission)}`} dot="bg-danger" />}
-                  {b.fixed > 0 && <Row label="Tarifa fixa" value={`− ${brl(b.fixed)}`} dot="bg-danger" />}
-                  {b.payment > 0 && <Row label="Pagamento" value={`− ${brl(b.payment)}`} dot="bg-danger" />}
-                  {b.extra > 0 && <Row label={channel.extraLabel ?? "Taxa extra"} value={`− ${brl(b.extra)}`} dot="bg-danger" />}
-                  {b.shipping > 0 && <Row label="Frete grátis" value={`− ${brl(b.shipping)}`} dot="bg-accent" />}
-                  {b.tax > 0 && <Row label="Imposto" value={`− ${brl(b.tax)}`} dot="bg-xp" />}
-                  {b.ads > 0 && <Row label="Anúncio" value={`− ${brl(b.ads)}`} dot="bg-primary" />}
+                  {b.commission > 0 && <Row label={`Comissão (${share(b.commission, b.price)})`} value={`− ${brl(b.commission)}`} dot="bg-danger" />}
+                  {b.fixed > 0 && <Row label="Tarifa fixa por item" value={`− ${brl(b.fixed)}`} dot="bg-danger" />}
+                  {b.payment > 0 && <Row label={`Pagamento (${share(b.payment, b.price)})`} value={`− ${brl(b.payment)}`} dot="bg-danger" />}
+                  {b.extra > 0 && (
+                    <Row label={`${channel.extraLabel ?? "Taxa extra"} (${share(b.extra, b.price)})`} value={`− ${brl(b.extra)}`} dot="bg-danger" />
+                  )}
+                  {b.shipping > 0 && <Row label="Frete que você paga" value={`− ${brl(b.shipping)}`} dot="bg-accent" />}
+                  {b.tax > 0 && <Row label={`Imposto (${share(b.tax, b.price)})`} value={`− ${brl(b.tax)}`} dot="bg-xp" />}
+                  {b.ads > 0 && <Row label={`Anúncio (${share(b.ads, b.price)})`} value={`− ${brl(b.ads)}`} dot="bg-primary" />}
                   <Row
                     label={b.profit < 0 ? "Prejuízo" : "Lucro"}
                     value={`${brl(b.profit)} · ${pct(b.margin)}`}
@@ -460,6 +488,7 @@ function ResultCard({
                     tone={b.profit < 0 ? "text-danger" : "text-success"}
                   />
                 </div>
+                <FeeTable channel={channel} fees={fees} price={b.price} />
               </motion.dl>
             )}
           </AnimatePresence>
@@ -476,6 +505,59 @@ function ResultCard({
         </p>
       )}
     </motion.article>
+  );
+}
+
+/** Como o canal cobra: cada faixa de preço com comissão, tarifa e frete; a faixa do preço atual em destaque. */
+function FeeTable({ channel, fees, price }: { channel: Channel; fees: ChannelFees; price: number }) {
+  const pts = breakpoints(fees);
+  const hasFixed = fees.tiers.some((t) => t.fixed > 0);
+  const hasShip = !!fees.shipping?.length;
+  const others = [
+    fees.paymentPct > 0 && `pagamento ${fees.paymentPct}%`,
+    fees.extraPct > 0 && `${(channel.extraLabel ?? "taxa extra").toLowerCase()} ${fees.extraPct}%`,
+    fees.adsPct > 0 && `anúncio ${fees.adsPct}%`,
+  ].filter(Boolean);
+  const cols = cn(
+    "grid gap-1.5",
+    hasFixed && hasShip ? "grid-cols-[1.7fr_0.8fr_0.9fr_0.9fr]" : hasFixed || hasShip ? "grid-cols-[1.6fr_0.9fr_0.9fr]" : "grid-cols-[1.6fr_0.9fr]",
+  );
+  return (
+    <div className="mt-4 rounded-2xl bg-slate-50 p-3">
+      <h4 className="text-[11px] font-black uppercase tracking-wider text-muted">Tabela de taxas · {channel.short}</h4>
+      <div className={cn(cols, "mt-2 px-1.5 text-[10px] font-extrabold uppercase tracking-wide text-slate-400")}>
+        <span>Preço</span>
+        <span className="text-right">Comissão</span>
+        {hasFixed && <span className="text-right">Por item</span>}
+        {hasShip && <span className="text-right">Frete</span>}
+      </div>
+      <div className="mt-1 space-y-0.5">
+        {pts.map((a, i) => {
+          const end = pts[i + 1] ?? Infinity;
+          const t = tierAt(fees, a);
+          const ship = shipBandAt(fees, a);
+          const here = price >= a && price < end;
+          return (
+            <div
+              key={a}
+              className={cn(
+                cols,
+                "rounded-lg px-1.5 py-1 text-xs tabular-nums",
+                here ? "bg-white font-black text-ink ring-2 ring-primary/30" : "font-semibold text-muted",
+              )}
+            >
+              <span>{rangeLabel(a, end)}</span>
+              <span className="text-right">{t.pct.toLocaleString("pt-BR")}%</span>
+              {hasFixed && <span className="text-right">{t.fixed > 0 ? brl(t.fixed) : "—"}</span>}
+              {hasShip && <span className="text-right">{ship ? brl(ship.cost) : "—"}</span>}
+            </div>
+          );
+        })}
+      </div>
+      {others.length > 0 && <p className="mt-2 text-[11px] font-semibold text-muted">Em qualquer preço: {others.join(" · ")}.</p>}
+      {hasShip && channel.shippingNote && <p className="mt-1 text-[11px] font-semibold text-muted">{channel.shippingNote}</p>}
+      <p className="mt-2 text-[11px] font-semibold leading-relaxed text-muted">{channel.note}</p>
+    </div>
   );
 }
 
@@ -534,6 +616,8 @@ function FeeEditor({ channel, fees, onClose, onSave }: { channel?: Channel; fees
   const tiers = f ? [...f.tiers].sort((a, b) => a.from - b.from) : [];
   const setTier = (i: number, patch: Partial<ChannelFees["tiers"][number]>) =>
     f && setF({ ...f, tiers: tiers.map((t, j) => (j === i ? { ...t, ...patch } : t)) });
+  const ships = f?.shipping ? [...f.shipping].sort((a, b) => a.from - b.from) : [];
+  const setShip = (i: number, patch: Partial<ShipBand>) => f && setF({ ...f, shipping: ships.map((x, j) => (j === i ? { ...x, ...patch } : x)) });
 
   return (
     <BottomSheet open={!!channel && !!f} onClose={onClose} className="max-h-[92dvh] overflow-y-auto">
@@ -595,12 +679,12 @@ function FeeEditor({ channel, fees, onClose, onSave }: { channel?: Channel; fees
             <Plus size={14} strokeWidth={3} /> Adicionar faixa de preço
           </button>
 
-          <h4 className="mb-2 mt-5 text-xs font-black uppercase tracking-wider text-muted">Frete grátis que você paga</h4>
+          <h4 className="mb-2 mt-5 text-xs font-black uppercase tracking-wider text-muted">Frete que você paga</h4>
           <button
             type="button"
             role="switch"
             aria-checked={!!f.shipping}
-            onClick={() => setF({ ...f, shipping: f.shipping ? null : { from: 79, cost: 20 } })}
+            onClick={() => setF({ ...f, shipping: f.shipping ? null : (channel.fees.shipping ?? [{ from: 79, cost: 20 }]) })}
             className="flex w-full items-center justify-between rounded-2xl border-2 border-line bg-white px-3 py-2.5 text-left text-sm font-extrabold text-ink"
           >
             {f.shipping ? "Sim, eu pago o frete" : "Não, o cliente paga o frete"}
@@ -609,9 +693,41 @@ function FeeEditor({ channel, fees, onClose, onSave }: { channel?: Channel; fees
             </span>
           </button>
           {f.shipping && (
-            <div className="mt-2 grid grid-cols-2 gap-2">
-              <NumField label="A partir de" prefix="R$" value={f.shipping.from} onChange={(v) => setF({ ...f, shipping: { ...f.shipping!, from: v } })} />
-              <NumField label="Custo por envio" prefix="R$" value={f.shipping.cost} onChange={(v) => setF({ ...f, shipping: { ...f.shipping!, cost: v } })} />
+            <div className="mt-2 space-y-2">
+              {channel.shippingNote && <p className="text-xs font-semibold text-muted">{channel.shippingNote}</p>}
+              <div className="grid grid-cols-[1fr_1fr_auto] gap-1.5 px-1 text-[10px] font-extrabold uppercase tracking-wide text-slate-400">
+                <span>Preço a partir de</span>
+                <span>Você paga</span>
+                <span className="w-9" />
+              </div>
+              {ships.map((x, i) => (
+                <div key={i} className="grid grid-cols-[1fr_1fr_auto] items-center gap-1.5">
+                  <NumField compact label={`Frete a partir de (faixa ${i + 1})`} prefix="R$" value={x.from} onChange={(v) => setShip(i, { from: v })} />
+                  <NumField compact label={`Frete que você paga (faixa ${i + 1})`} prefix="R$" value={x.cost} onChange={(v) => setShip(i, { cost: v })} />
+                  {ships.length > 1 ? (
+                    <button
+                      type="button"
+                      onClick={() => setF({ ...f, shipping: ships.filter((_, j) => j !== i) })}
+                      aria-label={`Remover faixa de frete ${i + 1}`}
+                      className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-400 hover:bg-danger-soft hover:text-danger"
+                    >
+                      <Trash2 size={16} />
+                    </button>
+                  ) : (
+                    <span className="w-9" />
+                  )}
+                </div>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  const last = ships[ships.length - 1];
+                  setF({ ...f, shipping: [...ships, { from: last ? last.from + 50 : 79, cost: last?.cost ?? 20 }] });
+                }}
+                className="flex items-center gap-1 text-xs font-black text-primary"
+              >
+                <Plus size={14} strokeWidth={3} /> Adicionar faixa de frete
+              </button>
             </div>
           )}
 
