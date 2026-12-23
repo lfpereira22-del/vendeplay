@@ -27,6 +27,14 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 
 ## Em desenvolvimento (próxima versão)
 
+_Nada por enquanto._
+
+---
+
+## Beta 2.9 · Início curto e métricas (23/12/2026)
+
+Ramo: `beta-2.9`.
+
 ### Início curto
 
 - **Cadastro com uma pergunta só**: fica a da experiência (decide por onde a pessoa começa). A meta diária
