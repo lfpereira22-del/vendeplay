@@ -13,10 +13,7 @@ import type { MentorVoice } from "@/lib/content/types";
  * {habilidade} ponto fraco. **negrito** funciona.
  */
 export const voiceLeo: MentorVoice = {
-  intro: [
-    "Prazer, eu sou o **Léo**! 👋 Aprendi a vender pela internet do jeito difícil: errando preço, frete e anúncio na marra.",
-    "Aqui eu te passo o atalho: **5 minutos por dia**, com casos reais de loja. Eu explico, você pratica, e errar aqui é de graça. 😉",
-  ],
+  intro: ["Prazer, eu sou o **Léo**! 👋 Aqui você aprende a vender online em **5 minutos por dia**, com casos reais. E errar aqui é de graça. 😉"],
   bio: [
     "Sou o **Léo**, seu mentor de vendas. Já errei preço, já paguei frete do meu bolso e já vi anúncio bom parado por foto ruim. Hoje eu ajudo você a pular essas armadilhas.",
     "Meu jeito é simples: explico com exemplo de loja de verdade, você pratica, e a gente comemora cada acerto. Errou? Faz parte, eu te mostro o caminho.",

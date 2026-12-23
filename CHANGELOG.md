@@ -27,6 +27,18 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 
 ## Em desenvolvimento (próxima versão)
 
+### Início curto
+
+- **Cadastro com uma pergunta só**: fica a da experiência (decide por onde a pessoa começa). A meta diária
+  começa em 5 min por dia e continua trocável no Perfil. A 1ª pergunta de verdade chega em 3 toques, antes eram 6.
+- **Léo mais rápido**: um balão de apresentação em vez de dois, e as opções aparecem na hora (antes esperavam ~2 s).
+- **Objetivo na 1ª vitória**: "qual é o seu objetivo?" aparece na tela de "Lição concluída" de quem ainda não
+  respondeu (opcional, dá para seguir sem). Novo evento `goal_set`; o painel soma o objetivo do cadastro antigo e o novo.
+- **Lição 0.1 sem o cartão de boas-vindas repetido**: o 1º quiz chega depois de um cartão só.
+- **Robôs fora das métricas**: navegadores automáticos e robôs de busca/prévia não geram eventos nem criam
+  usuário anônimo. O funil passa a contar só gente.
+- Migração `20261223_goal_set_event.sql` (já aplicada no banco).
+
 ### Etapa 1: medir e ser encontrado
 
 - **Painel, Funil da trilha**: quantos testadores do período abriram o app, fizeram o cadastro,

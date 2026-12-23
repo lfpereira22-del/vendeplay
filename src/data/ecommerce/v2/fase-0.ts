@@ -65,34 +65,6 @@ export const MODULE_0: V2Module = {
       kind: "lesson",
       activities: [
         {
-          id: "0-1-a1",
-          type: "mentor_talk",
-          speaker: "leo",
-          badge: "BOAS-VINDAS",
-          headline: "Que bom que você chegou!",
-          paragraphs: [
-            "Aqui a gente começa do zero mesmo: em poucos minutos você vai entender as palavras e as regras que todo vendedor usa todo dia.",
-            "Sem pressa, sem termo complicado e sem vergonha de não saber.",
-          ],
-          callout: {
-            type: "shortcut",
-            title: "Combinado",
-            body: "Errar aqui é de graça. Errar com dinheiro de verdade na loja é que sai caro.",
-          },
-          creatorVariant: {
-            headline: "Bem-vindo aos bastidores reais do e-commerce!",
-            paragraphs: [
-              "Eu criei o VendePlay porque vi centenas de vendedores tropeçarem nos mesmos erros evitáveis logo no começo.",
-              "Aqui você treina com situações reais do dia a dia da operação antes de arriscar o seu caixa.",
-            ],
-            callout: {
-              type: "shortcut",
-              title: "Combinado",
-              body: "Errar aqui é de graça. Errar com dinheiro de verdade na loja é que sai caro.",
-            },
-          },
-        },
-        {
           id: "0-1-a2",
           type: "mentor_talk",
           speaker: "leo",

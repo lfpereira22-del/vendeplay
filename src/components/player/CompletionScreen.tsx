@@ -16,6 +16,8 @@ import { Button } from "@/components/ui/Button";
 import { Confetti } from "@/components/ui/Confetti";
 import { useFeedback } from "@/components/feedback/FeedbackProvider";
 import { MentorAvatar } from "@/components/ui/MentorAvatar";
+import { useProgress } from "@/components/providers/ProgressProvider";
+import { track } from "@/lib/content/track";
 
 export interface CompletionData {
   title: string;
@@ -173,6 +175,9 @@ export function CompletionScreen({
   feedbackContext?: string;
 }) {
   const { passed } = data;
+  const { progress } = useProgress();
+  // Início curto: o objetivo saiu do cadastro e é perguntado aqui, na 1ª vitória
+  const [askGoal] = useState(() => passed && !!progress?.onboarding.completed && !progress.onboarding.goal);
   // Fanfarra (ou o "quase") quando a tela abre; brilho junto com a medalha
   useEffect(() => {
     playSfx(passed ? "complete" : "fail", 0.15);
@@ -285,7 +290,7 @@ export function CompletionScreen({
           </p>
         </motion.div>
 
-        {feedbackContext && <QuickRating context={feedbackContext} />}
+        {askGoal ? <GoalAsk /> : feedbackContext && <QuickRating context={feedbackContext} />}
       </div>
 
       <div className="mt-6 space-y-3">
@@ -305,5 +310,47 @@ export function CompletionScreen({
         )}
       </div>
     </div>
+  );
+}
+
+/** "Qual é o seu objetivo?" na 1ª vitória. Opcional: dá para seguir sem responder. */
+function GoalAsk() {
+  const { actions } = useProgress();
+  const [chosen, setChosen] = useState<string | null>(null);
+  const goals = track.onboarding.goals;
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 1.1 }}
+      className="mt-4 w-full rounded-3xl border border-line bg-white p-4 text-left"
+    >
+      <AnimatePresence mode="wait">
+        {chosen ? (
+          <motion.p key="ok" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center text-sm font-black text-success-dark">
+            Anotado! Bora juntos nessa. 💪
+          </motion.p>
+        ) : (
+          <motion.div key="ask" exit={{ opacity: 0 }}>
+            <p className="text-sm font-black text-ink">Pra eu te conhecer melhor: qual é o seu objetivo?</p>
+            <div className="mt-2.5 grid grid-cols-2 gap-2">
+              {goals.map((g) => (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => {
+                    setChosen(g.id);
+                    actions.setGoal(g.id);
+                  }}
+                  className="rounded-2xl border-2 border-b-4 border-line bg-white px-2 py-2.5 text-sm font-extrabold leading-tight text-slate-700 transition-[transform,border-width] duration-75 hover:bg-slate-50 active:translate-y-0.5 active:border-b-2"
+                >
+                  {g.label}
+                </button>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
   );
 }
