@@ -25,7 +25,11 @@ export type EventName =
   | "app_installed"
   | "tool_use"
   | "chapter_open"
-  | "glossary_open";
+  | "glossary_open"
+  | "news_open"
+  | "news_read"
+  | "news_share"
+  | "news_cta";
 
 type Props = Record<string, string | number | boolean | null | undefined>;
 

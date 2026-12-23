@@ -27,7 +27,17 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 
 ## Em desenvolvimento (próxima versão)
 
-_Nada por enquanto._
+### Etapa 1: medir e ser encontrado
+
+- **Painel, Funil da trilha**: quantos testadores do período abriram o app, fizeram o cadastro,
+  começaram uma aula e concluíram 1, 3 e 10 aulas, com a maior queda destacada em vermelho e
+  quantos voltaram em outro dia.
+- **Painel, Novidades**: por artigo, quantos abriram, leram até o fim, compartilharam e clicaram
+  no botão, e quantos chegaram por um link compartilhado antes de fazer o cadastro.
+- Eventos novos `news_open`, `news_read`, `news_share` e `news_cta` (migração
+  `supabase/migrations/20261223_news_events_funnel.sql`, já aplicada no Supabase).
+- **Google**: `/sitemap.xml` (início, Novidades e cada artigo), `/robots.txt` (o painel fica de
+  fora), endereço canônico e dados estruturados de artigo (schema.org) em cada Novidade.
 
 ---
 
