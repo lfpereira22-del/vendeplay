@@ -78,7 +78,7 @@ export function TopBar({ title }: { title?: string }) {
           <h1 className="min-w-0 truncate text-xl font-black text-ink max-[379px]:text-lg">{title}</h1>
         ) : (
           // O nome da marca fica sempre; em tela estreita a letra diminui um pouco
-          <Logo size={30} className="min-w-0 gap-1.5 max-[419px]:gap-1" textClassName="truncate max-[419px]:text-[17px] max-[349px]:hidden" />
+          <Logo size={30} className="min-w-0 gap-1.5 max-[419px]:gap-1 lg:invisible" textClassName="truncate max-[419px]:text-[17px] max-[349px]:hidden" />
         )}
         <div className="flex shrink-0 items-center gap-0.5">
           {canInstall && <InstallButton />}

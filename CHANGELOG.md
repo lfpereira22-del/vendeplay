@@ -27,7 +27,19 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 
 ## Em desenvolvimento (próxima versão)
 
-_Nada por enquanto._
+### Versão para computador (3 colunas)
+
+- **Celular continua igual.** Tudo abaixo só aparece em telas de 1024 px ou mais.
+- **Menu na lateral esquerda** (`src/components/layout/DesktopChrome.tsx`): as mesmas abas do
+  menu de baixo (com o número de erros e a bolinha das Novidades), botão de música e "Conheça o Pro".
+  No computador, o menu de baixo e a música flutuante saem de cena.
+- **Painel na direita**: Seu dia (ofensiva, XP e vidas, meta do dia), a novidade mais recente
+  não lida, o cartão do Pro e o QR code "Leve no celular" (`public/images/qr-vendeplay.svg`).
+  Na Trilha, a novidade e o Pro saem da coluna do meio para não repetir.
+- **Telas largas** (a partir de 1280 px, `useWideLayout()`): Calculadora em duas colunas, com os
+  dados à esquerda e o resultado fixo à direita; Dicionário e Novidades em grade de 2 colunas;
+  artigo com largura boa de leitura.
+- Aulas, onboarding e painel continuam na coluna central, sem as laterais.
 
 ---
 

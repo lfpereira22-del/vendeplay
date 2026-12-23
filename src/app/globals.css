@@ -102,3 +102,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* Computador: largura da coluna do app. 430px como no celular; telas largas
+   (Calculadora, Dicionário, Novidades) pedem mais espaço com useWideLayout(). */
+:root { --vp-center: 430px; }
+@media (min-width: 1280px) { html.vp-wide { --vp-center: 740px; } }
+@media (min-width: 1440px) { html.vp-wide { --vp-center: 820px; } }

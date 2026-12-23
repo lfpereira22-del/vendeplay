@@ -13,7 +13,7 @@ export function NewsCard({ article, read, fresh }: { article: NewsArticle; read?
   return (
     <Link
       href={`/novidades/${article.slug}`}
-      className="flex gap-3 rounded-3xl border-2 border-b-4 border-line bg-white p-3.5 transition-[transform,border-width] duration-75 active:translate-y-0.5 active:border-b-2"
+      className="flex h-full gap-3 rounded-3xl border-2 border-b-4 border-line bg-white p-3.5 transition-[transform,border-width] duration-75 active:translate-y-0.5 active:border-b-2"
     >
       <IconBadge icon={article.icon} tone={tag.tone} />
       <span className="min-w-0 flex-1">

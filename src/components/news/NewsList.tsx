@@ -7,6 +7,7 @@ import type { NewsTag } from "@/lib/content/types";
 import { NEWS_TAG, news } from "@/lib/content/news";
 import { markNewsSeen, useUnseenNews } from "@/lib/content/news-seen";
 import { cn } from "@/lib/tones";
+import { useWideLayout } from "@/lib/useWideLayout";
 import { useProgress } from "@/components/providers/ProgressProvider";
 import { AppFooter } from "@/components/layout/AppFooter";
 import { BottomNav } from "@/components/layout/BottomNav";
@@ -15,6 +16,7 @@ import { NewsCard } from "./NewsCard";
 
 /** /novidades: artigos curtos, do mais novo para o mais antigo, com filtro por tema. */
 export function NewsList() {
+  useWideLayout();
   const { progress } = useProgress();
   const [tag, setTag] = useState<NewsTag | "todos">("todos");
   // Guarda quais eram novos ao abrir a tela (o selo "Novo" fica até sair dela)
@@ -34,7 +36,7 @@ export function NewsList() {
   return (
     <>
       <TopBar />
-      <main className="px-4 pb-32">
+      <main className="px-4 pb-32 xl:px-6 xl:pb-12">
         <div className="mt-3 flex items-center gap-3">
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent text-white shadow-[0_3px_0_var(--vp-accent-dark)]">
             <Newspaper size={24} strokeWidth={2.6} />
@@ -62,7 +64,7 @@ export function NewsList() {
           ))}
         </div>
 
-        <ul className="mt-3 space-y-3">
+        <ul className="mt-3 space-y-3 xl:grid xl:grid-cols-2 xl:gap-3 xl:space-y-0">
           {list.map((a, i) => (
             <motion.li key={a.slug} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 6) * 0.04 }}>
               <NewsCard article={a} read={!!progress?.newsRead?.[a.slug]} fresh={!!fresh?.includes(a.slug)} />

@@ -9,9 +9,11 @@ import { AppFooter } from "@/components/layout/AppFooter";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { RequireOnboarding } from "@/components/layout/RequireOnboarding";
 import { TopBar } from "@/components/layout/TopBar";
+import { useWideLayout } from "@/lib/useWideLayout";
 import { useProgress } from "@/components/providers/ProgressProvider";
 
 export default function DictionaryPage() {
+  useWideLayout();
   return (
     <RequireOnboarding>
       <TopBar title="Dicionário" />
@@ -32,7 +34,7 @@ function Dictionary() {
   const total = glossaryTerms.length;
 
   return (
-    <main className="space-y-4 px-4 pb-36 pt-4">
+    <main className="space-y-4 px-4 pb-36 pt-4 xl:px-6 xl:pb-12">
       <div className="rounded-3xl bg-gradient-to-br from-[#4F46E5] to-[#7C3AED] p-4 text-white">
         <div className="flex items-center gap-3">
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/20">
@@ -98,14 +100,14 @@ function Dictionary() {
       </div>
 
       {results.length ? (
-        <ul className="space-y-2.5" aria-live="polite">
+        <ul className="space-y-2.5 xl:grid xl:grid-cols-2 xl:gap-3 xl:space-y-0" aria-live="polite">
           {results.map((t) => {
             const seen = isTermSeen(progress, t.id);
             return (
               <li key={t.id}>
                 <button
                   onClick={() => openTerm(t.id)}
-                  className="flex w-full items-start gap-3 rounded-2xl border-2 border-line bg-white p-3.5 text-left shadow-[0_3px_0_var(--vp-line,#e2e8f0)] transition hover:border-primary/40 active:translate-y-[2px] active:shadow-none"
+                  className="flex h-full w-full items-start gap-3 rounded-2xl border-2 border-line bg-white p-3.5 text-left shadow-[0_3px_0_var(--vp-line,#e2e8f0)] transition hover:border-primary/40 active:translate-y-[2px] active:shadow-none"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
