@@ -31,6 +31,7 @@ export const MODULE_2: V2Module = {
           type: "mentor_talk",
           speaker: "leo",
           badge: "Precificação Real",
+          image: "/images/pill-preco-dobrado.webp",
           headline: "Comprou por R$ 50, vendeu por R$ 100... lucrou 50%?",
           paragraphs: [
             "Não mesmo! Esse é o mito que mais faz vendedor trabalhar de graça. Quando você dobra o preço, a comissão e o imposto mordem uma fatia do **preço final** (R$ 100), não dos R$ 50.",
@@ -252,6 +253,7 @@ export const MODULE_2: V2Module = {
           type: "mentor_talk",
           speaker: "leo",
           badge: "Estratégia de Kit",
+          image: "/images/pill-kits.webp",
           headline: "Quem leva 1 pode levar 3",
           paragraphs: [
             "Se o seu produto custa R$ 11 e vende a R$ 25, a taxa fixa de R$ 6 e a embalagem comem quase tudo: sobram míseros **R$ 0,50** (2% de margem).",

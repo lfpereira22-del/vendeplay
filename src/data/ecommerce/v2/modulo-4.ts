@@ -352,6 +352,7 @@ export const MODULE_4: V2Module = {
           type: "mentor_talk",
           speaker: "leo",
           badge: "Mapa dos Canais",
+          image: "/images/pill-multicanal.webp",
           headline: "Não tente estar em 6 lugares no primeiro mês",
           paragraphs: [
             "Um erro comum é abrir conta no Mercado Livre, Shopee, Amazon, Magalu, TikTok e loja própria na mesma semana, sem dominar nenhum e errando preço e estoque em todos.",

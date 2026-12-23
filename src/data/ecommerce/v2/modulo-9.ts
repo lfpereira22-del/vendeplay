@@ -248,6 +248,7 @@ export const MODULE_9: V2Module = {
           type: "mentor_talk",
           speaker: "leo",
           badge: "Finanças de Dono",
+          image: "/images/pill-numeros-dono.webp",
           headline: "Faturamento é vaidade, lucro é sanidade, caixa é realidade",
           paragraphs: [
             "Uma vez por mês você precisa olhar o exame de sangue da sua empresa: a DRE (Demonstração do Resultado). Ela pega seu faturamento bruto e vai subtraindo impostos, taxas, custo dos produtos, logística, Ads e custos fixos até mostrar o lucro líquido real.",
@@ -531,6 +532,7 @@ export const MODULE_9: V2Module = {
           type: "mentor_talk",
           speaker: "leo",
           badge: "Chefão do Módulo 9",
+          image: "/images/boss-fechamento.webp",
           headline: "A hora da verdade: dia de fechamento de empresa!",
           paragraphs: [
             "No mesmo dia chegaram a contadora Carla (virada do MEI pro Simples), a Distribuidora Real oferecendo 500 garrafas à vista e o fechamento do lucro líquido do mês.",

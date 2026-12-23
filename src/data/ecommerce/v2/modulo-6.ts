@@ -29,6 +29,7 @@ export const MODULE_6: V2Module = {
           type: "mentor_talk",
           speaker: "leo",
           badge: "Atendimento que Vende",
+          image: "/images/pill-atendimento.webp",
           headline: "Quem responde primeiro, vende primeiro",
           paragraphs: [
             'Quando um cliente faz uma pergunta no anúncio, ele está com o dedo em cima do botão "Comprar": e muitas vezes perguntou para você e para mais 2 concorrentes ao mesmo tempo.',
@@ -138,6 +139,7 @@ export const MODULE_6: V2Module = {
           type: "mentor_talk",
           speaker: "leo",
           badge: "Saúde da Conta",
+          image: "/images/pill-reputacao.webp",
           headline: 'O "score de crédito" da sua loja no marketplace',
           paragraphs: [
             "Muita gente confunde as duas notas: as estrelinhas do produto convencem o COMPRADOR; já o Termômetro (saúde da conta) convence o ALGORITMO a mostrar ou esconder sua loja.",

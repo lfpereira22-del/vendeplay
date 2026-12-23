@@ -361,6 +361,7 @@ export const MODULE_7: V2Module = {
           type: "mentor_talk",
           speaker: "leo",
           badge: "Fidelização (LTV)",
+          image: "/images/pill-recompra.webp",
           headline: "Conquistar cliente novo custa caro: vender de novo dá lucro gordo",
           paragraphs: [
             "Muitos vendedores vivem na esteira rolante: pagam caro em anúncios para conquistar um cliente, vendem uma única vez e nunca mais falam com ele.",

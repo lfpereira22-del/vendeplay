@@ -27,7 +27,13 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 
 ## Em desenvolvimento (próxima versão)
 
-_Nada por enquanto._
+### Imagens
+
+- **15 ilustrações de volta às aulas**: imagens antigas que estavam paradas agora aparecem no
+  primeiro cartão do Léo das aulas 2.1, 2.3, 3.1, 4.4, L.1, 5.1, 5.3, 6.1, 6.2, 7.4, 8.1, 8.2, 9.3
+  e dos Chefões dos Módulos 8 e 9 (antes só 2 aulas tinham ilustração).
+- **Guia `docs/imagens-lote-4.md`**: as 52 imagens que faltam, em ordem de prioridade, com os
+  prompts, mais 17 ideias novas (capas das Novidades, momentos de comemoração e avatares do Perfil).
 
 ---
 
