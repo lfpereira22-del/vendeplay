@@ -11,6 +11,8 @@ import { NEWS_TAG, getNews, news, newsDate } from "@/lib/content/news";
 import { markNewsSeen } from "@/lib/content/news-seen";
 import { NEWS_XP } from "@/lib/progress/engine";
 import { TONE, cn } from "@/lib/tones";
+import { useWideLayout } from "@/lib/useWideLayout";
+import { DesktopChrome } from "@/components/layout/DesktopChrome";
 import { useProgress } from "@/components/providers/ProgressProvider";
 import { AppFooter } from "@/components/layout/AppFooter";
 import { Button } from "@/components/ui/Button";
@@ -26,6 +28,7 @@ import { NewsCard } from "./NewsCard";
 export function NewsArticleScreen({ slug }: { slug: string }) {
   const article = getNews(slug)!;
   const router = useRouter();
+  useWideLayout();
   const { progress, ready, actions } = useProgress();
   const member = !!progress?.onboarding.completed;
   const alreadyRead = !!progress?.newsRead?.[slug];
@@ -91,7 +94,7 @@ export function NewsArticleScreen({ slug }: { slug: string }) {
         </button>
       </header>
 
-      <article className="px-4">
+      <article className="px-4 xl:mx-auto xl:max-w-[680px] xl:px-0">
         <div className="mt-4 flex items-center gap-2.5">
           <IconBadge icon={article.icon} tone={tag.tone} size="sm" />
           <p className="flex flex-wrap items-center gap-x-2 text-xs font-black uppercase tracking-wide">
@@ -217,7 +220,7 @@ export function NewsArticleScreen({ slug }: { slug: string }) {
         {more.length > 0 && (
           <section className="mt-8">
             <h2 className="text-lg font-black text-ink">Leia também</h2>
-            <ul className="mt-3 space-y-3">
+            <ul className="mt-3 space-y-3 xl:grid xl:grid-cols-2 xl:gap-3 xl:space-y-0">
               {more.map((a) => (
                 <li key={a.slug}>
                   <NewsCard article={a} read={!!progress?.newsRead?.[a.slug]} />
@@ -231,6 +234,7 @@ export function NewsArticleScreen({ slug }: { slug: string }) {
         )}
       </article>
       <AppFooter className="mt-10" />
+      <DesktopChrome />
     </div>
   );
 }

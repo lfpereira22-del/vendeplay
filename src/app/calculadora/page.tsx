@@ -35,8 +35,10 @@ import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
 import { NumField } from "@/components/ui/NumField";
 import { ToolsStrip } from "@/components/tools/ToolsStrip";
+import { useWideLayout } from "@/lib/useWideLayout";
 
 export default function CalculatorPage() {
+  useWideLayout();
   return (
     <RequireOnboarding>
       <TopBar title="Calculadora" />
@@ -173,8 +175,9 @@ function PriceCalculator() {
   const editingChannel = editing ? channelById(editing) : undefined;
 
   return (
-    <main className="space-y-6 px-4 pb-36 pt-4">
-      <div className="flex items-center gap-3 rounded-3xl bg-gradient-to-br from-primary to-[#7C3AED] p-4 text-white">
+    // Computador largo: dados à esquerda e resultado fixo à direita
+    <main className="space-y-6 px-4 pb-36 pt-4 xl:grid xl:grid-cols-2 xl:gap-x-6 xl:gap-y-6 xl:space-y-0 xl:px-6 xl:pb-12">
+      <div className="flex items-center gap-3 rounded-3xl xl:col-span-2 bg-gradient-to-br from-primary to-[#7C3AED] p-4 text-white">
         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/20">
           <Calculator size={26} strokeWidth={2.4} />
         </span>
@@ -184,139 +187,143 @@ function PriceCalculator() {
         </div>
       </div>
 
-      <ToolsStrip />
+      <div className="xl:col-span-2">
+        <ToolsStrip />
+      </div>
 
-      {/* 1. Produto */}
-      <Section n={1} title="Seu produto" hint="Custos por unidade vendida">
-        <input
-          value={s.name}
-          onChange={(e) => set({ name: e.target.value.slice(0, 60) })}
-          placeholder="Nome do produto (opcional)"
-          className="h-12 w-full rounded-2xl border-2 border-line bg-white px-4 font-bold text-ink outline-none placeholder:text-slate-400 focus:border-primary"
-        />
-        <div className="grid grid-cols-3 gap-2">
-          <NumField label="Produto" prefix="R$" value={s.cost} onChange={(v) => set({ cost: v })} />
-          <NumField label="Embalagem" prefix="R$" value={s.packaging} onChange={(v) => set({ packaging: v })} />
-          <NumField label="Outros" prefix="R$" value={s.other} onChange={(v) => set({ other: v })} />
-        </div>
-        <p className="text-xs font-semibold text-muted">Outros: etiqueta, brinde, cartão, frete do fornecedor dividido por peça.</p>
-        <div className="grid grid-cols-[0.9fr_1.1fr] items-center gap-3">
-          <NumField label="Perdas e devoluções" suffix="%" value={s.loss} onChange={(v) => set({ loss: Math.min(v, 30) })} />
-          <p className="text-xs font-semibold text-muted">Quanto do preço some com devoluções, avarias e extravios. Comece com 2% a 3%.</p>
-        </div>
-      </Section>
+      <div className="space-y-6">
+        {/* 1. Produto */}
+        <Section n={1} title="Seu produto" hint="Custos por unidade vendida">
+          <input
+            value={s.name}
+            onChange={(e) => set({ name: e.target.value.slice(0, 60) })}
+            placeholder="Nome do produto (opcional)"
+            className="h-12 w-full rounded-2xl border-2 border-line bg-white px-4 font-bold text-ink outline-none placeholder:text-slate-400 focus:border-primary"
+          />
+          <div className="grid grid-cols-3 gap-2">
+            <NumField label="Produto" prefix="R$" value={s.cost} onChange={(v) => set({ cost: v })} />
+            <NumField label="Embalagem" prefix="R$" value={s.packaging} onChange={(v) => set({ packaging: v })} />
+            <NumField label="Outros" prefix="R$" value={s.other} onChange={(v) => set({ other: v })} />
+          </div>
+          <p className="text-xs font-semibold text-muted">Outros: etiqueta, brinde, cartão, frete do fornecedor dividido por peça.</p>
+          <div className="grid grid-cols-[0.9fr_1.1fr] items-center gap-3">
+            <NumField label="Perdas e devoluções" suffix="%" value={s.loss} onChange={(v) => set({ loss: Math.min(v, 30) })} />
+            <p className="text-xs font-semibold text-muted">Quanto do preço some com devoluções, avarias e extravios. Comece com 2% a 3%.</p>
+          </div>
+        </Section>
 
-      {/* 2. Imposto */}
-      <Section n={2} title="Imposto sobre a venda">
-        <div className="grid grid-cols-4 gap-1.5">
-          {TAXES.map((t) => (
-            <Chip key={t.id} active={s.tax === t.id} onClick={() => set({ tax: t.id })}>
-              {t.label}
-            </Chip>
-          ))}
-        </div>
-        {s.tax === "custom" && <NumField label="Imposto" suffix="%" value={s.taxCustom} onChange={(v) => set({ taxCustom: Math.min(v, 60) })} />}
-        <p className="text-xs font-semibold text-muted">
-          {s.tax === "mei"
-            ? "O MEI paga um valor fixo por mês (DAS), não um percentual por venda. Por isso aqui fica 0%."
-            : "No Simples Nacional, o comércio começa em 4% e sobe com o faturamento. Na dúvida, confirme com seu contador."}
-        </p>
-      </Section>
+        {/* 2. Imposto */}
+        <Section n={2} title="Imposto sobre a venda">
+          <div className="grid grid-cols-4 gap-1.5">
+            {TAXES.map((t) => (
+              <Chip key={t.id} active={s.tax === t.id} onClick={() => set({ tax: t.id })}>
+                {t.label}
+              </Chip>
+            ))}
+          </div>
+          {s.tax === "custom" && <NumField label="Imposto" suffix="%" value={s.taxCustom} onChange={(v) => set({ taxCustom: Math.min(v, 60) })} />}
+          <p className="text-xs font-semibold text-muted">
+            {s.tax === "mei"
+              ? "O MEI paga um valor fixo por mês (DAS), não um percentual por venda. Por isso aqui fica 0%."
+              : "No Simples Nacional, o comércio começa em 4% e sobe com o faturamento. Na dúvida, confirme com seu contador."}
+          </p>
+        </Section>
 
-      {/* 3. Canais */}
-      <Section n={3} title="Onde você vai vender" hint="Toque para escolher">
-        <div className="grid grid-cols-2 gap-2">
-          {CHANNELS.map((c) => {
-            const on = s.selected.includes(c.id);
-            return (
+        {/* 3. Canais */}
+        <Section n={3} title="Onde você vai vender" hint="Toque para escolher">
+          <div className="grid grid-cols-2 gap-2">
+            {CHANNELS.map((c) => {
+              const on = s.selected.includes(c.id);
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => set({ selected: on ? s.selected.filter((x) => x !== c.id) : [...s.selected, c.id] })}
+                  aria-pressed={on}
+                  className={cn(
+                    "flex items-center gap-2 rounded-2xl border-2 border-b-4 px-3 py-2.5 text-left text-sm font-extrabold transition-[transform,border-width] duration-75 active:translate-y-0.5 active:border-b-2",
+                    on ? "border-primary bg-primary-soft text-primary-dark" : "border-line bg-white text-ink",
+                  )}
+                >
+                  <span className="h-3 w-3 shrink-0 rounded-full ring-1 ring-black/10" style={{ background: c.color }} />
+                  <span className="flex-1 leading-tight">{c.short}</span>
+                  {on && <Check size={16} strokeWidth={3.5} />}
+                </button>
+              );
+            })}
+          </div>
+          {s.selected.some((id) => id.startsWith("ml-")) && (
+            <div className="space-y-2 rounded-2xl bg-slate-50 p-3">
+              <span className="block text-sm font-black text-ink">Sua reputação no Mercado Livre</span>
+              <div className="grid grid-cols-3 gap-1.5">
+                {ML_REPUTATION.map((r) => (
+                  <Chip key={r.id} active={s.mlRep === r.id} onClick={() => set({ mlRep: r.id })}>
+                    {r.label}
+                  </Chip>
+                ))}
+              </div>
+              <p className="text-xs font-semibold text-muted">
+                {s.mlRep === "verde"
+                  ? "Reputação verde (ou conta nova) tem o maior desconto no frete grátis, a partir de R$ 79."
+                  : s.mlRep === "amarela"
+                    ? "Na amarela, o frete grátis a partir de R$ 79 fica cerca de 20% mais caro."
+                    : "Na laranja ou vermelha, você perde o desconto e paga o frete cheio (cerca do dobro)."}
+              </p>
+            </div>
+          )}
+        </Section>
+
+        {/* 4. Pergunta */}
+        <Section n={4} title="O que você quer descobrir">
+          <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-slate-100 p-1">
+            {(
+              [
+                ["ideal", "Preço ideal"],
+                ["test", "Testar um preço"],
+              ] as const
+            ).map(([id, label]) => (
               <button
-                key={c.id}
+                key={id}
                 type="button"
-                onClick={() => set({ selected: on ? s.selected.filter((x) => x !== c.id) : [...s.selected, c.id] })}
-                aria-pressed={on}
-                className={cn(
-                  "flex items-center gap-2 rounded-2xl border-2 border-b-4 px-3 py-2.5 text-left text-sm font-extrabold transition-[transform,border-width] duration-75 active:translate-y-0.5 active:border-b-2",
-                  on ? "border-primary bg-primary-soft text-primary-dark" : "border-line bg-white text-ink",
-                )}
+                onClick={() => set({ mode: id })}
+                className={cn("h-10 rounded-xl text-sm font-black transition", s.mode === id ? "bg-white text-primary shadow-sm" : "text-muted")}
               >
-                <span className="h-3 w-3 shrink-0 rounded-full ring-1 ring-black/10" style={{ background: c.color }} />
-                <span className="flex-1 leading-tight">{c.short}</span>
-                {on && <Check size={16} strokeWidth={3.5} />}
+                {label}
               </button>
-            );
-          })}
-        </div>
-        {s.selected.some((id) => id.startsWith("ml-")) && (
-          <div className="space-y-2 rounded-2xl bg-slate-50 p-3">
-            <span className="block text-sm font-black text-ink">Sua reputação no Mercado Livre</span>
-            <div className="grid grid-cols-3 gap-1.5">
-              {ML_REPUTATION.map((r) => (
-                <Chip key={r.id} active={s.mlRep === r.id} onClick={() => set({ mlRep: r.id })}>
-                  {r.label}
-                </Chip>
-              ))}
-            </div>
-            <p className="text-xs font-semibold text-muted">
-              {s.mlRep === "verde"
-                ? "Reputação verde (ou conta nova) tem o maior desconto no frete grátis, a partir de R$ 79."
-                : s.mlRep === "amarela"
-                  ? "Na amarela, o frete grátis a partir de R$ 79 fica cerca de 20% mais caro."
-                  : "Na laranja ou vermelha, você perde o desconto e paga o frete cheio (cerca do dobro)."}
-            </p>
+            ))}
           </div>
-        )}
-      </Section>
-
-      {/* 4. Pergunta */}
-      <Section n={4} title="O que você quer descobrir">
-        <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-slate-100 p-1">
-          {(
-            [
-              ["ideal", "Preço ideal"],
-              ["test", "Testar um preço"],
-            ] as const
-          ).map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => set({ mode: id })}
-              className={cn("h-10 rounded-xl text-sm font-black transition", s.mode === id ? "bg-white text-primary shadow-sm" : "text-muted")}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        {s.mode === "ideal" ? (
-          <div className="rounded-2xl border-2 border-line bg-white p-4">
-            <div className="flex items-baseline justify-between">
-              <span className="font-extrabold text-ink">Margem que você quer</span>
-              <span className="text-2xl font-black text-success">{s.margin}%</span>
+          {s.mode === "ideal" ? (
+            <div className="rounded-2xl border-2 border-line bg-white p-4">
+              <div className="flex items-baseline justify-between">
+                <span className="font-extrabold text-ink">Margem que você quer</span>
+                <span className="text-2xl font-black text-success">{s.margin}%</span>
+              </div>
+              <input
+                type="range"
+                min={5}
+                max={40}
+                step={1}
+                value={s.margin}
+                onChange={(e) => set({ margin: Number(e.target.value) })}
+                aria-label="Margem que você quer"
+                className="mt-3 w-full accent-[var(--vp-success)]"
+              />
+              <p className="mt-1 text-xs font-semibold text-muted">
+                Lucro limpo sobre o preço de venda, depois de todas as taxas. Margem não é markup: 20% de margem pede um preço bem acima de custo + 20%.
+              </p>
             </div>
-            <input
-              type="range"
-              min={5}
-              max={40}
-              step={1}
-              value={s.margin}
-              onChange={(e) => set({ margin: Number(e.target.value) })}
-              aria-label="Margem que você quer"
-              className="mt-3 w-full accent-[var(--vp-success)]"
-            />
-            <p className="mt-1 text-xs font-semibold text-muted">
-              Lucro limpo sobre o preço de venda, depois de todas as taxas. Margem não é markup: 20% de margem pede um preço bem acima de custo + 20%.
-            </p>
+          ) : (
+            <NumField label="Preço de venda" prefix="R$" value={s.price} onChange={(v) => set({ price: v })} big />
+          )}
+          <div className="grid grid-cols-[0.9fr_1.1fr] items-center gap-3">
+            <NumField label="Vendas por mês" value={s.monthly} onChange={(v) => set({ monthly: Math.min(Math.round(v), 100000) })} />
+            <p className="text-xs font-semibold text-muted">Opcional: mostra quanto sobra no fim do mês em cada canal.</p>
           </div>
-        ) : (
-          <NumField label="Preço de venda" prefix="R$" value={s.price} onChange={(v) => set({ price: v })} big />
-        )}
-        <div className="grid grid-cols-[0.9fr_1.1fr] items-center gap-3">
-          <NumField label="Vendas por mês" value={s.monthly} onChange={(v) => set({ monthly: Math.min(Math.round(v), 100000) })} />
-          <p className="text-xs font-semibold text-muted">Opcional: mostra quanto sobra no fim do mês em cada canal.</p>
-        </div>
-      </Section>
+        </Section>
+      </div>
 
       {/* Resultado */}
-      <section aria-live="polite">
+      <section aria-live="polite" className="no-scrollbar xl:sticky xl:top-20 xl:max-h-[calc(100dvh-6rem)] xl:self-start xl:overflow-y-auto xl:pb-2">
         <h3 className="mb-3 px-1 text-xs font-black uppercase tracking-wider text-muted">
           {s.mode === "ideal" ? `Preço para ${s.margin}% de margem` : "Seu lucro em cada canal"}
           {s.name.trim() && <span className="normal-case tracking-normal"> · {s.name.trim()}</span>}
@@ -349,7 +356,7 @@ function PriceCalculator() {
         )}
       </section>
 
-      <p className="flex gap-2 rounded-2xl bg-xp-soft p-3 text-xs font-semibold text-xp-dark">
+      <p className="flex gap-2 rounded-2xl bg-xp-soft p-3 text-xs font-semibold text-xp-dark xl:col-span-2">
         <Info size={16} className="mt-0.5 shrink-0" />
         <span>
           Taxas de referência de {FEES_AS_OF}. Elas mudam com frequência e variam por categoria, peso e reputação: confira no painel de cada canal e ajuste em
@@ -357,7 +364,7 @@ function PriceCalculator() {
         </span>
       </p>
 
-      <AppFooter className="mt-6" />
+      <AppFooter className="mt-6 xl:col-span-2" />
 
       <FeeEditor
         channel={editingChannel}

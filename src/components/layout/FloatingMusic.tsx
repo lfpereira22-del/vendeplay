@@ -107,7 +107,7 @@ export function FloatingMusic() {
         : { left: column().right - EDGE - SIZE, bottom: clampBottom(pos.bottom) };
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-40">
+    <div className="pointer-events-none fixed inset-0 z-40 lg:hidden">
       <motion.button
         type="button"
         aria-label={music ? "Desligar música de fundo" : "Ligar música de fundo"}

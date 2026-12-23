@@ -19,8 +19,11 @@ export default function HomePage() {
         <MentorGreeting />
         <DailyGoalCard />
         <ReviewCard />
-        <NewsHomeCard />
-        <ProCard />
+        {/* No computador a novidade e o Pro ficam no painel da direita */}
+        <div className="lg:hidden">
+          <NewsHomeCard />
+          <ProCard />
+        </div>
         <div className="mt-6">
           <TrackMap />
         </div>

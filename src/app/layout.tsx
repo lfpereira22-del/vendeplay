@@ -56,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="app-backdrop">
         <Providers>
-          <div className="relative mx-auto min-h-dvh w-full max-w-[430px] bg-bg shadow-[0_0_0_1px_rgb(226_232_240),0_30px_80px_rgb(15_23_42/0.12)]">
+          <div className="relative mx-auto min-h-dvh w-full max-w-[var(--vp-center)] bg-bg shadow-[0_0_0_1px_rgb(226_232_240),0_30px_80px_rgb(15_23_42/0.12)]">
             {children}
           </div>
         </Providers>
