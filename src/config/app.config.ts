@@ -17,7 +17,7 @@ export const appConfig = {
    * `version` sobe a cada pacote de mudanças (ver CHANGELOG.md) e vai junto
    * nas métricas e nos feedbacks, para comparar antes e depois.
    */
-  release: { stage: "Versão Beta", version: "2.7", author: "L.F.Pereira22" },
+  release: { stage: "Versão Beta", version: "2.8", author: "L.F.Pereira22" },
   track: trackEcommerce,
 
   /**

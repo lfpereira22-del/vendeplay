@@ -27,7 +27,13 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 
 ## Em desenvolvimento (próxima versão)
 
-### Versão para computador (3 colunas)
+_Nada por enquanto._
+
+---
+
+## Beta 2.8 · Versão para computador (23/12/2026)
+
+Ramo: `beta-2.8`.
 
 - **Celular continua igual.** Tudo abaixo só aparece em telas de 1024 px ou mais.
 - **Menu na lateral esquerda** (`src/components/layout/DesktopChrome.tsx`): as mesmas abas do
