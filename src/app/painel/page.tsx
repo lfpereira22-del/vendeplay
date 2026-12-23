@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { appConfig } from "@/config/app.config";
 import { telemetryEnabled } from "@/lib/analytics";
+import { getNews } from "@/lib/content/news";
 import { allLessons, cardPreview, getCard, getLesson } from "@/lib/content/track";
 import { RATINGS } from "@/lib/feedback";
 import { getSupabase } from "@/lib/supabase/client";
@@ -62,6 +63,10 @@ interface Dashboard {
     ratings: Record<string, number>;
     latest: { at: string; context: string; rating: number | null; message: string | null; contact: string | null; user: string }[];
   };
+  /** Funil da trilha (Beta 2.9). Ausente em versões antigas da função. */
+  funnel?: { opened: number; onboarded: number; started: number; first: number; three: number; ten: number; returned: number };
+  /** Novidades: por artigo (Beta 2.9). */
+  news?: { readers: number; visitors: number; articles: { slug: string; opens: number; reads: number; shares: number; cta: number }[] };
   /** Lista de espera do Pro (formulário). Ausente em versões antigas da função. */
   waitlist?: { count: number; new: number; entries: WaitlistEntry[] };
 }
@@ -353,6 +358,12 @@ function DashboardView({ data }: { data: Dashboard }) {
         </div>
       </Section>
 
+      {data.funnel && (
+        <Section title="Funil da trilha" hint="Quantos testadores do período chegaram a cada passo">
+          <TrackFunnel f={data.funnel} />
+        </Section>
+      )}
+
       <Section title="Atividade" hint="Testadores ativos por dia · toque numa barra">
         <DailyChart daily={data.daily} />
       </Section>
@@ -410,6 +421,12 @@ function DashboardView({ data }: { data: Dashboard }) {
                 );
               })}
           </ul>
+        </Section>
+      )}
+
+      {data.news && (
+        <Section title="Novidades" hint="Abriram, leram até o fim, compartilharam e clicaram no botão de cada artigo">
+          <NewsStats news={data.news} />
         </Section>
       )}
 
@@ -487,6 +504,84 @@ function DailyChart({ daily }: { daily: Dashboard["daily"] }) {
 function fmtDay(day: string) {
   const [, m, d] = day.split("-");
   return `${d}/${m}`;
+}
+
+/** Do 1º acesso à 10ª aula: mostra onde as pessoas param. */
+function TrackFunnel({ f }: { f: NonNullable<Dashboard["funnel"]> }) {
+  const steps = [
+    { label: "Abriram o app", n: f.opened },
+    { label: "Fizeram o cadastro inicial", n: f.onboarded },
+    { label: "Começaram uma aula", n: f.started },
+    { label: "Concluíram a 1ª aula", n: f.first },
+    { label: "Concluíram 3 aulas", n: f.three },
+    { label: "Concluíram 10 aulas", n: f.ten },
+  ];
+  // Maior queda entre dois passos seguidos (com pelo menos 3 pessoas no passo de cima)
+  let worst = -1;
+  let worstDrop = 0;
+  steps.forEach((s, i) => {
+    if (i === 0 || steps[i - 1].n < 3) return;
+    const drop = 1 - s.n / steps[i - 1].n;
+    if (drop > worstDrop) {
+      worstDrop = drop;
+      worst = i;
+    }
+  });
+  return (
+    <div className="rounded-2xl border border-line bg-white p-4">
+      <ul className="space-y-3">
+        {steps.map((s, i) => (
+          <li key={s.label}>
+            <div className="flex items-baseline gap-2">
+              <p className="min-w-0 flex-1 text-sm font-extrabold text-ink">{s.label}</p>
+              <p className="shrink-0 text-sm font-black text-ink">
+                {s.n}
+                <span className="ml-1.5 text-xs font-bold text-muted">{i === 0 ? "" : pct(ratio(s.n, steps[0].n))}</span>
+              </p>
+            </div>
+            <Meter value={s.n} max={steps[0].n} className="mt-1.5" />
+            {i > 0 && steps[i - 1].n > 0 && (
+              <p className={cn("mt-1 text-xs font-semibold", i === worst ? "font-black text-danger-dark" : "text-muted")}>
+                {pct(ratio(s.n, steps[i - 1].n))} do passo anterior{i === worst ? " · maior queda" : ""}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 border-t border-line pt-3 text-xs font-semibold text-muted">
+        <span className="font-black text-ink">{f.returned}</span> voltaram em outro dia ({pct(ratio(f.returned, f.opened))} de quem abriu).
+      </p>
+    </div>
+  );
+}
+
+function NewsStats({ news }: { news: NonNullable<Dashboard["news"]> }) {
+  if (!news.articles.length) {
+    return <p className="rounded-2xl border border-line bg-white p-4 text-sm font-semibold text-muted">Ninguém abriu um artigo ainda nesse período.</p>;
+  }
+  return (
+    <>
+      <div className="grid grid-cols-2 gap-2.5">
+        <Tile label="Leram Novidades" value={news.readers} sub="testadores que abriram um artigo" />
+        <Tile label="Chegaram por link" value={news.visitors} sub="abriram um artigo antes do cadastro" />
+      </div>
+      <ul className="mt-2.5 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
+        {news.articles.map((a) => (
+          <li key={a.slug} className="px-4 py-3">
+            <div className="flex items-baseline gap-2">
+              <p className="min-w-0 flex-1 truncate text-sm font-extrabold text-ink">{getNews(a.slug)?.title ?? a.slug}</p>
+              <p className="shrink-0 text-sm font-black text-ink">{pct(ratio(a.reads, a.opens))}</p>
+            </div>
+            <Meter value={a.reads} max={a.opens} className="mt-1.5" />
+            <p className="mt-1 text-xs font-semibold text-muted">
+              {a.reads} de {a.opens} leram até o fim · {a.shares} {a.shares === 1 ? "compartilhamento" : "compartilhamentos"} · {a.cta}{" "}
+              {a.cta === 1 ? "clique" : "cliques"} no botão
+            </p>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
 }
 
 function LessonFunnel({ lessons }: { lessons: LessonStat[] }) {

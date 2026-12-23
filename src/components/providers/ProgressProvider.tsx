@@ -15,7 +15,9 @@ interface ProgressContextValue {
   syncStatus: SyncStatus;
   update: (fn: Updater) => void;
   actions: {
-    finishOnboarding: (data: { level: string; goal: string; dailyMinutes: number }) => void;
+    finishOnboarding: (data: { level: string; goal?: string; dailyMinutes: number }) => void;
+    /** Objetivo, perguntado na vitória da 1ª aula (Beta 2.9: saiu do cadastro). */
+    setGoal: (goal: string) => void;
     answer: (args: { correct: boolean; cardId: string; lessonId: string; review?: boolean }) => void;
     completeLesson: (args: { lessonId: string; xp: number; accuracy: number; passed: boolean }) => void;
     completeReview: (xp: number) => void;
@@ -73,6 +75,11 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       finishOnboarding: (data) => {
         track("onboarding_complete", { props: { level: data.level, goal: data.goal, daily_minutes: data.dailyMinutes } });
         update((p) => ({ ...p, onboarding: { completed: true, ...data } }));
+      },
+
+      setGoal: (goal) => {
+        track("goal_set", { props: { goal } });
+        update((p) => ({ ...p, onboarding: { ...p.onboarding, goal } }));
       },
 
       answer: ({ correct, cardId, lessonId, review }) =>

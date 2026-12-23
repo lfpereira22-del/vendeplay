@@ -17,7 +17,8 @@
    - `apply`: os 3 passos do "Como aplicar hoje".
    - `cta`: botão para uma aula (`/licao/<id>`) ou ferramenta (`/calculadora`). Texto de até 22 letras.
    - `sources`: nome e link de cada fonte. Sempre coloque fonte.
-4. Rode `npm run build`. A página do artigo é gerada sozinha.
+4. Rode `npm run build`. A página do artigo é gerada sozinha e entra no `/sitemap.xml`.
+5. No painel, a seção Novidades mostra quantos abriram, leram, compartilharam e clicaram.
 
 Regras de escrita: frases curtas, um assunto por artigo, números de exemplo conferidos na
 Calculadora, e "confira no painel" ou "confirme com seu contador" quando a regra depende da conta.
@@ -42,6 +43,4 @@ Calculadora, e "confira no painel" ou "confirme com seu contador" quando a regra
 
 ## O que ficou para depois
 
-- Métricas das Novidades (abrir e ler até o fim): o banco só aceita uma lista fixa de nomes de
-  evento, então isso pede uma migração no Supabase.
 - Imagens do Lote V (`docs/prompts-imagens.md`).

@@ -1,3 +1,4 @@
+import { isBot } from "./bot";
 import { appConfig } from "@/config/app.config";
 import { ensureUserId, getSupabase } from "@/lib/supabase/client";
 
@@ -25,7 +26,12 @@ export type EventName =
   | "app_installed"
   | "tool_use"
   | "chapter_open"
-  | "glossary_open";
+  | "glossary_open"
+  | "news_open"
+  | "news_read"
+  | "news_share"
+  | "news_cta"
+  | "goal_set";
 
 type Props = Record<string, string | number | boolean | null | undefined>;
 
@@ -53,6 +59,8 @@ export function telemetryEnabled(): boolean {
   if (typeof window === "undefined") return false;
   const flag = process.env.NEXT_PUBLIC_ANALYTICS;
   if (flag === "off") return false;
+  // Robôs e navegadores automáticos não contam (Beta 2.9)
+  if (isBot()) return false;
   try {
     // O dono marcou "não contar meu uso" no painel
     if (localStorage.getItem("vp:no-telemetry") === "1") return false;

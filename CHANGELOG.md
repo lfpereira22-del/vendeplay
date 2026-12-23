@@ -31,6 +31,36 @@ _Nada por enquanto._
 
 ---
 
+## Beta 2.9 · Início curto e métricas (23/12/2026)
+
+Ramo: `beta-2.9`.
+
+### Início curto
+
+- **Cadastro com uma pergunta só**: fica a da experiência (decide por onde a pessoa começa). A meta diária
+  começa em 5 min por dia e continua trocável no Perfil. A 1ª pergunta de verdade chega em 3 toques, antes eram 6.
+- **Léo mais rápido**: um balão de apresentação em vez de dois, e as opções aparecem na hora (antes esperavam ~2 s).
+- **Objetivo na 1ª vitória**: "qual é o seu objetivo?" aparece na tela de "Lição concluída" de quem ainda não
+  respondeu (opcional, dá para seguir sem). Novo evento `goal_set`; o painel soma o objetivo do cadastro antigo e o novo.
+- **Lição 0.1 sem o cartão de boas-vindas repetido**: o 1º quiz chega depois de um cartão só.
+- **Robôs fora das métricas**: navegadores automáticos e robôs de busca/prévia não geram eventos nem criam
+  usuário anônimo. O funil passa a contar só gente.
+- Migração `20261223_goal_set_event.sql` (já aplicada no banco).
+
+### Etapa 1: medir e ser encontrado
+
+- **Painel, Funil da trilha**: quantos testadores do período abriram o app, fizeram o cadastro,
+  começaram uma aula e concluíram 1, 3 e 10 aulas, com a maior queda destacada em vermelho e
+  quantos voltaram em outro dia.
+- **Painel, Novidades**: por artigo, quantos abriram, leram até o fim, compartilharam e clicaram
+  no botão, e quantos chegaram por um link compartilhado antes de fazer o cadastro.
+- Eventos novos `news_open`, `news_read`, `news_share` e `news_cta` (migração
+  `supabase/migrations/20261223_news_events_funnel.sql`, já aplicada no Supabase).
+- **Google**: `/sitemap.xml` (início, Novidades e cada artigo), `/robots.txt` (o painel fica de
+  fora), endereço canônico e dados estruturados de artigo (schema.org) em cada Novidade.
+
+---
+
 ## Beta 2.8 · Versão para computador (23/12/2026)
 
 Ramo: `beta-2.8`.

@@ -32,17 +32,14 @@ export default function OnboardingPage() {
   const router = useRouter();
   const { ready, actions } = useProgress();
   const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState<{ level?: string; goal?: string; minutes?: string }>({});
+  const [answers, setAnswers] = useState<{ level?: string }>({});
 
-  const goals: Opt[] = appConfig.game.dailyGoals.map((g) => ({
-    id: String(g.minutes),
-    label: `${g.minutes} min por dia`,
-    description: g.description,
-    icon: "timer",
-    extra: g.label,
-  }));
-
-  const steps: { key: "level" | "goal" | "minutes"; speech: string; options: Opt[] }[] = [
+  /**
+   * Início curto (Beta 2.9): só a experiência, que decide por onde começar.
+   * A meta diária começa em 5 min (troca no Perfil) e o objetivo é perguntado
+   * na vitória da 1ª aula.
+   */
+  const steps: { key: "level"; speech: string; options: Opt[] }[] = [
     {
       key: "level",
       speech: track.mentor.voice?.intro.length
@@ -50,8 +47,6 @@ export default function OnboardingPage() {
         : `Prazer, eu sou o ${track.mentor.name}! 👋 Me conta: como tá sua **experiência com vendas online**?`,
       options: track.onboarding.levels,
     },
-    { key: "goal", speech: "Massa! E qual é o seu **objetivo** com isso?", options: track.onboarding.goals },
-    { key: "minutes", speech: "Último passo: quanto tempo por dia você topa investir? Constância vale mais que maratona 😉", options: goals },
   ];
 
   const intro = track.mentor.voice?.intro ?? [];
@@ -65,7 +60,8 @@ export default function OnboardingPage() {
   const next = () => {
     if (!value) return;
     if (!last) return setStep((s) => s + 1);
-    actions.finishOnboarding({ level: answers.level!, goal: answers.goal!, dailyMinutes: Number(answers.minutes) });
+    const defaultMinutes = appConfig.game.dailyGoals.find((g) => g.minutes === 5)?.minutes ?? appConfig.game.dailyGoals[0].minutes;
+    actions.finishOnboarding({ level: answers.level!, dailyMinutes: defaultMinutes });
     router.push(`/licao/${firstLessonFor(answers.level)}`);
   };
 
@@ -102,7 +98,7 @@ export default function OnboardingPage() {
                   key={text}
                   initial={{ opacity: 0, y: 8, scale: 0.97 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ delay: step === 0 ? 0.15 + i * 0.9 : 0 }}
+                  transition={{ delay: step === 0 ? 0.1 + i * 0.35 : 0 }}
                   className={cn("relative rounded-3xl border border-line bg-white px-4 py-3 shadow-[0_2px_0_var(--vp-line)]", i === 0 ? "rounded-tl-md" : "")}
                 >
                   <p className="text-[16px] font-bold leading-snug text-slate-700">
@@ -122,7 +118,7 @@ export default function OnboardingPage() {
                   type="button"
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: (step === 0 ? intro.length * 0.9 + 0.3 : 0.08) + i * 0.06 }}
+                  transition={{ delay: (step === 0 ? 0.45 : 0.08) + i * 0.06 }}
                   onClick={() => setAnswers((a) => ({ ...a, [current.key]: o.id }))}
                   className={cn(
                     "flex w-full items-center gap-3.5 rounded-3xl border-2 border-b-4 p-3.5 text-left transition-[transform,border-width,background-color] duration-75 active:translate-y-1 active:border-b-2",
@@ -177,7 +173,7 @@ function WelcomeHero({ src }: { src: string }) {
       fetchPriority="high"
       decoding="async"
       onError={() => setOk(false)}
-      className="mb-4 aspect-[2/1] w-full rounded-3xl border border-line object-cover"
+      className="mb-4 aspect-[5/2] w-full rounded-3xl border border-line object-cover"
     />
   );
 }

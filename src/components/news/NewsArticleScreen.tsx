@@ -9,6 +9,7 @@ import { appConfig } from "@/config/app.config";
 import type { NewsBlock } from "@/lib/content/types";
 import { NEWS_TAG, getNews, news, newsDate } from "@/lib/content/news";
 import { markNewsSeen } from "@/lib/content/news-seen";
+import { track } from "@/lib/analytics";
 import { NEWS_XP } from "@/lib/progress/engine";
 import { TONE, cn } from "@/lib/tones";
 import { useWideLayout } from "@/lib/useWideLayout";
@@ -38,6 +39,14 @@ export function NewsArticleScreen({ slug }: { slug: string }) {
 
   useEffect(() => markNewsSeen([slug]), [slug]);
 
+  // Métrica: abriu o artigo (member=false é quem chegou por um link compartilhado)
+  const opened = useRef<string | null>(null);
+  useEffect(() => {
+    if (!ready || opened.current === slug) return;
+    opened.current = slug;
+    track("news_open", { props: { slug, member } });
+  }, [ready, slug, member]);
+
   // Chegou ao fim do texto: conta como lido (e dá o XP na primeira vez)
   useEffect(() => {
     if (!ready || !member || alreadyRead || !endRef.current) return;
@@ -47,6 +56,7 @@ export function NewsArticleScreen({ slug }: { slug: string }) {
         if (!e.isIntersecting) return;
         io.disconnect();
         actions.readNews(slug);
+        track("news_read", { props: { slug } });
         setJustEarned(true);
       },
       { threshold: 1 },
@@ -57,6 +67,7 @@ export function NewsArticleScreen({ slug }: { slug: string }) {
 
   const url = `${appConfig.url}/novidades/${slug}`;
   const share = async () => {
+    track("news_share", { props: { slug } });
     const text = `${article.title}\n${article.summary}`;
     if (navigator.share) {
       try {
@@ -143,7 +154,16 @@ export function NewsArticleScreen({ slug }: { slug: string }) {
             ))}
           </ol>
           {article.cta && (
-            <Button variant="success" size="md" full className="mt-4 max-[379px]:px-3 max-[379px]:text-[13px]" onClick={() => router.push(article.cta!.href)}>
+            <Button
+              variant="success"
+              size="md"
+              full
+              className="mt-4 max-[379px]:px-3 max-[379px]:text-[13px]"
+              onClick={() => {
+                track("news_cta", { props: { slug, href: article.cta!.href } });
+                router.push(article.cta!.href);
+              }}
+            >
               {article.cta.label} <ArrowRight size={18} strokeWidth={3} />
             </Button>
           )}
