@@ -40,6 +40,7 @@ import { useProgress } from "@/components/providers/ProgressProvider";
 import { useSound } from "@/components/providers/SoundProvider";
 import { ArtImage } from "@/components/ui/ArtImage";
 import { BottomSheet } from "@/components/ui/BottomSheet";
+import { AvatarPicker } from "@/components/profile/UserAvatar";
 import { Button } from "@/components/ui/Button";
 import { CreatorAvatar } from "@/components/ui/CreatorAvatar";
 import { MentorAvatar } from "@/components/ui/MentorAvatar";
@@ -81,13 +82,11 @@ function Profile() {
   return (
     <main className="px-4 pb-32 pt-4">
       <div className="flex items-center gap-4 rounded-3xl border border-line bg-white p-4">
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent text-2xl font-black text-white">
-          V
-        </span>
+        <AvatarPicker />
         <div className="min-w-0">
           <p className="text-lg font-black text-ink">Vendedor(a) em ascensão</p>
           <p className="text-sm font-semibold text-muted">
-            {level?.label ?? "—"} · {goal?.label ?? "—"}
+            {[level?.label, goal?.label].filter(Boolean).join(" · ") || "—"}
           </p>
         </div>
       </div>

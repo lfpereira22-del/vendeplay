@@ -104,7 +104,19 @@ export const appConfig = {
     reviewEmpty: "/images/revisar-vazio.webp",
     /** Quadrada com fundo roxo: topo da tela do Pro */
     proHeader: "/images/pro-capa.webp",
+    /**
+     * Momentos de comemoração (quadradas, 400). Só aparecem quando o arquivo
+     * existe: sem a imagem, a tela fica exatamente como antes.
+     */
+    dailyGoal: "/images/meta-do-dia.webp",
+    streak: "/images/ofensiva.webp",
+    phaseDone: "/images/fase-concluida.webp",
   },
+  /** Avatares do Perfil (quadrados, 384). Só entram na escolha os que existirem. */
+  avatars: ["avatar-1", "avatar-2", "avatar-3", "avatar-4", "avatar-5", "avatar-6", "avatar-7", "avatar-8"].map((id) => ({
+    id,
+    src: `/images/${id}.webp`,
+  })),
 
   pro: {
     /**

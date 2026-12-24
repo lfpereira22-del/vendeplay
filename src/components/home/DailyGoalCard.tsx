@@ -3,7 +3,9 @@
 import { ChevronRight, PartyPopper, Target } from "lucide-react";
 import Link from "next/link";
 import { dailyGoalXp, nextLesson, todayXp } from "@/lib/progress/engine";
+import { appConfig } from "@/config/app.config";
 import { useProgress } from "@/components/providers/ProgressProvider";
+import { ArtImage } from "@/components/ui/ArtImage";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 
 export function DailyGoalCard() {
@@ -17,9 +19,23 @@ export function DailyGoalCard() {
   return (
     <div className="mx-4 mt-4 rounded-3xl border border-line bg-white p-4 shadow-[0_2px_0_var(--vp-line)]">
       <div className="flex items-center gap-3">
-        <span className={hit ? "flex h-11 w-11 items-center justify-center rounded-2xl bg-xp-soft text-xp" : "flex h-11 w-11 items-center justify-center rounded-2xl bg-xp-soft text-xp-dark"}>
-          {hit ? <PartyPopper size={24} strokeWidth={2.4} aria-hidden /> : <Target size={24} strokeWidth={2.4} aria-hidden />}
-        </span>
+        {hit ? (
+          <ArtImage
+            src={appConfig.art.dailyGoal}
+            width={400}
+            height={400}
+            className="h-12 w-12 shrink-0 rounded-2xl bg-xp-soft object-cover"
+            fallback={
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-xp-soft text-xp">
+                <PartyPopper size={24} strokeWidth={2.4} aria-hidden />
+              </span>
+            }
+          />
+        ) : (
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-xp-soft text-xp-dark">
+            <Target size={24} strokeWidth={2.4} aria-hidden />
+          </span>
+        )}
         <div className="min-w-0 flex-1">
           <p className="font-extrabold text-ink">{hit ? "Meta do dia batida!" : "Meta do dia"}</p>
           <p className="text-xs font-bold text-muted">

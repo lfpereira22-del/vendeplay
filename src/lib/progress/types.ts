@@ -39,6 +39,8 @@ export interface UserProgress {
   chapters?: Record<string, string>;
   /** Artigos da seção Novidades lidos até o fim: slug → quando (ISO). Dá XP uma vez só. */
   newsRead?: Record<string, string>;
+  /** Avatar escolhido no Perfil (ex.: "avatar-3"). Sem ele, a letra V. */
+  avatar?: string;
   stats: { answered: number; correct: number };
   /**
    * Acertos e erros por habilidade (Revisão Inteligente). Opcional: progresso

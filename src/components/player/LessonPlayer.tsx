@@ -10,9 +10,10 @@ import { TOOLS } from "@/lib/tools/registry";
 import { track } from "@/lib/analytics";
 import { playSfx } from "@/lib/sound";
 import type { BossConfig, Card, Lesson } from "@/lib/content/types";
-import { gradedCount } from "@/lib/content/track";
+import { gradedCount, phaseLessons, phaseOfLesson } from "@/lib/content/track";
 import { CARD_IMAGE_SIZES, HERO_WIDTHS, SQUARE_WIDTHS } from "@/lib/images";
 import * as engine from "@/lib/progress/engine";
+import type { UserProgress } from "@/lib/progress/types";
 import { ActivityRenderer, type ActivityResult } from "@/components/activities";
 import { usePaywall } from "@/components/paywall/PaywallProvider";
 import { useProgress } from "@/components/providers/ProgressProvider";
@@ -129,6 +130,7 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
       const tool = passed && lesson.reward?.tool ? { ...TOOLS[lesson.reward.tool], isNew: !progress.completedLessons[lesson.id] } : undefined;
       const xp = passed ? engine.calcLessonXp(finalScore.correct, finalScore.total, lesson.xpReward) : finalScore.correct * appConfig.game.xpPerCorrect;
       actions.completeLesson({ lessonId: lesson.id, xp, accuracy, passed });
+      const moment = passed ? momentFor(progress, lesson.id, xp, streak) : undefined;
       // Boa hora pra mostrar o Pro quando voltar pra Trilha (a regra de frequência fica em proMoments)
       if (passed) {
         const doneCount = Object.keys(progress.completedLessons).length + (progress.completedLessons[lesson.id] ? 0 : 1);
@@ -153,6 +155,7 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
         boss: bossCfg ? { reputation: rep } : undefined,
         medal,
         tool,
+        moment,
         mentor: finishLine({ kind: lesson.kind, passed, accuracy }),
         art: lesson.kind === "boss" ? (passed ? appConfig.art.bossWin : appConfig.art.bossFail) : appConfig.art.lessonComplete,
       });
@@ -350,4 +353,29 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
       </BottomSheet>
     </div>
   );
+}
+
+const STREAK_MILESTONES = [3, 7, 14, 30, 50, 100, 200, 365];
+
+/**
+ * A comemoração extra da vitória, na ordem: fase concluída, ofensiva redonda,
+ * meta do dia batida agora. Só vale na primeira vez que acontece.
+ */
+function momentFor(before: UserProgress, lessonId: string, xp: number, streak: number): CompletionData["moment"] {
+  const phase = phaseOfLesson(lessonId);
+  if (phase && !before.completedLessons[lessonId]) {
+    const rest = phaseLessons(phase).filter((r) => r.lesson.kind !== "challenge" && !before.completedLessons[r.lesson.id]);
+    if (rest.length === 1 && rest[0].lesson.id === lessonId) {
+      return { kind: "phase", title: `Fase ${phase.order} concluída!`, text: `Você fechou "${phase.title}". Próxima fase liberada.` };
+    }
+  }
+  if (streak > before.streak.count && STREAK_MILESTONES.includes(streak)) {
+    return { kind: "streak", title: `Ofensiva de ${streak} dias!`, text: "Constância vale mais que maratona. Amanhã tem mais." };
+  }
+  const goal = engine.dailyGoalXp(before);
+  const today = engine.todayXp(before);
+  if (today < goal && today + xp >= goal) {
+    return { kind: "goal", title: "Meta do dia batida!", text: `${today + xp} XP hoje. Você cumpriu o combinado.` };
+  }
+  return undefined;
 }

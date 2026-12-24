@@ -6,10 +6,10 @@ Lista única, em ordem de prioridade. **Substitui** `docs/imagens-lote-3.md` e o
 | Etapa | O quê | Qtd. | Precisa mudar o app? |
 | --- | --- | --- | --- |
 | 1 | Primeiros passos: o que todo iniciante vê (Fase 0, Módulo 1, 2.4) | 12 | Não, entra sozinha |
-| 2 | Capas das Novidades (aparecem no cartão e na prévia do WhatsApp) | 6 | Sim, eu preparo |
+| 2 | Capas das Novidades (aparecem no cartão e na prévia do WhatsApp) | 6 | Não, espaço pronto (Beta 2.11) |
 | 3 | Fase 2 + Bônus Live (Módulos 3, 4 e Live) | 20 | Não, entra sozinha |
 | 4 | Fases 3 e 4 (Módulos 5 a 9) | 20 | Não, entra sozinha |
-| 5 | Extras para deixar mais vivo: momentos e avatares do Perfil | 11 | Sim, eu preparo |
+| 5 | Extras para deixar mais vivo: momentos e avatares do Perfil | 11 | Não, espaço pronto (Beta 2.11) |
 | | **Total** | **69** | |
 
 > **Já resolvido sem criar nada:** 15 ilustrações antigas que estavam paradas voltaram para
@@ -376,7 +376,12 @@ foto, que chama muito mais clique. Eu preparo o espaço no app (cartão, topo do
 
 ## Etapa 5 · Extras para deixar o app mais vivo (11)
 
-Precisam de um ajuste pequeno no app, que eu faço. Enquanto a imagem não chega, nada muda na tela.
+Os espaços já estão prontos no app. Enquanto a imagem não chega, nada muda na tela.
+
+- `meta-do-dia`: no cartão "Meta do dia" do início e na vitória da aula que bate a meta.
+- `ofensiva`: na vitória quando a ofensiva chega a 3, 7, 14, 30, 50, 100, 200 ou 365 dias.
+- `fase-concluida`: na vitória da última aula de uma fase.
+- Avatares: o botão de trocar aparece no Perfil assim que existir o primeiro; só entram na escolha os que já estiverem publicados.
 
 ### Momentos de comemoração (quadrado)
 
