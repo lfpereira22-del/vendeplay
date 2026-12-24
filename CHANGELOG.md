@@ -27,6 +27,14 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 
 ## Em desenvolvimento (próxima versão)
 
+_Nada por enquanto._
+
+---
+
+## Beta 2.11 · Espaços para as imagens novas (24/12/2026)
+
+Ramo: `beta-2.11`.
+
 ### Espaços para as imagens novas (lote 4)
 
 Nada muda na tela enquanto a imagem não existir. Cada uma entra sozinha quando o arquivo for publicado.
