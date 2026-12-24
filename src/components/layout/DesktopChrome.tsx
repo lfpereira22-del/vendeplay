@@ -1,5 +1,6 @@
 "use client";
 
+import { UserAvatar } from "@/components/profile/UserAvatar";
 import { ChevronRight, Crown, Flame, Heart, Music2, Smartphone, Zap } from "lucide-react";
 import Link from "next/link";
 import { appConfig } from "@/config/app.config";
@@ -124,7 +125,10 @@ function SidePanel() {
     <PanelShell>
       {/* Seu dia */}
       <section className="rounded-3xl border-2 border-line bg-white p-4">
-        <h2 className="text-sm font-black uppercase tracking-wide text-muted">Seu dia</h2>
+        <div className="flex items-center gap-2.5">
+          {progress.avatar && <UserAvatar size={32} />}
+          <h2 className="text-sm font-black uppercase tracking-wide text-muted">Seu dia</h2>
+        </div>
         <div className="mt-3 grid grid-cols-3 gap-2 text-center">
           <Stat
             icon={<Flame size={20} strokeWidth={2.4} className={streakToday ? "fill-accent/30" : ""} />}

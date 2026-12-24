@@ -11,7 +11,8 @@ import { getIcon, type IconKey } from "@/lib/icons";
 import { SQUARE_WIDTHS } from "@/lib/images";
 import { cn } from "@/lib/tones";
 import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
-import { ArtImage } from "@/components/ui/ArtImage";
+import { appConfig } from "@/config/app.config";
+import { ArtImage, useImageState } from "@/components/ui/ArtImage";
 import { Button } from "@/components/ui/Button";
 import { Confetti } from "@/components/ui/Confetti";
 import { useFeedback } from "@/components/feedback/FeedbackProvider";
@@ -35,6 +36,32 @@ export interface CompletionData {
   mentor?: { line: string; mood: MentorMood };
   /** Ferramenta liberada como prêmio (Chefão 5, Desafio Final). */
   tool?: { name: string; subtitle: string; href: string; icon: IconKey; isNew: boolean };
+  /** Comemoração extra (meta do dia, ofensiva, fase concluída). Só aparece com a ilustração. */
+  moment?: { kind: "goal" | "streak" | "phase"; title: string; text: string };
+}
+
+const MOMENT_ART = { goal: appConfig.art.dailyGoal, streak: appConfig.art.streak, phase: appConfig.art.phaseDone } as const;
+
+/** Cartão de comemoração: sem a imagem no servidor, não aparece (a tela fica como antes). */
+function MomentCard({ moment }: { moment: NonNullable<CompletionData["moment"]> }) {
+  const src = MOMENT_ART[moment.kind];
+  const state = useImageState(src);
+  if (state !== "ok") return null;
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.8, y: 16 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      transition={{ delay: 1.0, type: "spring", stiffness: 260, damping: 18 }}
+      className="mt-5 flex w-full items-center gap-3 rounded-3xl border-2 border-b-4 border-primary/25 bg-primary-soft p-3 text-left"
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt="" width={400} height={400} className="h-[72px] w-[72px] shrink-0 rounded-2xl bg-white object-cover" />
+      <div className="min-w-0">
+        <p className="text-[17px] font-black leading-tight text-ink">{moment.title}</p>
+        <p className="text-xs font-semibold text-slate-600">{moment.text}</p>
+      </div>
+    </motion.div>
+  );
 }
 
 function ToolCard({ tool }: { tool: NonNullable<CompletionData["tool"]> }) {
@@ -276,6 +303,7 @@ export function CompletionScreen({
 
         {passed && data.medal && <MedalCard medal={data.medal} />}
         {passed && data.tool && <ToolCard tool={data.tool} />}
+        {passed && data.moment && <MomentCard moment={data.moment} />}
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}

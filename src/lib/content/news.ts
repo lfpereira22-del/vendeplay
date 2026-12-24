@@ -12,6 +12,11 @@ export const NEWS_TAG: Record<NewsTag, { label: string; tone: Tone }> = {
   impostos: { label: "Impostos", tone: "primary" },
 };
 
+/** Capa da Novidade (16:9, com versão -800). Sem o arquivo, o app mostra o ícone. */
+export function newsCover(slug: string) {
+  return `/images/novidade-${slug}.webp`;
+}
+
 export function getNews(slug: string) {
   return news.find((a) => a.slug === slug);
 }

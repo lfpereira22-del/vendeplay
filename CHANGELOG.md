@@ -31,6 +31,24 @@ _Nada por enquanto._
 
 ---
 
+## Beta 2.11 · Espaços para as imagens novas (24/12/2026)
+
+Ramo: `beta-2.11`.
+
+### Espaços para as imagens novas (lote 4)
+
+Nada muda na tela enquanto a imagem não existir. Cada uma entra sozinha quando o arquivo for publicado.
+
+- **Capas das Novidades** (`novidade-<slug>.webp`, 16:9 + `-800`): o cartão vira "revista" (imagem em cima),
+  a capa aparece no topo do artigo e vira a imagem da prévia no WhatsApp/Google (antes era a imagem geral do app).
+- **Comemorações na vitória**: cartão extra "Fase X concluída!", "Ofensiva de N dias!" (3, 7, 14, 30...) ou
+  "Meta do dia batida!" (só quando a meta é batida naquela aula). `meta-do-dia` também troca o ícone do cartão do início.
+- **Avatares do Perfil** (`avatar-1` a `avatar-8`): botão para escolher o "seu vendedor"; aparece também no painel
+  "Seu dia" do computador. Fica salvo no progresso (`avatar`).
+- Perfil: sem objetivo respondido, não mostra mais "· —" ao lado do nível.
+
+---
+
 ## Beta 2.10 · Mais imagens (24/12/2026)
 
 Ramo: `beta-2.10`.

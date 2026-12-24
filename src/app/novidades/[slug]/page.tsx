@@ -1,8 +1,16 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NewsArticleScreen } from "@/components/news/NewsArticleScreen";
 import { appConfig } from "@/config/app.config";
-import { getNews, news } from "@/lib/content/news";
+import { getNews, news, newsCover } from "@/lib/content/news";
+
+/** A capa do artigo, se o arquivo existir (no build); senão, a imagem geral do app. */
+function shareImage(slug: string) {
+  const cover = newsCover(slug);
+  return fs.existsSync(path.join(process.cwd(), "public", cover)) ? { url: cover, width: 1200, height: 675 } : { url: "/og.jpg", width: 1200, height: 630 };
+}
 
 export function generateStaticParams() {
   return news.map((a) => ({ slug: a.slug }));
@@ -23,8 +31,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: a.title,
       description: a.summary,
       publishedTime: a.date,
-      images: [{ url: "/og.jpg", width: 1200, height: 630 }],
+      images: [shareImage(a.slug)],
     },
+    twitter: { card: "summary_large_image", images: [shareImage(a.slug).url] },
   };
 }
 
@@ -42,7 +51,7 @@ export default async function NewsArticlePage({ params }: { params: Promise<{ sl
     dateModified: a.date,
     inLanguage: "pt-BR",
     mainEntityOfPage: `${appConfig.url}/novidades/${a.slug}`,
-    image: `${appConfig.url}/og.jpg`,
+    image: `${appConfig.url}${shareImage(a.slug).url}`,
     author: { "@type": "Organization", name: appConfig.name, url: appConfig.url },
     publisher: { "@type": "Organization", name: appConfig.name, logo: { "@type": "ImageObject", url: `${appConfig.url}/icons/apple-touch-icon.png` } },
   };

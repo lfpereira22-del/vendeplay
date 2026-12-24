@@ -7,7 +7,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { appConfig } from "@/config/app.config";
 import type { NewsBlock } from "@/lib/content/types";
-import { NEWS_TAG, getNews, news, newsDate } from "@/lib/content/news";
+import { NEWS_TAG, getNews, news, newsCover, newsDate } from "@/lib/content/news";
+import { CARD_IMAGE_SIZES, HERO_WIDTHS } from "@/lib/images";
 import { markNewsSeen } from "@/lib/content/news-seen";
 import { track } from "@/lib/analytics";
 import { NEWS_XP } from "@/lib/progress/engine";
@@ -16,6 +17,7 @@ import { useWideLayout } from "@/lib/useWideLayout";
 import { DesktopChrome } from "@/components/layout/DesktopChrome";
 import { useProgress } from "@/components/providers/ProgressProvider";
 import { AppFooter } from "@/components/layout/AppFooter";
+import { ArtImage } from "@/components/ui/ArtImage";
 import { Button } from "@/components/ui/Button";
 import { CalloutBox } from "@/components/ui/CalloutBox";
 import { IconBadge } from "@/components/ui/IconBadge";
@@ -106,6 +108,15 @@ export function NewsArticleScreen({ slug }: { slug: string }) {
       </header>
 
       <article className="px-4 xl:mx-auto xl:max-w-[680px] xl:px-0">
+        <ArtImage
+          src={newsCover(slug)}
+          widths={HERO_WIDTHS}
+          sizes={CARD_IMAGE_SIZES}
+          width={1200}
+          height={675}
+          className="mt-4 aspect-video w-full rounded-3xl border border-line bg-slate-50 object-cover"
+          fallback={null}
+        />
         <div className="mt-4 flex items-center gap-2.5">
           <IconBadge icon={article.icon} tone={tag.tone} size="sm" />
           <p className="flex flex-wrap items-center gap-x-2 text-xs font-black uppercase tracking-wide">
