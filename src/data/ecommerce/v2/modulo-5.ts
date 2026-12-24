@@ -29,6 +29,7 @@ export const MODULE_5: V2Module = {
           type: "mentor_talk",
           speaker: "leo",
           badge: "Bancada Profissional",
+          image: "/images/pill-embalagem.webp",
           headline: "Sua embalagem é o primeiro aperto de mão da loja",
           paragraphs: [
             "Você não precisa de um galpão gigante para ter expedição profissional: uma mesa firme, prateleiras identificadas com o código SKU e uma impressora térmica já aceleram muito cada pacote.",
@@ -266,6 +267,7 @@ export const MODULE_5: V2Module = {
           type: "mentor_talk",
           speaker: "leo",
           badge: "Ritmo de Expedição",
+          image: "/images/pill-logistica.webp",
           headline: "Postar no prazo não é favor: é combustível pro algoritmo",
           paragraphs: [
             'Lojas que despacham todos os pedidos dentro do horário de corte (SLA) sobem no ranking de busca, ganham selos de envio rápido e recebem menos perguntas ansiosas de "quando você vai postar?".',

@@ -1,5 +1,7 @@
 # VendePlay · Lista completa de imagens (lote 3)
 
+> **Desatualizado:** use `docs/imagens-lote-4.md` (mesmos prompts, em ordem de prioridade, mais as ideias novas).
+
 Tudo o que o app já espera e ainda não tem arquivo: **52 imagens**.
 O app funciona sem elas: enquanto a imagem não chega, aparece o ícone ou o desenho de
 reserva. Cada arquivo entra sozinho quando for publicado, sem mudar código.

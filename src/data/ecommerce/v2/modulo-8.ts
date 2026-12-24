@@ -29,6 +29,7 @@ export const MODULE_8: V2Module = {
           type: "mentor_talk",
           speaker: "leo",
           badge: "Tráfego Interno (Ads)",
+          image: "/images/pill-ads.webp",
           headline: "Anúncio pago não é gasto... se você souber o teto do ACOS",
           paragraphs: [
             "Ligar Mercado Ads ou Shopee Ads em um anúncio ruim só faz você pagar caro para mais pessoas verem um anúncio que não vende. Ads é gasolina: só jogue na fogueira que já pegou fogo no orgânico.",
@@ -139,6 +140,7 @@ export const MODULE_8: V2Module = {
           type: "mentor_talk",
           speaker: "leo",
           badge: "Curva ABC",
+          image: "/images/pill-curva-abc.webp",
           headline: "Poucos produtos carregam quase toda a sua loja nas costas",
           paragraphs: [
             "Na regra 80/20 do e-commerce (Curva ABC), cerca de 20% dos seus SKUs geram até 80% do faturamento: esses são seus campeões Curva A. A Curva B traz os intermediários (até 95%) e a Curva C são os itens lentos que ocupam prateleira.",
@@ -499,6 +501,7 @@ export const MODULE_8: V2Module = {
           type: "mentor_talk",
           speaker: "leo",
           badge: "Chefão do Módulo 8",
+          image: "/images/boss-black-friday.webp",
           headline: "10x mais pedidos, 10x mais armadilhas!",
           paragraphs: [
             "É sexta-feira de Black Friday e o celular não para de tocar! Você precisa ajustar um kit promocional no slider, controlar uma ruptura iminente do Curva A, cortar um Ads explodindo e acalmar um cliente sob pressão.",

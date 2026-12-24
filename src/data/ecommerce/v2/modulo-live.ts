@@ -36,6 +36,7 @@ export const MODULE_LIVE: V2Module = {
           type: "mentor_talk",
           speaker: "leo",
           badge: "Live Commerce",
+          image: "/images/pill-live.webp",
           headline: "A live virou a vitrine que mais cresce no Brasil",
           paragraphs: [
             "Live commerce é vender ao vivo: você mostra o produto funcionando, responde o chat na hora e o cliente compra sem sair da transmissão.",

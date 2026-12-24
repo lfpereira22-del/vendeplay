@@ -29,6 +29,7 @@ export const MODULE_3: V2Module = {
           type: "mentor_talk",
           speaker: "leo",
           badge: "Fotos que Vendem",
+          image: "/images/pill-anuncio-capa.webp",
           headline: "Na internet, o cliente compra primeiro com os olhos",
           paragraphs: [
             "Antes de ler uma única palavra do título, o comprador bate o olho na foto de capa no celular. Se a imagem está escura, cortada ou cheia de faixas gritantes, ele nem clica.",
