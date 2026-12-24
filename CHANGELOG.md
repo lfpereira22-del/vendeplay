@@ -27,8 +27,17 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 
 ## Em desenvolvimento (próxima versão)
 
+_Nada por enquanto._
+
+---
+
+## Beta 2.10 · Mais imagens (24/12/2026)
+
+Ramo: `beta-2.10`.
+
 ### Imagens
 
+- **8 imagens novas**: capas das Fases 0 e 1, capa do Módulo 1 e as ilhas 0.4, 1.1, 1.2, 1.3 e 1.5.
 - **15 ilustrações de volta às aulas**: imagens antigas que estavam paradas agora aparecem no
   primeiro cartão do Léo das aulas 2.1, 2.3, 3.1, 4.4, L.1, 5.1, 5.3, 6.1, 6.2, 7.4, 8.1, 8.2, 9.3
   e dos Chefões dos Módulos 8 e 9 (antes só 2 aulas tinham ilustração).

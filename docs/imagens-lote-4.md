@@ -48,7 +48,7 @@ Capas das fases e das Novidades são **16:9** (retângulo deitado). As capas de 
 
 ## Checklist
 
-**Etapa 1:** ☐ fase-0 · ☐ fase-1 · ☐ trilha-0-3b · ☐ capa-m1 · ☐ trilha-m1-1 · ☐ trilha-m1-2 · ☐ trilha-m1-3 · ☐ trilha-m1-5 · ☐ trilha-m1-boss · ☐ medalha-compra-certeira · ☐ trilha-m2-4 · ☐ distribuidora-real
+**Etapa 1:** ☑ fase-0 · ☑ fase-1 · ☑ trilha-0-3b · ☑ capa-m1 · ☑ trilha-m1-1 · ☑ trilha-m1-2 · ☑ trilha-m1-3 · ☑ trilha-m1-5 · ☐ trilha-m1-boss · ☐ medalha-compra-certeira · ☐ trilha-m2-4 · ☐ distribuidora-real
 
 **Etapa 2:** ☐ novidade-mei-nota-fiscal-2027 · ☐ novidade-primeira-live-7-passos · ☐ novidade-mercado-livre-frete-2026 · ☐ novidade-shopee-degrau-80-reais · ☐ novidade-tiktok-shop-comissao-julho · ☐ novidade-janeiro-mes-fraco
 
