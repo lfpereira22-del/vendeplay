@@ -27,7 +27,13 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 
 ## Em desenvolvimento (próxima versão)
 
-**Comandos de IA e Missões práticas** (ideias tiradas da análise da Click.IA)
+_Nada por enquanto._
+
+## Beta 2.12 · Comandos de IA e Missões práticas (26/12/2026)
+
+Ramo: `beta-2.12`.
+
+Ideias tiradas da análise da Click.IA.
 
 - **Comandos de IA** (`/calculadora/comandos`): 12 comandos prontos para vendedor em 4 grupos
   (Anúncio, Atendimento, Vendas e divulgação, Gestão). A pessoa preenche os campos e toca em
