@@ -4,6 +4,7 @@ import { UserAvatar } from "@/components/profile/UserAvatar";
 import { ChevronRight, Crown, Flame, Heart, Music2, Smartphone, Zap } from "lucide-react";
 import Link from "next/link";
 import { appConfig } from "@/config/app.config";
+import { COPYRIGHT_YEARS } from "@/components/layout/AppFooter";
 import { NEWS_TAG, news } from "@/lib/content/news";
 import { useUnseenNews } from "@/lib/content/news-seen";
 import { dailyGoalXp, dayKey, todayXp } from "@/lib/progress/engine";
@@ -96,6 +97,12 @@ function SideMenu() {
         )}
         <p className="px-3 pt-2 text-xs font-bold text-slate-400">
           {appConfig.release.stage} {appConfig.release.version}
+        </p>
+        <p className="px-3 pt-1 text-[11px] font-semibold leading-snug text-slate-400">
+          © {COPYRIGHT_YEARS} · Feito por {appConfig.release.author} ·{" "}
+          <Link href="/termos" className="underline decoration-slate-300 underline-offset-2 hover:text-slate-500">
+            Termos
+          </Link>
         </p>
       </div>
     </aside>

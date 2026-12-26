@@ -29,6 +29,30 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 
 _Nada por enquanto._
 
+## Beta 2.14 · Proteção contra cópia e abuso (26/12/2026)
+
+Ramo: `beta-2.14`.
+
+**Proteção contra cópia e abuso**
+
+- **Robôs de IA e de cópia barrados**: `robots.txt` pede para ~30 robôs não entrarem (GPTBot,
+  ClaudeBot, Google-Extended, CCBot, Bytespider, PerplexityBot, AhrefsBot, SemrushBot...) e o
+  servidor (`src/proxy.ts`) responde 403 para eles e para programas de copiar site (HTTrack, Wget,
+  Scrapy, python-requests). Google, Bing e as prévias de link do WhatsApp/Facebook continuam
+  liberados. Lista única em `src/lib/blocked-bots.ts`.
+- **Cabeçalhos de segurança**: o site não pode ser mostrado dentro de outro (X-Frame-Options e
+  frame-ancestors), nosniff, Referrer-Policy, Permissions-Policy (sem câmera, microfone e
+  localização), COOP, `X-Robots-Tag: noai, noimageai` e sem o cabeçalho "X-Powered-By".
+- **Rodapé**: "© 2026 VendePlay · Feito por LFPereira22 · Todos os direitos reservados ·
+  Termos de uso" em todas as telas com rodapé e na lateral do computador. A assinatura passou
+  a ser LFPereira22 (sem pontos) em todo o app.
+- **Termos de uso** (`/termos`): direitos autorais (Leis 9.610/98 e 9.609/98), o que não é
+  permitido (cópia, robôs, treino de IA, apps derivados), o que pode, aviso de conteúdo
+  educativo e de IA, dados e versão beta. Revisar com advogado antes do lançamento do Pro.
+- **Banco** (migração `20261226_event_feedback_limits.sql`, já aplicada): limite de 600 eventos
+  por pessoa por hora e 30 feedbacks por dia; o excesso é ignorado sem erro e a hora do registro
+  é sempre a do servidor. Uso real hoje: pico de 37 eventos por hora.
+
 ## Beta 2.13 · Gerador de Anúncio com IA (26/12/2026)
 
 Ramo: `beta-2.13`.
