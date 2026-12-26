@@ -27,6 +27,12 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 
 ## Em desenvolvimento (próxima versão)
 
+_Nada por enquanto._
+
+## Beta 2.14 · Proteção contra cópia e abuso (26/12/2026)
+
+Ramo: `beta-2.14`.
+
 **Proteção contra cópia e abuso**
 
 - **Robôs de IA e de cópia barrados**: `robots.txt` pede para ~30 robôs não entrarem (GPTBot,
@@ -37,8 +43,9 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 - **Cabeçalhos de segurança**: o site não pode ser mostrado dentro de outro (X-Frame-Options e
   frame-ancestors), nosniff, Referrer-Policy, Permissions-Policy (sem câmera, microfone e
   localização), COOP, `X-Robots-Tag: noai, noimageai` e sem o cabeçalho "X-Powered-By".
-- **Rodapé**: "© 2026 VendePlay · Feito por L.F.Pereira22 · Todos os direitos reservados ·
-  Termos de uso" em todas as telas com rodapé e na lateral do computador.
+- **Rodapé**: "© 2026 VendePlay · Feito por LFPereira22 · Todos os direitos reservados ·
+  Termos de uso" em todas as telas com rodapé e na lateral do computador. A assinatura passou
+  a ser LFPereira22 (sem pontos) em todo o app.
 - **Termos de uso** (`/termos`): direitos autorais (Leis 9.610/98 e 9.609/98), o que não é
   permitido (cópia, robôs, treino de IA, apps derivados), o que pode, aviso de conteúdo
   educativo e de IA, dados e versão beta. Revisar com advogado antes do lançamento do Pro.
