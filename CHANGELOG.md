@@ -27,6 +27,12 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 
 ## Em desenvolvimento (próxima versão)
 
+_Nada por enquanto._
+
+## Beta 2.13 · Gerador de Anúncio com IA (26/12/2026)
+
+Ramo: `beta-2.13`.
+
 **Gerador de Anúncio** (`/calculadora/anuncio`)
 
 - A pessoa digita o produto uma vez, em 3 passos curtos (o produto, os detalhes, para quem
