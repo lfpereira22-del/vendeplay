@@ -66,6 +66,7 @@ export const MISSIONS: Mission[] = [
     minutes: 15,
     icon: "type",
     commandId: "titulo-anuncio",
+    action: { label: "Abrir o Gerador de Anúncio", href: "/calculadora/anuncio" },
     steps: [
       { id: "a", text: "Digite o seu produto na busca do marketplace e anote as sugestões que aparecem." },
       { id: "b", text: "Monte o título: produto + marca/modelo + atributo principal." },
@@ -81,10 +82,11 @@ export const MISSIONS: Mission[] = [
     goal: "Ter a loja completa e o primeiro anúncio no ar do jeito certo.",
     minutes: 30,
     icon: "rocket",
+    action: { label: "Montar o anúncio com IA", href: "/calculadora/anuncio" },
     steps: [
       { id: "a", text: "Crie (ou revise) a sua conta no canal escolhido." },
       { id: "b", text: "Complete os dados da loja: nome, logo e endereço de coleta." },
-      { id: "c", text: "Publique ou revise 1 anúncio com título, fotos e descrição do Módulo 3." },
+      { id: "c", text: "Publique ou revise 1 anúncio com título, fotos e descrição do Módulo 3 (o Gerador de Anúncio ajuda)." },
       { id: "d", text: "Defina a sua meta de primeiras vendas e a data para bater." },
     ],
   },
