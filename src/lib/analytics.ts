@@ -31,7 +31,10 @@ export type EventName =
   | "news_read"
   | "news_share"
   | "news_cta"
-  | "goal_set";
+  | "goal_set"
+  | "command_use"
+  | "mission_open"
+  | "mission_complete";
 
 type Props = Record<string, string | number | boolean | null | undefined>;
 

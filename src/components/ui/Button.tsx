@@ -27,6 +27,18 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   full?: boolean;
 }
 
+/** As mesmas classes do Button, para links que devem parecer botão (um <a> não pode ter <button> dentro). */
+export function buttonClass({ variant = "primary", size = "lg", full }: { variant?: Variant; size?: Size; full?: boolean } = {}) {
+  return cn(
+    "relative inline-flex select-none items-center justify-center gap-2 rounded-2xl border-b-4 font-extrabold uppercase tracking-wide",
+    "transition-[transform,filter,background-color,border-width] duration-75",
+    "active:translate-y-1 active:border-b-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30",
+    SIZES[size],
+    VARIANTS[variant],
+    full && "w-full",
+  );
+}
+
 /** Botão tátil 3D: borda inferior escura + "afunda" ao clicar. */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   { variant = "primary", size = "lg", full, className, disabled, children, ...rest },

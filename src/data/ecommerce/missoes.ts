@@ -1,0 +1,180 @@
+import type { Mission } from "@/lib/content/types";
+
+/**
+ * MISSÕES PRÁTICAS (Beta 2.12)
+ * ---------------------------------------------------------------
+ * Uma por módulo: a aula vira tarefa na loja de verdade. Libera quando a
+ * aula `afterLessonId` é concluída. Cada passo é marcado pela pessoa e o
+ * "Concluí a missão" dá XP (MISSION_XP no motor).
+ * Os ids viram endereço (/missoes/<id>) e ficam salvos no progresso:
+ * não mude depois de publicado.
+ */
+export const MISSIONS: Mission[] = [
+  {
+    id: "meu-caminho",
+    afterLessonId: "0-4",
+    title: "Escolha o seu caminho de venda",
+    goal: "Decidir onde começar e deixar o dinheiro da loja separado do seu desde o primeiro dia.",
+    minutes: 15,
+    icon: "store",
+    steps: [
+      { id: "a", text: "Escolha por onde começar: marketplace, loja própria ou os dois (releia a aula 0.1 se tiver dúvida)." },
+      { id: "b", text: "Confira no Portal do Empreendedor (gov.br) se a sua atividade pode ser MEI." },
+      { id: "c", text: "Separe uma conta só para a loja (conta PJ ou uma conta digital nova)." },
+      { id: "d", text: "Anote numa frase o que você quer vender e para quem." },
+    ],
+    tip: "Ainda não tem CNPJ? Tudo bem: dá para começar como pessoa física em vários canais e formalizar quando as vendas engrenarem.",
+  },
+  {
+    id: "espiao",
+    afterLessonId: "m1-2",
+    title: "Espione 3 concorrentes",
+    goal: "Ver com os seus olhos o que já vende, por quanto e do que os clientes reclamam.",
+    minutes: 20,
+    icon: "search",
+    commandId: "analisar-avaliacoes",
+    steps: [
+      { id: "a", text: "Escolha 1 produto que você quer vender." },
+      { id: "b", text: "Busque no Mercado Livre e na Shopee e abra os 3 anúncios que mais vendem." },
+      { id: "c", text: "Anote preço, número de vendas e nota de cada um." },
+      { id: "d", text: "Copie as avaliações e use o comando de IA para achar as reclamações mais comuns." },
+      { id: "e", text: "Escreva 1 coisa que você faria melhor que eles." },
+    ],
+  },
+  {
+    id: "preco-real",
+    afterLessonId: "1-2",
+    title: "Calcule o preço real do seu produto",
+    goal: "Saber quanto sobra de verdade depois das taxas, antes de anunciar.",
+    minutes: 15,
+    icon: "calculator",
+    action: { label: "Abrir a Calculadora", href: "/calculadora" },
+    steps: [
+      { id: "a", text: "Anote o custo do produto, da embalagem e da etiqueta." },
+      { id: "b", text: "Abra a Calculadora e escolha o canal onde vai vender." },
+      { id: "c", text: "Ache o preço que deixa a margem que você quer." },
+      { id: "d", text: "Compare com o preço dos concorrentes que você anotou." },
+      { id: "e", text: "Decida: vender sozinho, montar um kit ou procurar outro produto." },
+    ],
+    tip: "Se o preço que fecha a conta ficou bem acima do concorrente, a aula 2.3 (Kits) mostra uma saída.",
+  },
+  {
+    id: "titulo-novo",
+    afterLessonId: "m3-2",
+    title: "Reescreva o título do seu anúncio",
+    goal: "Aparecer na busca usando as palavras que o cliente digita.",
+    minutes: 15,
+    icon: "type",
+    commandId: "titulo-anuncio",
+    steps: [
+      { id: "a", text: "Digite o seu produto na busca do marketplace e anote as sugestões que aparecem." },
+      { id: "b", text: "Monte o título: produto + marca/modelo + atributo principal." },
+      { id: "c", text: "Preencha todos os campos da ficha técnica." },
+      { id: "d", text: "Tire um print das visitas de hoje para comparar daqui a 7 dias." },
+    ],
+    tip: "Ainda não tem anúncio? Faça o título do produto que você escolheu na missão Espione 3 concorrentes.",
+  },
+  {
+    id: "canal-pronto",
+    afterLessonId: "m4-1",
+    title: "Deixe o seu canal de venda pronto",
+    goal: "Ter a loja completa e o primeiro anúncio no ar do jeito certo.",
+    minutes: 30,
+    icon: "rocket",
+    steps: [
+      { id: "a", text: "Crie (ou revise) a sua conta no canal escolhido." },
+      { id: "b", text: "Complete os dados da loja: nome, logo e endereço de coleta." },
+      { id: "c", text: "Publique ou revise 1 anúncio com título, fotos e descrição do Módulo 3." },
+      { id: "d", text: "Defina a sua meta de primeiras vendas e a data para bater." },
+    ],
+  },
+  {
+    id: "primeira-live",
+    afterLessonId: "live-2",
+    title: "Monte o roteiro da sua primeira live",
+    goal: "Sair do medo da câmera com um plano simples e testado.",
+    minutes: 25,
+    icon: "megaphone",
+    commandId: "roteiro-live",
+    steps: [
+      { id: "a", text: "Escolha 3 produtos: 1 de entrada, 1 principal e 1 kit." },
+      { id: "b", text: "Defina a oferta que só vale durante a live." },
+      { id: "c", text: "Grave 5 minutos de teste para conferir luz, som e internet." },
+      { id: "d", text: "Marque a data e avise os seus clientes." },
+    ],
+  },
+  {
+    id: "estacao-embalagem",
+    afterLessonId: "1-4",
+    title: "Monte a sua estação de embalagem",
+    goal: "Embalar rápido e sem erro, com tudo à mão.",
+    minutes: 30,
+    icon: "package",
+    steps: [
+      { id: "a", text: "Separe um canto só para embalar." },
+      { id: "b", text: "Deixe à mão as caixas dos 3 tamanhos que você mais usa, fita, etiquetas e enchimento." },
+      { id: "c", text: "Pese e meça os seus 3 produtos mais vendidos já embalados." },
+      { id: "d", text: "Confira se o peso informado nos anúncios bate com o real." },
+    ],
+    tip: "Peso ou medida errada no anúncio vira cobrança de frete a mais. A aula 5.2 mostra a conta do peso cubado.",
+  },
+  {
+    id: "respostas-prontas",
+    afterLessonId: "m6-3",
+    title: "Prepare as suas respostas prontas",
+    goal: "Responder em minutos sem perder a educação, até nos dias corridos.",
+    minutes: 20,
+    icon: "messages",
+    commandId: "respostas-prontas",
+    steps: [
+      { id: "a", text: "Liste as 5 perguntas que você mais recebe." },
+      { id: "b", text: "Use o comando de IA para escrever uma resposta curta para cada uma." },
+      { id: "c", text: "Revise e ajuste com as informações reais da sua loja." },
+      { id: "d", text: "Salve como mensagens rápidas no app do marketplace ou no WhatsApp Business." },
+    ],
+  },
+  {
+    id: "cartao-agradecimento",
+    afterLessonId: "m7-3",
+    title: "Crie o seu cartão de agradecimento",
+    goal: "Transformar a entrega em avaliação boa e em cliente que volta.",
+    minutes: 20,
+    icon: "heart",
+    commandId: "pedir-avaliacao",
+    steps: [
+      { id: "a", text: "Escreva uma mensagem curta de agradecimento." },
+      { id: "b", text: "Inclua como o cliente fala com você se algo der errado." },
+      { id: "c", text: "Peça a avaliação sem oferecer brinde ou desconto em troca." },
+      { id: "d", text: "Imprima e coloque nos próximos pedidos." },
+    ],
+  },
+  {
+    id: "curva-abc",
+    afterLessonId: "2-2",
+    title: "Faça a Curva ABC da sua loja",
+    goal: "Descobrir os poucos produtos que trazem a maior parte do dinheiro.",
+    minutes: 30,
+    icon: "chart",
+    steps: [
+      { id: "a", text: "Baixe o relatório de vendas dos últimos 90 dias." },
+      { id: "b", text: "Ordene os produtos pelo faturamento, do maior para o menor." },
+      { id: "c", text: "Marque como A os que somam cerca de 80% do faturamento; o resto é B e C." },
+      { id: "d", text: "Decida: mais estoque e anúncio para os A, revisão ou saída para os C." },
+    ],
+  },
+  {
+    id: "ia-na-rotina",
+    afterLessonId: "m9-4",
+    title: "Coloque a IA na sua rotina",
+    goal: "Ganhar horas por semana tirando o trabalho repetitivo das suas mãos.",
+    minutes: 20,
+    icon: "sparkles",
+    action: { label: "Ver os Comandos de IA", href: "/calculadora/comandos" },
+    steps: [
+      { id: "a", text: "Escolha 3 tarefas que você repete toda semana." },
+      { id: "b", text: "Use um Comando de IA do VendePlay em cada uma." },
+      { id: "c", text: "Revise tudo antes de publicar ou enviar: a IA também erra." },
+      { id: "d", text: "Anote quanto tempo você economizou." },
+    ],
+  },
+];

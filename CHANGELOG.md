@@ -27,7 +27,25 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 
 ## Em desenvolvimento (próxima versão)
 
-_Nada por enquanto._
+**Comandos de IA e Missões práticas** (ideias tiradas da análise da Click.IA)
+
+- **Comandos de IA** (`/calculadora/comandos`): 12 comandos prontos para vendedor em 4 grupos
+  (Anúncio, Atendimento, Vendas e divulgação, Gestão). A pessoa preenche os campos e toca em
+  **Abrir no ChatGPT** (o comando já vai digitado) ou **Copiar** para colar em qualquer IA.
+  Campo vazio vira `[CAMPO]` para completar na IA. O que foi digitado fica salvo só no aparelho.
+  Cada comando mostra a aula que ensina o assunto. 4 comandos marcados como Pro (só valem quando
+  o controle Grátis × Pro for ligado). Conteúdo em `src/data/ecommerce/comandos.ts`.
+- **Missões práticas** (`/missoes`): 11 tarefas na loja de verdade, uma por módulo. Cada uma
+  libera ao concluir uma aula, tem passo a passo para marcar (fica salvo no progresso, inclusive
+  na nuvem) e vale **+30 XP** uma vez só, contando para a meta do dia e a ofensiva. Algumas trazem
+  o comando de IA ou a tela do app que ajuda (ex.: Calculadora). Conteúdo em
+  `src/data/ecommerce/missoes.ts`.
+- Onde aparecem: cartão na Trilha (a missão em andamento ou a próxima liberada), aviso
+  "Missão prática liberada!" na vitória da aula e os dois atalhos novos em **Suas ferramentas**
+  (Calculadora e Perfil).
+- Verificação de conteúdo: confere campos dos comandos, aulas e comandos das missões.
+- Métricas: eventos `command_use`, `mission_open` e `mission_complete`; o Painel mostra quem
+  cumpriu missão e quem usou comando (migração `20261226_missions_commands_events.sql`, já aplicada).
 
 ---
 

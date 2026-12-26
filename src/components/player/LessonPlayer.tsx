@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/Button";
 import { OutOfHeartsArt } from "@/components/ui/OutOfHeartsArt";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { BossReputationBar } from "./BossReputationBar";
+import { missionAfter } from "@/lib/content/missions";
 import { CompletionScreen, type CompletionData } from "./CompletionScreen";
 import { FeedbackSheet } from "./FeedbackSheet";
 import { markProMoment, PRO_MOMENT_MIN_LESSONS } from "@/lib/proMoments";
@@ -131,6 +132,8 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
       const xp = passed ? engine.calcLessonXp(finalScore.correct, finalScore.total, lesson.xpReward) : finalScore.correct * appConfig.game.xpPerCorrect;
       actions.completeLesson({ lessonId: lesson.id, xp, accuracy, passed });
       const moment = passed ? momentFor(progress, lesson.id, xp, streak) : undefined;
+      const m = passed ? missionAfter(lesson.id) : undefined;
+      const mission = m && !progress.missions?.[m.id]?.doneAt ? { id: m.id, title: m.title, minutes: m.minutes, isNew: !progress.completedLessons[lesson.id] } : undefined;
       // Boa hora pra mostrar o Pro quando voltar pra Trilha (a regra de frequência fica em proMoments)
       if (passed) {
         const doneCount = Object.keys(progress.completedLessons).length + (progress.completedLessons[lesson.id] ? 0 : 1);
@@ -156,6 +159,7 @@ export function LessonPlayer({ items, mode, lesson, onExit }: Props) {
         medal,
         tool,
         moment,
+        mission,
         mentor: finishLine({ kind: lesson.kind, passed, accuracy }),
         art: lesson.kind === "boss" ? (passed ? appConfig.art.bossWin : appConfig.art.bossFail) : appConfig.art.lessonComplete,
       });

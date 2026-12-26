@@ -1,6 +1,8 @@
 import type { Track } from "@/lib/content/types";
 import { fasesEcommerce } from "./ecommerce/fases";
+import { comandosEcommerce } from "./ecommerce/comandos";
 import { ferramentasEcommerce } from "./ecommerce/ferramentas";
+import { MISSIONS } from "./ecommerce/missoes";
 import { voiceLeo } from "./ecommerce/leo";
 import { GLOSSARY_CATEGORIES, GLOSSARY_SEEN_IN, GLOSSARY_TERMS } from "./ecommerce/glossario";
 import { NEWS } from "./ecommerce/novidades";
@@ -63,6 +65,8 @@ export const trackEcommerce: Track = {
 
   phases: fasesEcommerce,
   tools: ferramentasEcommerce,
+  commands: comandosEcommerce,
+  missions: MISSIONS,
   news: NEWS,
   glossary: { categories: GLOSSARY_CATEGORIES, terms: GLOSSARY_TERMS, seenIn: GLOSSARY_SEEN_IN },
   /**

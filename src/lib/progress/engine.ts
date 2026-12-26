@@ -184,6 +184,25 @@ export function readNews(p: UserProgress, slug: string, now = new Date()): UserP
   return { ...addXp(p, NEWS_XP, now), newsRead: { ...p.newsRead, [slug]: now.toISOString() } };
 }
 
+/* ------------------------------ Missões práticas ------------------------------ */
+
+/** XP de uma missão concluída (vale uma vez só). */
+export const MISSION_XP = 30;
+
+/** Marca ou desmarca um passo da missão. */
+export function toggleMissionStep(p: UserProgress, missionId: string, stepId: string): UserProgress {
+  const cur = p.missions?.[missionId] ?? { steps: [] };
+  const steps = cur.steps.includes(stepId) ? cur.steps.filter((s) => s !== stepId) : [...cur.steps, stepId];
+  return { ...p, missions: { ...p.missions, [missionId]: { ...cur, steps } } };
+}
+
+/** Conclui a missão: +XP (conta para a meta do dia e a ofensiva) na primeira vez. */
+export function completeMission(p: UserProgress, missionId: string, now = new Date()): UserProgress {
+  const cur = p.missions?.[missionId] ?? { steps: [] };
+  if (cur.doneAt) return p;
+  return { ...addXp(p, MISSION_XP, now), missions: { ...p.missions, [missionId]: { ...cur, doneAt: now.toISOString() } } };
+}
+
 export function seeChapter(p: UserProgress, phaseId: string, now = new Date()): UserProgress {
   if (p.chapters?.[phaseId]) return p;
   return { ...p, chapters: { ...p.chapters, [phaseId]: now.toISOString() } };

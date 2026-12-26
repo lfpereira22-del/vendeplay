@@ -28,6 +28,9 @@ interface ProgressContextValue {
     seeChapter: (phaseId: string) => void;
     /** Leu um artigo das Novidades até o fim: +10 XP na primeira vez. */
     readNews: (slug: string) => void;
+    /** Missões práticas: marcar passo e concluir (+30 XP na primeira vez). */
+    toggleMissionStep: (missionId: string, stepId: string) => void;
+    completeMission: (missionId: string) => void;
     reset: () => Promise<void>;
   };
 }
@@ -108,6 +111,13 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       seeChapter: (phaseId) => update((p) => engine.seeChapter(p, phaseId)),
 
       readNews: (slug) => update((p) => engine.readNews(p, slug)),
+
+      toggleMissionStep: (missionId, stepId) => update((p) => engine.toggleMissionStep(p, missionId, stepId)),
+
+      completeMission: (missionId) => {
+        track("mission_complete", { props: { mission: missionId } });
+        update((p) => engine.completeMission(p, missionId));
+      },
 
       reset: async () => {
         await repo.current?.reset();

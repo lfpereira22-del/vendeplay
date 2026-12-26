@@ -578,6 +578,10 @@ export interface Track {
   modules: Module[];
   /** Ferramentas práticas liberadas como prêmio (Checklist e Simulador de DRE). */
   tools?: TrackTools;
+  /** Comandos de IA prontos (preenche os campos e abre no ChatGPT). */
+  commands?: TrackCommands;
+  /** Missões práticas: a aula vira tarefa na loja de verdade (uma por módulo). */
+  missions?: Mission[];
   /** Dicionário do Vendedor. */
   /** Seção Novidades (artigos curtos), do mais novo para o mais antigo. */
   news?: NewsArticle[];
@@ -688,4 +692,57 @@ export interface MentorVoice {
     weakSkill: string[];
     allDone: string[];
   };
+}
+
+/* --------------------------- COMANDOS DE IA --------------------------- */
+
+export interface AiCommandField {
+  id: string;
+  label: string;
+  placeholder: string;
+  /** Campo grande (para colar mensagens e avaliações). */
+  multiline?: boolean;
+}
+
+export interface AiCommand {
+  id: string;
+  category: string;
+  title: string;
+  subtitle: string;
+  icon: IconKey;
+  fields: AiCommandField[];
+  /** Texto do comando. `{campo}` vira o que a pessoa preencheu. */
+  template: string;
+  tip?: string;
+  /** Aula que ensina o assunto (aparece como "Aprenda na aula X"). */
+  lessonId?: string;
+  /** Só no Pro (quando o controle Grátis × Pro estiver ligado). */
+  pro?: boolean;
+}
+
+export interface TrackCommands {
+  title: string;
+  subtitle: string;
+  categories: { id: string; label: string }[];
+  items: AiCommand[];
+}
+
+/* --------------------------- MISSÕES PRÁTICAS --------------------------- */
+
+export interface Mission {
+  /** Endereço /missao/<id>. Não mude depois de publicado (progresso salvo). */
+  id: string;
+  /** Libera quando esta aula for concluída. */
+  afterLessonId: string;
+  title: string;
+  /** Uma frase: por que fazer. */
+  goal: string;
+  minutes: number;
+  icon: IconKey;
+  steps: { id: string; text: string }[];
+  tip?: string;
+  /** Botão para uma tela do app (ex.: Calculadora). */
+  action?: { label: string; href: string };
+  /** Comando de IA que ajuda nesta missão. */
+  commandId?: string;
 }

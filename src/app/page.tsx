@@ -1,6 +1,7 @@
 "use client";
 
 import { DailyGoalCard } from "@/components/home/DailyGoalCard";
+import { MissionHomeCard } from "@/components/home/MissionHomeCard";
 import { NewsHomeCard } from "@/components/home/NewsHomeCard";
 import { MentorGreeting } from "@/components/mentor/MentorGreeting";
 import { ProCard } from "@/components/home/ProCard";
@@ -19,6 +20,7 @@ export default function HomePage() {
         <MentorGreeting />
         <DailyGoalCard />
         <ReviewCard />
+        <MissionHomeCard />
         {/* No computador a novidade e o Pro ficam no painel da direita */}
         <div className="lg:hidden">
           <NewsHomeCard />

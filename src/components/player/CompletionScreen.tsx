@@ -9,6 +9,7 @@ import { playSfx } from "@/lib/sound";
 import type { MentorMood } from "@/lib/content/types";
 import { getIcon, type IconKey } from "@/lib/icons";
 import { SQUARE_WIDTHS } from "@/lib/images";
+import { MISSION_XP } from "@/lib/progress/engine";
 import { cn } from "@/lib/tones";
 import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
 import { appConfig } from "@/config/app.config";
@@ -38,6 +39,8 @@ export interface CompletionData {
   tool?: { name: string; subtitle: string; href: string; icon: IconKey; isNew: boolean };
   /** Comemoração extra (meta do dia, ofensiva, fase concluída). Só aparece com a ilustração. */
   moment?: { kind: "goal" | "streak" | "phase"; title: string; text: string };
+  /** Missão prática liberada por esta aula (ainda não cumprida). */
+  mission?: { id: string; title: string; minutes: number; isNew: boolean };
 }
 
 const MOMENT_ART = { goal: appConfig.art.dailyGoal, streak: appConfig.art.streak, phase: appConfig.art.phaseDone } as const;
@@ -83,6 +86,30 @@ function ToolCard({ tool }: { tool: NonNullable<CompletionData["tool"]> }) {
       </div>
       <Link href={tool.href} className="shrink-0 rounded-xl bg-white px-3 py-2 text-sm font-black text-success-dark shadow-sm ring-1 ring-success/30">
         Abrir
+      </Link>
+    </motion.div>
+  );
+}
+
+/** "Missão liberada": leva a aula para a loja de verdade. */
+function MissionCard({ mission }: { mission: NonNullable<CompletionData["mission"]> }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.7, y: 20 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      transition={{ delay: 1.2, type: "spring", stiffness: 260, damping: 16 }}
+      className="relative mt-3 flex w-full items-center gap-3 overflow-hidden rounded-3xl border-2 border-b-4 border-accent-dark/30 bg-accent-soft p-3.5 text-left"
+    >
+      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-b-4 border-accent-dark bg-accent text-white shadow">
+        <Target size={28} strokeWidth={2.4} />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-[11px] font-black uppercase tracking-wider text-accent-dark">{mission.isNew ? "Missão prática liberada!" : "Sua missão prática"}</p>
+        <p className="text-[17px] font-black leading-tight text-ink">{mission.title}</p>
+        <p className="text-xs font-semibold text-slate-600">{mission.minutes} min na sua loja · +{MISSION_XP} XP</p>
+      </div>
+      <Link href={`/missoes/${mission.id}`} className="shrink-0 rounded-xl bg-white px-3 py-2 text-sm font-black text-accent-dark shadow-sm ring-1 ring-accent/30">
+        Ver
       </Link>
     </motion.div>
   );
@@ -303,6 +330,7 @@ export function CompletionScreen({
 
         {passed && data.medal && <MedalCard medal={data.medal} />}
         {passed && data.tool && <ToolCard tool={data.tool} />}
+        {passed && data.mission && <MissionCard mission={data.mission} />}
         {passed && data.moment && <MomentCard moment={data.moment} />}
 
         <motion.div
