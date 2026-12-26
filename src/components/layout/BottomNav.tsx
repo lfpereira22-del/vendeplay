@@ -35,7 +35,7 @@ export function useNavTabs(): Tab[] {
     { href: "/", label: "Trilha", icon: Map, active: path === "/" || path.startsWith("/fase"), badge: mistakes },
     { href: "/novidades", label: "Novidades", icon: Newspaper, active: path.startsWith("/novidades"), dot: unseenNews },
     { href: "/dicionario", label: "Dicionário", icon: BookOpen, active: path.startsWith("/dicionario") },
-    { href: "/calculadora", label: "Calculadora", icon: Calculator, active: path.startsWith("/calculadora") },
+    { href: "/calculadora", label: "Calculadora", icon: Calculator, active: path.startsWith("/calculadora") || path.startsWith("/missoes") },
     { href: "/perfil", label: "Perfil", icon: UserRound, active: path.startsWith("/perfil") || path.startsWith("/revisar") },
   ];
 }

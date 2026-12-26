@@ -47,6 +47,10 @@ interface Dashboard {
     installed?: number;
     tool_users?: number;
     tool_uses?: number;
+    mission_users?: number;
+    missions_done?: number;
+    command_users?: number;
+    command_uses?: number;
     glossary_users?: number;
     chapter_users?: number;
     install_shown?: number;
@@ -344,6 +348,16 @@ function DashboardView({ data }: { data: Dashboard }) {
             label="Usaram a calculadora"
             value={o.tool_users ?? 0}
             sub={`${o.users ? `${pct(ratio(o.tool_users ?? 0, o.users))} dos testadores · ` : ""}${o.tool_uses ?? 0} usos`}
+          />
+          <Tile
+            label="Cumpriram uma missão"
+            value={o.mission_users ?? 0}
+            sub={`${o.users ? `${pct(ratio(o.mission_users ?? 0, o.users))} dos testadores · ` : ""}${o.missions_done ?? 0} missões`}
+          />
+          <Tile
+            label="Usaram um comando de IA"
+            value={o.command_users ?? 0}
+            sub={`${o.users ? `${pct(ratio(o.command_users ?? 0, o.users))} dos testadores · ` : ""}${o.command_uses ?? 0} usos`}
           />
           <Tile
             label="Abriram o dicionário"

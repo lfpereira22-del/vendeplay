@@ -39,6 +39,11 @@ export interface UserProgress {
   chapters?: Record<string, string>;
   /** Artigos da seção Novidades lidos até o fim: slug → quando (ISO). Dá XP uma vez só. */
   newsRead?: Record<string, string>;
+  /**
+   * Missões práticas (Beta 2.12): id → passos marcados e quando concluiu (ISO).
+   * Opcional: progresso antigo não tem.
+   */
+  missions?: Record<string, { steps: string[]; doneAt?: string }>;
   /** Avatar escolhido no Perfil (ex.: "avatar-3"). Sem ele, a letra V. */
   avatar?: string;
   stats: { answered: number; correct: number };

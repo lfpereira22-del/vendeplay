@@ -100,8 +100,32 @@ for (const [term, lessons] of Object.entries(track.glossary?.seenIn ?? {})) {
   for (const id of lessons) if (!lessonIds.has(id)) errors.push(`Dicionário (seenIn): aula "${id}" não existe (termo ${term})`);
 }
 
+// Comandos de IA: ids únicos, cada {campo} do modelo existe, aula de referência existe
+const commandIds = new Set<string>();
+for (const c of track.commands?.items ?? []) {
+  if (commandIds.has(c.id)) errors.push(`Comando com id repetido: ${c.id}`);
+  commandIds.add(c.id);
+  if (!track.commands?.categories.some((k) => k.id === c.category)) errors.push(`Comando ${c.id}: categoria "${c.category}" não existe`);
+  const fields = new Set(c.fields.map((f) => f.id));
+  for (const [, id] of c.template.matchAll(/\{(\w+)\}/g)) if (!fields.has(id)) errors.push(`Comando ${c.id}: o modelo usa {${id}}, mas não há campo com esse id`);
+  for (const f of fields) if (!c.template.includes(`{${f}}`)) errors.push(`Comando ${c.id}: o campo "${f}" não aparece no modelo`);
+  if (c.lessonId && !lessonIds.has(c.lessonId)) errors.push(`Comando ${c.id}: aula "${c.lessonId}" não existe`);
+}
+// Missões práticas: ids únicos, aula que libera existe (uma missão por aula), comando existe
+const missionIds = new Set<string>();
+const missionLessons = new Set<string>();
+for (const m of track.missions ?? []) {
+  if (missionIds.has(m.id)) errors.push(`Missão com id repetido: ${m.id}`);
+  missionIds.add(m.id);
+  if (!lessonIds.has(m.afterLessonId)) errors.push(`Missão ${m.id}: aula "${m.afterLessonId}" não existe`);
+  if (missionLessons.has(m.afterLessonId)) errors.push(`Missão ${m.id}: já existe outra missão liberada pela aula ${m.afterLessonId}`);
+  missionLessons.add(m.afterLessonId);
+  if (m.commandId && !commandIds.has(m.commandId)) errors.push(`Missão ${m.id}: comando "${m.commandId}" não existe`);
+  if (new Set(m.steps.map((s) => s.id)).size !== m.steps.length) errors.push(`Missão ${m.id}: passos com id repetido`);
+}
+
 console.log(
-  `Trilha: ${track.modules.length} módulos, ${lessonIds.size} aulas, ${cards} cartões, ${(track.phases ?? []).length} fases, ${termIds.size} termos no Dicionário.`,
+  `Trilha: ${track.modules.length} módulos, ${lessonIds.size} aulas, ${cards} cartões, ${(track.phases ?? []).length} fases, ${termIds.size} termos no Dicionário, ${commandIds.size} comandos de IA, ${missionIds.size} missões.`,
 );
 if (errors.length) {
   console.log(`\nERROS: ${errors.length}`);
