@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: base, changeFrequency: "weekly", priority: 1 },
     { url: `${base}/novidades`, lastModified: newest, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/termos`, changeFrequency: "yearly", priority: 0.2 },
     ...news.map((a) => ({ url: `${base}/novidades/${a.slug}`, lastModified: a.date, changeFrequency: "monthly" as const, priority: 0.8 })),
   ];
 }

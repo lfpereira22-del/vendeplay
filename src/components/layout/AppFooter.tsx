@@ -6,7 +6,12 @@ import { appConfig } from "@/config/app.config";
 import { cn } from "@/lib/tones";
 import { useFeedback } from "@/components/feedback/FeedbackProvider";
 
-/** Rodapé discreto no fim das telas: fase do app + assinatura + atalho de feedback. */
+/** Ano do direito autoral (do lançamento até o ano atual). */
+const SINCE = 2026;
+const year = new Date().getFullYear();
+export const COPYRIGHT_YEARS = year > SINCE ? `${SINCE}–${year}` : `${SINCE}`;
+
+/** Rodapé discreto no fim das telas: fase do app + assinatura + direitos + atalho de feedback. */
 export function AppFooter({ className, feedback = true }: { className?: string; feedback?: boolean }) {
   const { stage, version, author } = appConfig.release;
   const { openFeedback } = useFeedback();
@@ -36,6 +41,12 @@ export function AppFooter({ className, feedback = true }: { className?: string; 
           )}
         </span>
       </div>
+      <p className="text-[11px] font-semibold leading-snug text-slate-400">
+        © {COPYRIGHT_YEARS} {appConfig.name} · Feito por {author} · Todos os direitos reservados ·{" "}
+        <Link href="/termos" className="underline decoration-slate-300 underline-offset-2 hover:text-slate-500">
+          Termos de uso
+        </Link>
+      </p>
     </div>
   );
 }
