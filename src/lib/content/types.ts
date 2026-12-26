@@ -582,6 +582,8 @@ export interface Track {
   commands?: TrackCommands;
   /** Missões práticas: a aula vira tarefa na loja de verdade (uma por módulo). */
   missions?: Mission[];
+  /** Gerador de Anúncio: canais, montagem dos prompts e regras da Nota do anúncio. */
+  adBuilder?: AdBuilder;
   /** Dicionário do Vendedor. */
   /** Seção Novidades (artigos curtos), do mais novo para o mais antigo. */
   news?: NewsArticle[];
@@ -745,4 +747,59 @@ export interface Mission {
   action?: { label: string; href: string };
   /** Comando de IA que ajuda nesta missão. */
   commandId?: string;
+}
+
+/* --------------------------- GERADOR DE ANÚNCIO --------------------------- */
+
+export interface AdChannel {
+  id: string;
+  label: string;
+  /** Limite de caracteres do título que o app usa como alvo (o mais seguro entre as fontes). */
+  titleMax: number;
+  /** Uma frase sobre o título neste canal. */
+  titleNote: string;
+  /** Regra da foto de capa neste canal. */
+  coverRule: string;
+}
+
+/** Produto salvo no aparelho ("Meus produtos"). Só `name` é obrigatório. */
+export interface AdProduct {
+  id: string;
+  name: string;
+  brand: string;
+  price: string;
+  channel: string;
+  material: string;
+  size: string;
+  weight: string;
+  colors: string;
+  box: string;
+  audience: string;
+  differential: string;
+  problem: string;
+  updatedAt: string;
+}
+
+export type AdField = Exclude<keyof AdProduct, "id" | "updatedAt" | "channel">;
+
+/** Uma foto da galeria: o que é, por que importa e o prompt (editando a foto real). */
+export interface AdPhoto {
+  id: string;
+  title: string;
+  why: string;
+  prompt: string;
+}
+
+export interface AdBuilder {
+  channels: AdChannel[];
+  /** Perguntas do assistente, em 3 passos. */
+  steps: { title: string; subtitle: string; fields: { id: AdField; label: string; placeholder: string; required?: boolean; multiline?: boolean }[] }[];
+  /** Prompt do anúncio completo (título, descrição, ficha, perguntas e palavras-chave). */
+  textPrompt: (p: AdProduct, c: AdChannel) => string;
+  /** Fotos da galeria: PT ou inglês (os geradores de imagem costumam seguir melhor em inglês). */
+  photos: (p: AdProduct, c: AdChannel, lang: "pt" | "en") => AdPhoto[];
+  videoPrompt: (p: AdProduct, c: AdChannel) => string;
+  faqPrompt: (p: AdProduct, c: AdChannel) => string;
+  /** Palavras que não devem ir no título (Nota do anúncio). */
+  bannedTitleWords: string[];
 }

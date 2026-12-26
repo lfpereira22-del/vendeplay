@@ -1,12 +1,13 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, Check, ChevronDown, ChevronRight, Copy, Crown, ExternalLink, GraduationCap, Sparkles } from "lucide-react";
+import { ArrowLeft, Check, ChevronDown, ChevronRight, Copy, Crown, ExternalLink, GraduationCap, Package, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { track as analytics } from "@/lib/analytics";
+import { commandValuesFrom, emptyProduct, loadProducts } from "@/lib/content/ad-builder";
 import { canUseCommand, chatGptUrl, commandLessonLabel, commands, fillCommand, getCommand } from "@/lib/content/commands";
-import type { AiCommand } from "@/lib/content/types";
+import type { AdProduct, AiCommand } from "@/lib/content/types";
 import { getIcon } from "@/lib/icons";
 import { playSfx } from "@/lib/sound";
 import { cn } from "@/lib/tones";
@@ -164,13 +165,31 @@ function CommandSheet({ item, onClose }: { item: AiCommand; onClose: () => void 
   const Icon = getIcon(item.icon);
   const lesson = commandLessonLabel(item);
 
-  useEffect(() => setValues(loadSaved()[item.id] ?? {}), [item.id]);
+  const [products, setProducts] = useState<AdProduct[]>([]);
+  useEffect(() => {
+    setValues(loadSaved()[item.id] ?? {});
+    setProducts(loadProducts());
+  }, [item.id]);
+  // Produto salvo no Gerador de Anúncio: preenche os campos com o mesmo id
+  const fillable = products.filter((p) => p.name.trim()).slice(0, 3);
+  const mapsAny = item.fields.some((f) => f.id in commandValuesFrom(emptyProduct()));
 
   const text = useMemo(() => fillCommand(item, values), [item, values]);
   const filled = item.fields.filter((f) => values[f.id]?.trim()).length;
 
   const set = (id: string, v: string) => {
     const next = { ...values, [id]: v };
+    setValues(next);
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ ...loadSaved(), [item.id]: next }));
+    } catch {}
+  };
+
+  const fillFrom = (p: AdProduct) => {
+    playSfx("tap");
+    const from = commandValuesFrom(p);
+    const next = { ...values };
+    for (const f of item.fields) if (from[f.id]) next[f.id] = from[f.id];
     setValues(next);
     try {
       localStorage.setItem(KEY, JSON.stringify({ ...loadSaved(), [item.id]: next }));
@@ -204,6 +223,24 @@ function CommandSheet({ item, onClose }: { item: AiCommand; onClose: () => void 
           <p className="text-sm font-semibold leading-snug text-muted">{item.subtitle}</p>
         </div>
       </div>
+
+      {mapsAny && fillable.length > 0 && (
+        <div className="mt-4">
+          <span className="mb-1.5 block text-xs font-black uppercase tracking-wider text-muted">Preencher com um produto seu</span>
+          <div className="flex flex-wrap gap-2">
+            {fillable.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => fillFrom(p)}
+                className="flex max-w-full items-center gap-1.5 rounded-full border-2 border-primary/30 bg-primary-soft px-3 py-1.5 text-sm font-black text-primary"
+              >
+                <Package size={14} strokeWidth={2.6} /> <span className="truncate">{p.name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="mt-5 space-y-3.5">
         {item.fields.map((f) => (

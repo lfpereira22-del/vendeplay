@@ -124,8 +124,20 @@ for (const m of track.missions ?? []) {
   if (new Set(m.steps.map((s) => s.id)).size !== m.steps.length) errors.push(`Missão ${m.id}: passos com id repetido`);
 }
 
+// Gerador de Anúncio: canais únicos e com limite de título
+const ab = track.adBuilder;
+if (ab) {
+  const ch = new Set<string>();
+  for (const c of ab.channels) {
+    if (ch.has(c.id)) errors.push(`Gerador: canal com id repetido: ${c.id}`);
+    ch.add(c.id);
+    if (!(c.titleMax > 20)) errors.push(`Gerador: canal ${c.id} sem limite de título`);
+  }
+  if (!ab.steps.some((s) => s.fields.some((f) => f.id === "name" && f.required))) errors.push("Gerador: o campo Produto precisa ser obrigatório");
+}
+
 console.log(
-  `Trilha: ${track.modules.length} módulos, ${lessonIds.size} aulas, ${cards} cartões, ${(track.phases ?? []).length} fases, ${termIds.size} termos no Dicionário, ${commandIds.size} comandos de IA, ${missionIds.size} missões.`,
+  `Trilha: ${track.modules.length} módulos, ${lessonIds.size} aulas, ${cards} cartões, ${(track.phases ?? []).length} fases, ${termIds.size} termos no Dicionário, ${commandIds.size} comandos de IA, ${missionIds.size} missões, ${track.adBuilder?.channels.length ?? 0} canais no Gerador.`,
 );
 if (errors.length) {
   console.log(`\nERROS: ${errors.length}`);

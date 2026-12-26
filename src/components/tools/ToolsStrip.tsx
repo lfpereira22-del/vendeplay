@@ -1,8 +1,9 @@
 "use client";
 
-import { ChevronRight, Lock, Sparkles, Target } from "lucide-react";
+import { ChevronRight, Lock, Sparkles, Target, WandSparkles } from "lucide-react";
 import Link from "next/link";
 import { canAccessTool } from "@/lib/access";
+import { adBuilder } from "@/lib/content/ad-builder";
 import { commands } from "@/lib/content/commands";
 import { missionCounts } from "@/lib/content/missions";
 import { getIcon } from "@/lib/icons";
@@ -42,6 +43,24 @@ export function ToolsStrip({ className }: { className?: string }) {
     <section className={className}>
       <h3 className="mb-2 px-1 text-xs font-black uppercase tracking-wider text-muted">Suas ferramentas</h3>
       <div className="grid grid-cols-2 gap-2.5">
+        {adBuilder && (
+          <Link
+            href="/calculadora/anuncio"
+            className={cn(
+              CARD,
+              "col-span-2 flex-row items-center gap-3 border-primary-dark/30 bg-gradient-to-br from-primary to-[color-mix(in_srgb,var(--vp-primary)_55%,var(--vp-accent))] text-white",
+            )}
+          >
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/20">
+              <WandSparkles size={24} strokeWidth={2.4} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[15px] font-black leading-tight">Gerador de Anúncio</span>
+              <span className="block text-[11px] font-bold leading-snug text-white/85">Título, descrição, fotos e vídeo com IA</span>
+            </span>
+            <ChevronRight size={20} className="text-white/80" />
+          </Link>
+        )}
         {commands && (
           <Link href="/calculadora/comandos" className={cn(CARD, "border-primary/25 bg-primary-soft")}>
             <span className="flex items-center justify-between">

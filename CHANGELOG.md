@@ -29,6 +29,38 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 
 _Nada por enquanto._
 
+## Beta 2.13 · Gerador de Anúncio com IA (26/12/2026)
+
+Ramo: `beta-2.13`.
+
+**Gerador de Anúncio** (`/calculadora/anuncio`)
+
+- A pessoa digita o produto uma vez, em 3 passos curtos (o produto, os detalhes, para quem
+  vende) e escolhe o canal. Só o nome é obrigatório; campo em branco não entra no prompt, para a
+  IA não inventar.
+- O app monta um kit com 4 partes, cada uma com **Abrir no ChatGPT** e **Copiar**:
+  1. **Texto do anúncio**: 5 títulos no limite do canal, descrição em blocos, ficha técnica,
+     perguntas frequentes e palavras-chave.
+  2. **Fotos com IA**: até 6 prompts (capa, em uso, detalhe, medidas, o que vem na caixa, cores)
+     que **editam a foto real** do produto, em português ou inglês. A capa segue a regra do canal
+     (fundo branco no Mercado Livre, Amazon e Magalu).
+  3. **Vídeo curto**: 3 roteiros de 30 segundos.
+  4. **Respostas prontas**: as 8 perguntas que o produto vai receber.
+- **Meus produtos**: os produtos ficam salvos no aparelho (não vão para a nuvem), para abrir o
+  kit de novo, editar ou apagar.
+- **Nota do anúncio**: a pessoa cola o título (e a descrição, se quiser) e recebe uma nota de
+  0 a 100 na hora, com o que arrumar: tamanho para o canal, palavras de promoção, CAIXA ALTA,
+  emoji, palavra repetida, se começa pelo produto, tamanho e blocos da descrição. Tudo no
+  aparelho, sem IA.
+- Limites de título usados (dez/2026; fontes divergem em alguns canais, então o app usa o valor
+  mais seguro e pede para conferir no painel): Mercado Livre 60, Amazon 75, Shopee 100,
+  TikTok Shop 100, Magalu 100 (ideal ~60), loja própria 70. Ficam em `src/data/ecommerce/gerador.ts`.
+- Comandos de IA: botão **Preencher com um produto seu** usa os dados salvos no Gerador.
+- Atalho em destaque em **Suas ferramentas**; as missões "Reescreva o título do seu anúncio" e
+  "Deixe o seu canal de venda pronto" ganharam botão para o Gerador.
+- Métricas: usa o evento `tool_use` que já existe (`tool: anuncio` e `tool: nota_anuncio`);
+  sem mudança no banco.
+
 ## Beta 2.12 · Comandos de IA e Missões práticas (26/12/2026)
 
 Ramo: `beta-2.12`.
