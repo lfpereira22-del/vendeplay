@@ -11,11 +11,19 @@ import { appConfig } from "@/config/app.config";
 import { flush, track } from "@/lib/analytics";
 import { ProgressProvider } from "./ProgressProvider";
 import { SoundProvider } from "./SoundProvider";
+import { UpdateChecker } from "./UpdateChecker";
 
 function ServiceWorker() {
   useEffect(() => {
     if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
-    navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+    navigator.serviceWorker
+      .register("/sw.js", { updateViaCache: "none" })
+      .then((reg) => {
+        // Procura um service worker novo sempre que a pessoa volta para o app
+        const onVisible = () => document.visibilityState === "visible" && reg.update().catch(() => undefined);
+        document.addEventListener("visibilitychange", onVisible);
+      })
+      .catch(() => undefined);
   }, []);
   return null;
 }
@@ -52,6 +60,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
           <FeedbackProvider>
             <InstallProvider>
               <ServiceWorker />
+              <UpdateChecker />
               <AppOpen />
               <SoundProvider />
               <GlossaryProvider>

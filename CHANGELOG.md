@@ -27,7 +27,19 @@ nas métricas (`app_open`) e nos feedbacks, para comparar antes e depois de cada
 
 ## Em desenvolvimento (próxima versão)
 
-_Nada por enquanto._
+**Ninguém fica preso numa versão antiga**
+
+- Problema visto nos dados: uma pessoa abria o app quase todo dia ainda na 2.7 (de 22/12). Era
+  uma aba do Chrome no Android aberta há dias: ao voltar, o Chrome reabria a cópia salva e o
+  service worker aceitava essa cópia velha.
+- `public/sw.js` (cache v40): a página sempre pergunta ao servidor se há versão nova
+  (`cache: "no-cache"`), mesmo quando o Chrome reabre uma aba antiga. Quando o service worker é
+  atualizado, as páginas abertas com a versão antiga recarregam sozinhas (só numa atualização,
+  nunca na primeira visita). O registro usa `updateViaCache: "none"` e procura atualização
+  sempre que a pessoa volta para o app.
+- `/version.json` + `UpdateChecker`: ao abrir, ao voltar para o app (no máximo a cada 5 min) e
+  ao trocar de tela, o app compara a sua versão com a publicada e recarrega uma única vez se
+  estiver velho. Nunca recarrega no meio de uma lição ou do cadastro: espera a pessoa sair.
 
 ## Beta 2.14 · Proteção contra cópia e abuso (26/12/2026)
 
